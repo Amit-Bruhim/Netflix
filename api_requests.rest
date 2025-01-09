@@ -1,0 +1,101 @@
+
+# POST http://127.0.0.1:3000/api/categories/
+# Content-Type: application/json
+
+# {
+#     "name": "ection",
+#     "promoted": true
+# }
+
+# GET http://127.0.0.1:3000/api/movies/677d5a6673abf7eec8f3c090/recommend
+# user: 677d5aae73abf7eec8f3c096
+//Content-Type: application/json
+
+
+# POST http://127.0.0.1:3000/api/movies/677d7d3c58fe456efe6e0442/recommend
+# user: 677d7c4358fe456efe6e0437
+
+# curl -i -X GET http://127.0.0.1:3000/api/movies \
+# -H "user:6775c8c829c16758a64c000d"
+
+#  POST http://127.0.0.1:3000/api/tokens/
+#  Content-Type: application/json
+
+#  {
+#      "username" : "aa",
+#      "password":"bb"
+#  }
+
+# PATCH http://127.0.0.1:3000/api/categories/6770196263a1cd5f950acd64
+# Content-Type: application/json
+
+# {
+#     "name": "comedy"
+
+ # }
+# DELETE http://127.0.0.1:3000/api/movies/67769da5baac3767ddbfe4a8
+
+# # Content-Type: application/json
+
+# GET http://localhost:3000/api/users/67766f945576823b7306f45c
+# Content-Type: application/jso
+
+# POST http://localhost:3000/api/users
+# Content-Type: application/json
+
+# {
+#     "name": "reco2",
+#     "username": "r2",
+#     "password": "1",
+#     "photo": "",
+#     "movies": ""
+    
+# }
+
+# # # 67716e1e2d7374203ef574c7
+
+# PUT http://127.0.0.1:3000/api/movies/67716db52d7374203ef574c3
+# Content-Type: application/json
+
+# {
+#     "name": "pls worke"
+# }
+
+# PUT http://127.0.0.1:3000/api/movies/67716db52d7374203ef574c3
+# Content-Type: application/json
+
+# {
+#     "name": "Updated 71ff77",
+#     "year": 2023,
+#     "categories": ["6775c685570f5fa0d3310a19","6775c691570f5fa0d3310a1d"],
+#     "actors": ["Actor 1", "Actor 2"],
+#     "video": "https://example.com/trailer",
+#     "description": "Updated description"
+# }
+
+# GET http://127.0.0.1:3000/api/movies/67716db52d7374203ef574c3
+# Content-Type: application/json
+
+# POST  http://127.0.0.1:3000/api/movies/
+# Content-Type: application/json
+
+# {
+#     "name": "mr nice guy",
+#     "year": 2026,
+#     "minutes": 30,
+#     "categories": [],
+#     "actors": ["itamar",  "amit bruchim"],
+#     "video": "https://example.com/inception-trailer",
+#     "description": " good movie."
+
+# }
+
+# DELETE http://127.0.0.1:3000/api/categories/67769a3440e1d7845b7c48d5
+# Content-Type: application/json
+
+# GET http://127.0.0.1:3000/api/movies/677d5a6673abf7eec8f3c090
+
+# GET http://127.0.0.1:3000/api/categories/
+
+# GET http://127.0.0.1:3000/api/categories/676f211b16bf408fcefd1bc1
+

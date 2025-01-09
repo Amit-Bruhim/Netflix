@@ -1,0 +1,28 @@
+# Use the official Node.js image
+FROM node:18
+
+# Copy only the files from ./MvcServer
+COPY ./MvcServer /Netflix_P3/MvcServer
+
+# Remove the folder after the copy
+RUN rm -rf /Netflix_P3/MvcServer/config
+
+# Set the working directory in the container
+WORKDIR /Netflix_P3/MvcServer
+
+# Install the dependencies
+RUN npm install
+
+# Install `ping` utility
+RUN apt-get update && apt-get install -y iputils-ping net-tools
+
+# Set environment variables
+# ENV NODE_ENV=local
+ENV CONNECTION_STRING='mongodb://mongosrv:27017/Netflix'
+ENV PORT=4000
+
+# Expose the port your app runs on (replace 4000 with your app's port if needed)
+EXPOSE 4000
+
+# Define the command to run your app and open terminal in parallel
+CMD ["/bin/sh", "-c", "node app_docker.js & /bin/bash"]

@@ -1,0 +1,31 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "C++: Run with Arguments",  // Name of the configuration
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/RecomServer/src/IO/main.exe",  // Path to the compiled output file
+            "args": [
+                "8080"  // Example argument 1
+            ],
+            "stopAtEntry": false,  // Don't stop at main unless debugging
+            "cwd": "${workspaceFolder}/RecomServer/src/IO",  // Current working directory
+            //"environment": [],
+            //"externalConsole": false,  // Open in normal terminal
+            //"MIMode": "gdb",  // Use gdb for debugging (or lldb on macOS)
+            // "setupCommands": [
+            //     {
+            //         "description": "Enable pretty-printing for gdb",
+            //         "text": "-enable-pretty-printing",
+            //         "ignoreFailures": true
+            //     }
+            // ],
+            // "miDebuggerPath": "/usr/bin/gdb",  // Path to gdb in WSL
+            "preLaunchTask": "C/C++: g++ build active file",  // Trigger the build task before launch
+            // "logging": {
+            //     "moduleLoad": false
+            // }
+        }
+    ]
+}

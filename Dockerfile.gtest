@@ -1,0 +1,22 @@
+# Step 1: Start from an official C++ image with build tools
+FROM gcc:latest
+
+# Step 3: Set the working directory
+# notice i run this from inner directory, maybe need to go out
+WORKDIR /Netflix_P3      
+
+# Step 3: Copy the entire project into the container
+# notice i run this from inner directory, maybe need to go out
+COPY . /Netflix_P3
+
+# Step 4: Install CMake
+RUN apt-get update && apt-get install -y cmake
+
+# Step 5: Set the directory where CMake file sits
+WORKDIR /Netflix_P3/RecomServer/googletest/Tests/
+
+# Step 6: Build the CMakeLists.txt and make the Makefile
+RUN cmake . && make
+
+# Step 7: run the test we created
+CMD ["./runTests"]

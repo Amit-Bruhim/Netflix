@@ -1,0 +1,26 @@
+const express = require('express');
+const router = express.Router();
+const movie_controller = require('../controllers/movies');
+const recommend_controller = require('../controllers/recommend');
+
+// Define GET and POST for the `/api/movies` endpoint
+router.route('/')
+    .get(movie_controller.Get_Movies_By_Categories)
+    .post(movie_controller.Create_Movie);
+
+router.route('/search/:query')
+    .get(movie_controller.Search_Movies)
+
+// Add the recommendation-related routes
+router.route('/:id/recommend')
+    .post(recommend_controller.Update_Contain_Movie)
+    .get(recommend_controller.Get_Recommendations);
+
+router.route('/:id')
+    .get(movie_controller.Get_Movie)
+    .put(movie_controller.Update_Movie)
+    .delete(movie_controller.Delete_Movie);
+
+
+// Export the router
+module.exports = router;

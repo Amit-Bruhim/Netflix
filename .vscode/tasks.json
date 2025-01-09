@@ -1,0 +1,65 @@
+{
+    "tasks": [
+        {
+            "type": "cppbuild",         // used for compiling with g++
+            "label": "C/C++: g++ build active file",    // name of the task in our VSC Terminal
+            "command": "/usr/bin/g++",  // pointing to the g++ compiler in WSL
+            "args": [
+                // Enables colored diagnostics output, which helps with error messages and warnings.
+                "-fdiagnostics-color=always",   
+                
+                // include debugging
+                "-g",   
+                
+                // header files folders path      
+                "-I${workspaceFolder}/RecomServer/src/Basic_Classes",        
+                "-I${workspaceFolder}/RecomServer/src/Commands",
+                "-I${workspaceFolder}/RecomServer/src/Data_Persistance",        
+                "-I${workspaceFolder}/RecomServer/src/Exceptions",        
+                "-I${workspaceFolder}/RecomServer/src/IO",
+                "-I${workspaceFolder}/RecomServer/src/Managers",        
+                "-I${workspaceFolder}/RecomServer/src/Tests",        
+                "-I${workspaceFolder}/RecomServer/src/Utilities",
+                
+                // list of files to be compiled together
+                "${workspaceFolder}/RecomServer/src/Basic_Classes/user.cpp",
+                "${workspaceFolder}/RecomServer/src/Basic_Classes/movie.cpp",
+                "${workspaceFolder}/RecomServer/src/Commands/Add.cpp",
+                "${workspaceFolder}/RecomServer/src/Commands/Recommend.cpp",
+                "${workspaceFolder}/RecomServer/src/Commands/Delete.cpp",
+                "${workspaceFolder}/RecomServer/src/Commands/Help.cpp",
+                "${workspaceFolder}/RecomServer/src/Commands/Post.cpp",
+                "${workspaceFolder}/RecomServer/src/Commands/Patch.cpp",
+                "${workspaceFolder}/RecomServer/src/Data_Persistance/File_IO.cpp",
+                "${workspaceFolder}/RecomServer/src/IO/console.cpp",
+                "${workspaceFolder}/RecomServer/src/Managers/application.cpp",
+                "${workspaceFolder}/RecomServer/src/Managers/data_manager.cpp",
+                "${workspaceFolder}/RecomServer/src/Utilities/utilities.cpp",  
+                "${workspaceFolder}/RecomServer/src/Exceptions/BadRequestException.cpp",
+                "${workspaceFolder}/RecomServer/src/Exceptions/NotFoundException.cpp",
+                "${workspaceFolder}/RecomServer/src/Exceptions/ConnectionClosedException.cpp",
+                "${workspaceFolder}/RecomServer/src/Exceptions/InvalidInputException.cpp",
+                "${workspaceFolder}/RecomServer/src/Exceptions/FileSystemException.cpp",
+                "${workspaceFolder}/RecomServer/src/IO/server.cpp",
+                "${workspaceFolder}/RecomServer/src/IO/ThreadPool.cpp",
+                
+                // specify name and location for output file
+                "-o",
+                "${workspaceFolder}/RecomServer/src/IO/main.exe"  // the output file will be here
+            ],
+            "options": {
+                // from which folder to run, root folder of the project
+                "cwd": "${workspaceFolder}/RecomServer/src/IO"  // root folder
+            },
+            "problemMatcher": [
+                "$gcc"  // specifies a problem matcher for the compiler
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Task for WSL-based g++."  // A description of the task
+        }
+    ],
+    "version": "2.0.0"
+}

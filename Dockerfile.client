@@ -1,0 +1,18 @@
+# Step 1: Use a lightweight Python image
+FROM python:3.9-slim
+
+# Step 2: Set the working directory
+WORKDIR /Netflix_P3
+
+# Step 3: Copy the client code into the container
+# This ensures the correct file is copied to the directory we created
+COPY  RecomServer/src/IO/client_docker.py  /Netflix_P3/ 
+
+# not needed for now
+# Step 4: Install necessary dependencies (if any)
+# RUN pip install --no-cache-dir  -r requirements.txt
+# or
+# RUN pip install --no-cache-dir package1 package2
+
+# Step 5: Set the default command to run the Python client, waiting for arguments
+CMD ["python", "client_docker.py"]

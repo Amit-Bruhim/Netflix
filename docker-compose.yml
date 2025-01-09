@@ -1,0 +1,68 @@
+services:
+  recomserver:
+    build:
+      context: .
+      dockerfile: Dockerfile.recomserver
+    entrypoint: ["/Netflix_P3/RecomServer/src/IO/netflix_app"]
+
+
+  mongodb:
+    build:
+      context: .
+      dockerfile: Dockerfile.mongodb
+    volumes:
+      - /data/db  # Use an anonymous volume tied to the container
+
+  nodejs:
+    build:
+      context: .
+      dockerfile: Dockerfile.nodejs
+
+  # client:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile.client
+  #   entrypoint: ["python", "client_docker.py"]
+  #   stdin_open: true  # Keep stdin open for interactive use
+  #   tty: true  # Allocate a TTY for interactive use
+  #   init: true
+
+
+  # gtest:
+  #     build:
+  #       context: .
+  #       dockerfile: Dockerfile.gtest  # Reference the new Docker.gtest file
+  #     stdin_open: true
+  #     tty: true
+
+
+##################################################
+
+
+# command to first create the images #
+#   docker-compose build 
+
+
+# command to run server and client #
+#   docker-compose run --name recomsrv recomserver 8080
+#   docker-compose run --name [srv_name] server [srv_port]
+
+#   docker-compose run --name ntfx-client client ntfx-server 8082
+#   docker-compose run --name ntfx-client client [srv_name] [srv_port]
+
+# command to restart server and client #
+#   docker start [server_container_id]
+#   docker start -i [client_container_id]
+
+# command to run gtest #
+#   docker-compose run gtest
+
+# command to run mongo server
+#   docker-compose run -d --name mongosrv mongodb
+# vertify mongo is running:
+#   mongosh --host localhost --port 27017
+#   use Netflix
+#   db.categories.find()
+
+# command to run javascript server
+#   docker-compose run --name netflix nodejs
