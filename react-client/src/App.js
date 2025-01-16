@@ -1,10 +1,11 @@
 import './App.css';
+import SignUp from './SignUp/SignUp';
 
 function App() {
   return (
-    <div className="App">
-      hello world
-    </div>
+    <>
+    <SignUp/>
+    </>
   );
 }
 

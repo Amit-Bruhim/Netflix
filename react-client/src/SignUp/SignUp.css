@@ -1,0 +1,30 @@
+.SignUpInput{
+    margin-left: 5px;
+    width:235px;
+    height:40px
+}
+
+#formSignUp{
+    position: absolute;
+    left: 0%;
+    top: 20%;
+   
+}
+
+#signupbutton{
+    position: relative;
+    left: 55%;
+   
+}
+
+.form-label{
+    font-size: larger;
+    min-width: 250px;
+}
+
+formFile
+
+#formFile{
+    font-size: larger;
+    min-width: 200px;
+}
