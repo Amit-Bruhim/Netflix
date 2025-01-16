@@ -2,11 +2,34 @@ const user_service = require('../services/users');
 const mongoose = require('mongoose');
 
 const Create_User = async (req, res) => {
-    const { name, username, password } = req.body;
+    const { name, username, password, photo, passwordRepeat } = req.body;
 
     // Check if required fields are present
-    if (!name || !username || !password) {
-        return res.sendStatus(400); // Bad Request
+    if (!name) {
+        return res.status(400).json({message: "name required"}); // Bad Request
+    }
+    if (!username) {
+        return res.status(400).json({message: "username required"}); // Bad Request
+    }
+    if (!password) {
+        return res.status(400).json({message: "password required"}); // Bad Request
+    }
+    if (!photo) {
+        return res.status(400).json({message: "photo required"}); // Bad Request
+    }
+    if (!passwordRepeat) {
+        return res.status(400).json({message: "password validation required"}); // Bad Request
+    }
+    const nameRegex = /^[a-z\s]+$/;
+    if(!nameRegex.test(name)){
+        return res.status(400).json({message: "unvaild name (name must contain only lowercase letters)"}); // Bad Request
+    }
+    const passwordRegex = /^(?=.*[A-Za-z])(?=.*\W)(?=.*\d).{8,}$/;
+    if(!passwordRegex.test(password)){
+        return res.status(400).json({message: "unvaild password (password must at least 8 chars, and at least one letter, special signd and a number)"}); // Bad Request
+    }
+    if(passwordRepeat !== password){
+        return res.status(400).json({message: "password validation failed"}); // Bad Request
     }
 
     try {

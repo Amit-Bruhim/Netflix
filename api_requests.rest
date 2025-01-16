@@ -40,17 +40,18 @@
 # GET http://localhost:3000/api/users/67766f945576823b7306f45c
 # Content-Type: application/jso
 
-# POST http://localhost:3000/api/users
-# Content-Type: application/json
+POST http://localhost:3000/api/users
+Content-Type: application/json
 
-# {
-#     "name": "reco3",
-#     "username": "r3",
-#     "password": "1",
-#     "photo": "",
-#     "movies": ""
+{
+    "name": "recofour",
+    "username": "r4",
+    "password": "123456!a",
+    "passwordRepeat": "2",
+    "photo": "a",
+    "movies": ""
     
-#  }
+ }
 
 # POST http://localhost:3000/api/tokens
 # Content-Type: application/json
