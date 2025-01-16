@@ -4,7 +4,9 @@ import './SignUp.css';
 function SignUp() {
     return (
         <>
-           
+            <div id="headline"> 
+                Netflix
+            </div>
             <div className="container justify-content-center" id="formSignUp">
                 <div className="mb-3 justify-content-center d-flex">
                     <label htmlFor="name" className="form-label ">
