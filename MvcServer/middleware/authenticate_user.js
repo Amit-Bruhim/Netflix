@@ -1,26 +1,19 @@
-const User = require('../models/users'); // Import user model
+const jwt = require("jsonwebtoken")
+require('custom-env').env(process.env.NODE_ENV, './config');
+
 
 const authenticate_user = async (req, res, next) => {
-    const userId = req.header('User-ID');
-
-    // Check if User-ID header exists
-    if (!userId) {
-        return res.sendStatus(401); // Unauthorized
-    }
-
-    // Validate the User-ID against the database
-    try {
-        const user = await User.findById(userId);
-        if (!user) {
-            return res.sendStatus(401); // Unauthorized
+    if (req.headers.authorization) {
+        const token = req.headers.authorization.split(" ")[1];
+        try {
+            jwt.verify(token, process.env.SECRET_KEY);
+            return next()
+        } catch (err) {
+            return res.status(401).send("Invalid Token");
         }
-
-        // Attach user to the request object
-        req.user = user;
-        next(); // Continue to the requested route
-    } catch (error) {
-        return res.sendStatus(401); // Unauthorized
     }
+    else
+        return res.status(403).send('Token required');
 };
 
 module.exports = authenticate_user;

@@ -1,22 +1,13 @@
-const User = require('../models/users');
+const jwt = require("jsonwebtoken")
 
-// Function to validate username and password
-const Validate_User = async (username, password) => {
-    // Find user by username
-    const user = await User.findOne({ username });
-    if (!user) {
-        throw new Error("User not found");
-    }
+require('custom-env').env(process.env.NODE_ENV,'./config');
 
-    // Check if the password matches
-    if (user.password !== password) {
-        throw new Error("Invalid password");
-    }
+const Create_Token = (username) => {
+    const token = jwt.sign({username:username}, process.env.SECRET_KEY)
+    return token
 
-    // Return the user ID if valid
-    return user._id;
-};
+}
 
 module.exports = {
-    Validate_User,
+    Create_Token
 };

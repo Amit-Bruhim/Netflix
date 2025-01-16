@@ -44,13 +44,29 @@
 # Content-Type: application/json
 
 # {
-#     "name": "reco2",
-#     "username": "r2",
+#     "name": "reco3",
+#     "username": "r3",
 #     "password": "1",
 #     "photo": "",
 #     "movies": ""
     
+#  }
+
+# POST http://localhost:3000/api/tokens
+# Content-Type: application/json
+
+# {
+#   "username": "r3",
+#   "password": "1"
 # }
+
+
+# GET http://localhost:3000/api/users/6788e883ef2496591fb13e7b
+# Content-Type: application/json
+# Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InIzIiwiaWF0IjoxNzM3MDI4NTM5fQ.HiLdfxL7GqsdBZQ8aQK_TBDI55m09epFk5D3UVK-llU
+
+
+
 
 # # # 67716e1e2d7374203ef574c7
 
