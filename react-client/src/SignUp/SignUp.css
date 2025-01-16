@@ -1,13 +1,15 @@
 .SignUpInput{
     margin-left: 5px;
-    width:235px;
-    height:40px
+    width:230px;
+    height:30px;
+    color: black;
+    background-color: gray;
+    
 }
 
 #formSignUp{
-    position: absolute;
-    left: 0%;
-    top: 20%;
+   position: relative;
+   padding-top: 8%;
    
 }
 
@@ -18,13 +20,21 @@
 }
 
 .form-label{
-    font-size: larger;
+    font-size: medium;
     min-width: 250px;
+    color:black;
 }
 
-formFile
-
 #formFile{
-    font-size: larger;
-    min-width: 200px;
+    font-size: medium;
+    min-width: 300x;
+    padding-bottom: 30px;
+}
+
+body{
+    background-image:url("../../public/sign\ up\ picture.jpg");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    height: 100vh;
 }
