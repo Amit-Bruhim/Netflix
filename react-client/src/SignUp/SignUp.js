@@ -4,6 +4,7 @@ import './SignUp.css';
 function SignUp() {
     return (
         <>
+           
             <div className="container justify-content-center" id="formSignUp">
                 <div className="mb-3 justify-content-center d-flex">
                     <label htmlFor="name" className="form-label ">
@@ -51,7 +52,7 @@ function SignUp() {
                 </div>
                 <div className="mb-3 justify-content-center d-flex ">
                     <label htmlFor="formFile" className="form-label">
-                       photo:
+                        photo:
                     </label>
                     <input className="justify-content-center d-flex form-control SignUpInput" type="file" id="formFile" />
                 </div>

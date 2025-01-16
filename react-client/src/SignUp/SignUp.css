@@ -2,39 +2,42 @@
     margin-left: 5px;
     width:230px;
     height:30px;
-    color: black;
+    color:blue;
     background-color: gray;
     
 }
 
 #formSignUp{
    position: relative;
-   padding-top: 8%;
+   padding-top: 11%;
+   
    
 }
 
 #signupbutton{
     position: relative;
-    left: 55%;
+    left: 58%;
    
 }
 
 .form-label{
     font-size: medium;
     min-width: 250px;
-    color:black;
+    color:white;
 }
 
 #formFile{
     font-size: medium;
-    min-width: 300x;
+    min-width: 230px;
     padding-bottom: 30px;
 }
 
 body{
-    background-image:url("../../public/sign\ up\ picture.jpg");
-    background-size: cover;
+    background-image:url("../../public/sign\ up\ picture2.jpg");
+    background-size: 100% 100%;
     background-position: center center;
     background-repeat: no-repeat;
     height: 100vh;
 }
+
+  
