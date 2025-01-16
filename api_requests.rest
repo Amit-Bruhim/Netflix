@@ -50,7 +50,16 @@
 #     "photo": "",
 #     "movies": ""
     
-# }
+#  }
+
+POST http://localhost:3000/api/tokens
+Content-Type: application/json
+
+{
+  "username": "r23",
+  "password": "1"
+}
+
 
 # # # 67716e1e2d7374203ef574c7
 
