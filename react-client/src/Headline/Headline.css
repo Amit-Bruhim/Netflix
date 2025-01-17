@@ -1,10 +1,7 @@
-#headline{
-    display: flex; 
+#headline {
+    color: aqua;
+    display: flex;
     justify-content: center;
-    font-size:xx-large;
-    color:darkturquoise;
-    margin-top: 5%;
-    margin-right: 10%;
-    
+    font-size: xx-large;
+    margin-top: 50px;
 }
-  

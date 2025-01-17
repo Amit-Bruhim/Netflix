@@ -1,13 +1,12 @@
-import Headline from '../Headline/Headline'
-import SignUpForm from '../SignUpForm/SignUpForm';
 import './SignUp.css';
-
+import SignUpForm from '../SignUpForm/SignUpForm';
+import Headline from '../Headline/Headline';
 
 function SignUp() {
     return (
         <>
-            <Headline/>
-            <SignUpForm/>
+           <Headline/> 
+           <SignUpForm/> 
         </>
     );
 }

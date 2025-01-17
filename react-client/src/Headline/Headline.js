@@ -2,11 +2,12 @@ import './Headline.css';
 
 function Headline() {
     return (
-        <>
-            <div id="headline">
-                Netflix
-            </div>
-        </>
+
+        <div id="headline">
+            Netflix
+        </div >
+
+
     );
 }
 

@@ -1,3 +1,47 @@
-#formSignUp {
-    margin-top: 5%;
+#signUpForm {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50vh;
+    margin: 0;
+}
+
+input {
+    border-radius: 5px; /* שוליים מעוגלים */
+    padding: 5px; /* שוליים פנימיים */
+    background-color:dimgray; /* צבע רקע בהיר יותר */
+    border: 2px solid black; /* גבול דק בצבע אפור */
+
+}
+
+label {
+    color: white
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+
+#formContainer {
+    background-color:rgba(0, 0, 0, 0.6); 
+    width: fit-content; 
+    height: 350px; 
+    padding-top: 30px; 
+    padding-right: 20px; 
+    padding-left: 20px; 
+    
+    margin: auto;
+    position: absolute; 
+    top: 50%; 
+    left: 50%; 
+    transform: translate(-50%, -50%); 
+    border-radius: 20px;
+    
+}
+
+
+#submit {
+    background-color:#0d6efd;
 }
