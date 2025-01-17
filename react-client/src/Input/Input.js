@@ -1,6 +1,6 @@
 import './Input.css';
 
-function Input({label, type, id}) {
+function Input({label, type, id, onChange, value}) {
     return (
         <>
             <div className="Input">
