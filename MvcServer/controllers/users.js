@@ -3,8 +3,7 @@ const mongoose = require('mongoose');
 
 const Create_User = async (req, res) => {
     const { name, username, password } = req.body;
-
-     console.log(req.body)
+    console.log(req.body)
     // Check if required fields are present
     if (!name || !username || !password) {
         return res.sendStatus(400); // Bad Request

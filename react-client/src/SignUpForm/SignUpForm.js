@@ -1,30 +1,73 @@
 import './SignUpForm.css';
-
+import { useState } from 'react';
 
 function SignUpForm() {
+    const [username, setUsername] = useState("");
+    const [password, setPassword] = useState("");
+    const [confirmPassword, setConfirmPassword] = useState("");
+    const [displayName, setDisplayName] = useState("");
+
+    const Submit = async (e) => {
+        
+        const userData = {
+            username: username,
+            password: password,
+            confirmPassword: confirmPassword,
+            name: displayName
+        };
+        try {
+            
+            const response = await fetch("http://localhost:5000/api/users", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json", 
+                },
+            
+                body: JSON.stringify(userData),
+            });
+
+            if (response.ok) {
+                const result = await response.json();
+                alert("User registered successfully!");
+                console.log(result);
+            } else {
+                const error = await response.json();
+                alert(`Error: ${error.message}`);
+            }
+        } catch (error) {
+            alert("There was an error with the request.");
+            console.error(error);
+        }
+    }
+
+
     return (
         <>
-        <div id="formContainer">
-            <form id="signUpForm">
+            <div id="formContainer">
+                <form id="signUpForm" onSubmit={Submit}>
                     <label htmlFor="Username">Username:</label>
 
-                    <input type="text" id="Username" name="Username" />
+                    <input type="text" id="Username" name="Username" value={username}
+                        onChange={(e) => setUsername(e.target.value)} />
 
                     <label htmlFor="Password">Password:</label>
 
-                    <input type="Password" id="Password" name="Password" />
+                    <input type="Password" id="Password" name="Password" value={password}
+                        onChange={(e) => setPassword(e.target.value)} />
 
                     <label htmlFor="ConfirmPassword">Confirm Password:</label>
-                    <input type="password" id="ConfirmPassword" name="ConfirmPassword" />
+                    <input type="password" id="ConfirmPassword" name="ConfirmPassword" value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)} />
 
                     <label htmlFor="DisplayName">Display Name:</label>
-                    <input type="text" id="DisplayName" name="DisplayName" />
+                    <input type="text" id="DisplayName" name="DisplayName" value={displayName}
+                        onChange={(e) => setDisplayName(e.target.value)} />
 
                     <br />
                     <input id="submit" type="submit" value="Sign Up" />
-                
 
-            </form>
+
+                </form>
             </div>
         </>
     );
