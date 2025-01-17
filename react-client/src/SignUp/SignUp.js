@@ -3,12 +3,10 @@ import SignUpForm from '../SignUpForm/SignUpForm';
 import Headline from '../Headline/Headline';
 
 function SignUp() {
-    const user = "qwas.png";
+    // const user = "qwas.png";
+    // <img src={"http://localhost:5000/pictures/qwas.png"} alt="user picture" />
     return (
         <>
-            <img src={"http://localhost:5000/pictures/qwas.png"} alt="user picture" />
-
-
             <Headline />
             <SignUpForm />
         </>

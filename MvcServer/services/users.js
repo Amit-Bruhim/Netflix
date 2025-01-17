@@ -9,11 +9,11 @@ const Register_User = async ({ name, username, password, photo }) => {
         throw new Error("Username already exists");
     }
     
+    // add the photo the data
     var path
     if (photo) {
         path = write64File(username, photo, "png")
     }
-
 
     // Create the new user object
     const new_user = new User({

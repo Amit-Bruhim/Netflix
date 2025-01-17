@@ -29,17 +29,16 @@ function SignUpForm() {
             photo: photo
 
         };
-        console.log(JSON.stringify(userData))
-        try {
 
+        try {
             const response = await fetch("http://localhost:5000/api/users", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
                 },
-
                 body: JSON.stringify(userData),
             });
+
             if (response.ok) {
                 const result = await response.json();
                 alert("Welcome to Netflix!");
@@ -51,7 +50,6 @@ function SignUpForm() {
             alert("There was an error with the request.");
         }
     }
-
 
     return (
         <>
@@ -80,11 +78,6 @@ function SignUpForm() {
 
                     <br />
                     <input id="submit" type="submit" value="Sign Up" />
-
-
-
-
-
 
                 </form>
             </div>
