@@ -68,5 +68,5 @@
         "variant": "cpp"
     },
     "C_Cpp.default.compilerPath": "/usr/bin/g++",
-    "cmake.sourceDirectory": "/mnt/c/Users/itama/Desktop/targilim/Advance Programing- Repo/Netflix_P3/RecomServer/googletest/Tests"
+    "cmake.sourceDirectory": "C:/Users/User/Desktop/Netflix/Netflix_P4/RecomServer/googletest/Tests"
 }
