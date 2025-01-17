@@ -25,6 +25,9 @@ form {
     flex-direction: column;
 }
 
+.bi-info-circle {
+    color: #4a90e2;
+  }
 
 #formContainer {
     background-color:rgba(0, 0, 0, 0.6); 
