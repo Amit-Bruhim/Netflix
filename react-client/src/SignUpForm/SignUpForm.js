@@ -6,37 +6,49 @@ function SignUpForm() {
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const [displayName, setDisplayName] = useState("");
+    const [photo, setPhoto] = useState(null);
+
+    const HandlePhoto = async (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = () => {
+                setPhoto(reader.result);
+            };
+            reader.readAsDataURL(file);
+        }
+    }
 
     const Submit = async (e) => {
-        
+
         const userData = {
             username: username,
             password: password,
             confirmPassword: confirmPassword,
-            name: displayName
+            name: displayName,
+            photo: photo
+
         };
+        console.log(JSON.stringify(userData))
         try {
-            
+
             const response = await fetch("http://localhost:5000/api/users", {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json", 
+                    "Content-Type": "application/json",
                 },
-            
+
                 body: JSON.stringify(userData),
             });
-
             if (response.ok) {
                 const result = await response.json();
-                alert("User registered successfully!");
-                console.log(result);
+                alert("Welcome to Netflix!");
             } else {
                 const error = await response.json();
                 alert(`Error: ${error.message}`);
             }
         } catch (error) {
             alert("There was an error with the request.");
-            console.error(error);
         }
     }
 
@@ -62,9 +74,16 @@ function SignUpForm() {
                     <label htmlFor="DisplayName">Display Name:</label>
                     <input type="text" id="DisplayName" name="DisplayName" value={displayName}
                         onChange={(e) => setDisplayName(e.target.value)} />
+                    <label htmlFor="photo">Photo:</label>
+                    <input type="file" id="photo" name="photo" accept='image/*'
+                        onChange={HandlePhoto} />
 
                     <br />
                     <input id="submit" type="submit" value="Sign Up" />
+
+
+
+
 
 
                 </form>

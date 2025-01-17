@@ -2,16 +2,26 @@ const user_service = require('../services/users');
 const mongoose = require('mongoose');
 
 const Create_User = async (req, res) => {
-    const { name, username, password } = req.body;
-    console.log(req.body)
+    const { name, username, password, confirmPassword, photo } = req.body;
     // Check if required fields are present
-    if (!name || !username || !password) {
-        return res.sendStatus(400); // Bad Request
+    if (!name) {
+        return res.status(400).json({message : "display Name required"}); // Bad Request
     }
-
+    if ( !username ) {
+        return res.status(400).json({message : "username required"}); // Bad Request
+    }
+    if ( !password) {
+        return res.status(400).json({message : "password required"}); // Bad Request
+    }
+    if ( !confirmPassword) {
+        return res.status(400).json({message : "confirm Password required"}); // Bad Request
+    }
+    if (confirmPassword !== password) {
+        return res.status(400).json({message : "confirm Password wrong"}); // Bad Request
+    }
     try {
         // Attempt to register the user
-        const new_user = await user_service.Register_User({ name, username, password });
+        const new_user = await user_service.Register_User({ name, username, password, photo });
         return res.status(201).json(new_user); // Created
     } catch (error) {
         // Handle known errors
