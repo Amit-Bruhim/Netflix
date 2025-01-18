@@ -78,12 +78,13 @@ function SignUpForm() {
                     <label htmlFor="photo">Photo:</label>
                     <input type="file" id="photo" name="photo" accept='image/*'
                         onChange={HandlePhoto} />
-
                     <br />
                     <input id="submit" type="submit" value="Sign Up" />
 
                 </form>
-            </div >
+                {photo && <img src={photo} id="showPhoto" />}
+                {displayName && <label id="showname">{displayName}</label>}
+                </div >
         </>
     );
 }
