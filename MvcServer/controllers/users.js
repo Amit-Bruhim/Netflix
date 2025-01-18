@@ -2,6 +2,7 @@ const user_service = require('../services/users');
 const mongoose = require('mongoose');
 
 const Create_User = async (req, res) => {
+
     const { name, username, password, confirmPassword, photo } = req.body;
     // Check if required fields are present
     if (!name || name.trim() === "") {

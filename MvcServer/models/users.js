@@ -11,7 +11,7 @@ if (!existingModel) {
         name: { type: String, required: true },
         username: { type: String, required: true, unique: true },
         password: { type: String, required: true },
-        photo: { type: String, default: "/users_photos/avatar1.png" },
+        photo: { type: String, default: "/users_photos/avatar1.png" , required: true },
         movies: { type: [mongoose.Schema.Types.ObjectId], ref: "Movie", default: [] },
         recomended: {type: Boolean, default: false},
         cppId: { type: Number, unique: true },

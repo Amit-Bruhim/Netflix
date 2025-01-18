@@ -40,6 +40,7 @@
 # GET http://localhost:3000/api/users/67766f945576823b7306f45c
 # Content-Type: application/jso
 
+
 # POST http://localhost:5000/api/users
 # Content-Type: application/json
 
@@ -49,8 +50,9 @@
 #     "password": "1",
 #     "photo": "",
 #     "movies": ""
+
     
-#  }
+ }
 
 # POST http://localhost:3000/api/tokens
 # Content-Type: application/json
