@@ -1,0 +1,51 @@
+#LogInForm {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 40vh;
+    margin: 0;
+}
+
+#SignUpbtn{
+    margin-top: 5px;
+}
+
+input {
+    border-radius: 5px;
+    background-color: dimgray;
+    border: 2px solid black;
+    width: 210px;
+}
+
+label {
+    color: white;
+    font-family: 'Open Sans', sans-serif;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+#formContainer2 {
+    background-color: rgba(0, 0, 0, 0.6);
+    width: fit-content;
+    height: 300px;
+    padding-top: 30px;
+    padding-right: 20px;
+    padding-left: 20px;
+
+    margin: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 20px;
+
+}
+
+
+#submit {
+    background-color: #0d6efd;
+    width: 80px;
+}
