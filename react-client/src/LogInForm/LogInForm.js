@@ -16,7 +16,7 @@ function LogInForm() {
         };
 
         try {
-            const response = await fetch("http://localhost:5000/api/users", {
+            const response = await fetch("http://localhost:5000/api/tokens", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -25,8 +25,8 @@ function LogInForm() {
             });
 
             if (response.ok) {
-                // const result = await response.json();
-                alert("Welcome to Netflix!");
+                const token = await response.text(); 
+                alert(`JWT: ${token}`);
             } else {
                 const error = await response.json();
                 alert(`Error: ${error.message}`);
@@ -44,8 +44,8 @@ function LogInForm() {
 
     return (
         <>
-            <div id="formContainer">
-                <form id="signUpForm" onSubmit={Submit}>
+            <div id="formContainer2">
+                <form id="LogInForm" onSubmit={Submit}>
 
                     <label htmlFor="Username">Username:</label>
                     <input type="text" id="Username" name="Username" value={username}
