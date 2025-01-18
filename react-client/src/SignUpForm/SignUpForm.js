@@ -42,7 +42,7 @@ function SignUpForm() {
             });
 
             if (response.ok) {
-                const result = await response.json();
+                // const result = await response.json();
                 alert("Welcome to Netflix!");
             } else {
                 const error = await response.json();
@@ -62,7 +62,7 @@ function SignUpForm() {
                     <input type="text" id="Username" name="Username" value={username}
                         onChange={(e) => setUsername(e.target.value)} />
 
-                    <label htmlFor="Password">Password: <i class="bi bi-info-circle" title="Password must be at least 8 characters long and include at least one letter, one number, and one special character."></i></label>
+                    <label htmlFor="Password">Password: <i className="bi bi-info-circle" title="Password must be at least 8 characters long and include at least one letter, one number, and one special character."></i></label>
 
 
                     <input type="Password" id="Password" name="Password" value={password}
@@ -72,7 +72,7 @@ function SignUpForm() {
                     <input type="password" id="ConfirmPassword" name="ConfirmPassword" value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)} />
                     <label htmlFor="DisplayName">Display Name: <i title="The display name must contain only letters."
-                        class="bi bi-info-circle"></i></label>
+                        className="bi bi-info-circle"></i></label>
                     <input type="text" id="DisplayName" name="DisplayName" value={displayName}
                         onChange={(e) => setDisplayName(e.target.value)} />
                     <label htmlFor="photo">Photo:</label>
@@ -82,7 +82,7 @@ function SignUpForm() {
                     <input id="submit" type="submit" value="Sign Up" />
 
                 </form>
-                {photo && <img src={photo} id="showPhoto" />}
+                {photo && <img src={photo} id="showPhoto" alt="selected"/>}
                 {displayName && <label id="showname">{displayName}</label>}
                 </div >
         </>
