@@ -1,4 +1,5 @@
 const User = require('../models/users');
+const { write64File } = require('../util/util')
 
 // Register a new user
 const Register_User = async ({ name, username, password, photo }) => {
@@ -7,13 +8,19 @@ const Register_User = async ({ name, username, password, photo }) => {
     if (existing_user) {
         throw new Error("Username already exists");
     }
+    
+    // add the photo the data
+    var path
+    if (photo) {
+        path = write64File(username, photo, "png")
+    }
 
     // Create the new user object
     const new_user = new User({
         name,
         username,
         password,
-        photo: photo || "/users_photos/avatar1.png",
+        photo: path || "avatar1.png",
     });
 
     // Save the user and return the created object

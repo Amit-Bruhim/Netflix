@@ -1,10 +1,9 @@
-#headline{
-    display: flex; 
+#headline {
+    color: aqua;
+    display: flex;
     justify-content: center;
-    font-size:xx-large;
-    color:darkturquoise;
-    margin-top: 5%;
-    margin-right: 10%;
-    
+    font-size: 3em;
+    margin-top: 20px;
+    font-family: 'Playfair Display', serif;
+
 }
-  

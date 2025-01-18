@@ -1,3 +1,76 @@
-#formSignUp {
-    margin-top: 5%;
+#signUpForm {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 60vh;
+    margin: 0;
+}
+
+#showPhoto {
+    position: absolute;
+    top: 50%;
+    left: 400px;
+    transform: translateY(-50%);
+    max-width: 150px;
+    border-radius: 40%;
+    border: 5px solid darkblue;
+}
+
+#showname {
+    position: absolute;
+    top: 15%;
+    left: 400px;
+    transform: translateY(-50%);
+    max-width: 150px;
+    color: gold;
+    font-size:xx-large;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    white-space: nowrap;
+    display: flex;
+    justify-content: center;
+}
+
+input {
+    border-radius: 5px;
+    background-color: dimgray;
+    border: 2px solid black;
+    width: 210px;
+}
+
+label {
+    color: white;
+    font-family: 'Open Sans', sans-serif;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+.bi-info-circle {
+    color: #4a90e2;
+}
+
+#formContainer {
+    background-color: rgba(0, 0, 0, 0.6);
+    width: fit-content;
+    height: 400px;
+    padding-top: 30px;
+    padding-right: 20px;
+    padding-left: 20px;
+
+    margin: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 20px;
+
+}
+
+
+#submit {
+    background-color: #0d6efd;
+    width: 80px;
 }

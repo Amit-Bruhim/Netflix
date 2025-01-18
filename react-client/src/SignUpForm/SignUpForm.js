@@ -1,45 +1,90 @@
 import './SignUpForm.css';
-import Input from '../Input/Input';
-import SignUpButton from '../SignUpButton/SignUpButton';
 import { useState } from 'react';
 
-
 function SignUpForm() {
+    const [username, setUsername] = useState("");
+    const [password, setPassword] = useState("");
+    const [confirmPassword, setConfirmPassword] = useState("");
+    const [displayName, setDisplayName] = useState("");
+    const [photo, setPhoto] = useState(null);
 
-    const [formData, setFormData] = useState({
-        name: '',
-        username: '',
-        password: '',
-        verification: '',
-        photo: null,
-    });
-
-    const HandleInput = (e) => {
-        const { name, value, file } = e.target;
+    const HandlePhoto = async (e) => {
+        const file = e.target.files[0];
         if (file) {
-            setFormData((data) => ({
-                ...data,
-                name: file,
-            }));
+            const reader = new FileReader();
+            reader.onload = () => {
+                setPhoto(reader.result);
+            };
+            reader.readAsDataURL(file);
         }
-        else{
-            setFormData((data) => ({
-                ...data,
-                name: value,
-            }));
+    }
+
+    const Submit = async (e) => {
+
+        e.preventDefault();
+
+        const userData = {
+            username: username,
+            password: password,
+            confirmPassword: confirmPassword,
+            name: displayName,
+            photo: photo
+
+        };
+
+        try {
+            const response = await fetch("http://localhost:5000/api/users", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(userData),
+            });
+
+            if (response.ok) {
+                const result = await response.json();
+                alert("Welcome to Netflix!");
+            } else {
+                const error = await response.json();
+                alert(`Error: ${error.message}`);
+            }
+        } catch (error) {
+            alert("There was an error with the request.");
         }
     }
 
     return (
         <>
-            <div className="container justify-content-center" id="formSignUp">
-                <Input onChange={HandleInput} value={formData.name} label="name" type="String" id="name"></Input>
-                <Input onChange={HandleInput} value={formData.username} label="username" type="String" id="username"></Input>
-                <Input onChange={HandleInput} value={formData.password} label="password" type="password" id="password"></Input>
-                <Input onChange={HandleInput} value={formData.verification} label="password verification" type="password" id="password verification"></Input>
-                <Input onChange={HandleInput} label="photo" type="file" id="formFile"></Input>
-                <SignUpButton />
-            </div>
+            <div id="formContainer">
+                <form id="signUpForm" onSubmit={Submit}>
+                    <label htmlFor="Username">Username:</label>
+
+                    <input type="text" id="Username" name="Username" value={username}
+                        onChange={(e) => setUsername(e.target.value)} />
+
+                    <label htmlFor="Password">Password: <i class="bi bi-info-circle" title="Password must be at least 8 characters long and include at least one letter, one number, and one special character."></i></label>
+
+
+                    <input type="Password" id="Password" name="Password" value={password}
+                        onChange={(e) => setPassword(e.target.value)} />
+
+                    <label htmlFor="ConfirmPassword">Confirm Password:</label>
+                    <input type="password" id="ConfirmPassword" name="ConfirmPassword" value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)} />
+                    <label htmlFor="DisplayName">Display Name: <i title="The display name must contain only letters."
+                        class="bi bi-info-circle"></i></label>
+                    <input type="text" id="DisplayName" name="DisplayName" value={displayName}
+                        onChange={(e) => setDisplayName(e.target.value)} />
+                    <label htmlFor="photo">Photo:</label>
+                    <input type="file" id="photo" name="photo" accept='image/*'
+                        onChange={HandlePhoto} />
+                    <br />
+                    <input id="submit" type="submit" value="Sign Up" />
+
+                </form>
+                {photo && <img src={photo} id="showPhoto" />}
+                {displayName && <label id="showname">{displayName}</label>}
+                </div >
         </>
     );
 }
