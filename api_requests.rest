@@ -1,19 +1,19 @@
 
-# POST http://127.0.0.1:3000/api/categories/
+# PATCH http://127.0.0.1:5000/api/categories/678f81e33791f2ceffc561dc
 # Content-Type: application/json
 
 # {
 #     "name": "ection",
-#     "promoted": true
+#     "promoted": false
 # }
 
-# GET http://127.0.0.1:3000/api/movies/677d5a6673abf7eec8f3c090/recommend
+# GET http://127.0.0.1:5000/api/movies/getAll
 # user: 677d5aae73abf7eec8f3c096
 //Content-Type: application/json
 
 
-# POST http://127.0.0.1:3000/api/movies/677d7d3c58fe456efe6e0442/recommend
-# user: 677d7c4358fe456efe6e0437
+# POST http://127.0.0.1:3000/api/movies/678e670e0f075cc97d431060/recommend
+# user: 678d0ab7a5cf16d85dae6c99
 
 # curl -i -X GET http://127.0.0.1:3000/api/movies \
 # -H "user:6775c8c829c16758a64c000d"
@@ -32,8 +32,8 @@
 # {
 #     "name": "comedy"
 
- # }
-# DELETE http://127.0.0.1:3000/api/movies/67769da5baac3767ddbfe4a8
+#  # }
+# GET http://127.0.0.1:5000/api/categories/
 
 # # Content-Type: application/json
 
@@ -41,17 +41,17 @@
 # Content-Type: application/jso
 
 
-# POST http://localhost:5000/api/users
-# Content-Type: application/json
+POST http://localhost:5000/api/users
+Content-Type: application/json
 
-# {
-#     "name": "recooooo",
-#     "username": "rfive",
-#     "password": "1",
-#     "photo": "",
-#     "movies": ""
+{
+    "name": "oren the king",
+    "username": "or",
+    "password": "1",
+    "confirm password": "1",
+    "photo": "",
+    "movies": ""
 
-    
  }
 
 # POST http://localhost:3000/api/tokens
@@ -83,7 +83,7 @@
 # Content-Type: application/json
 
 # {
-#     "name": "Updated 71ff77",
+#     "name": "test",
 #     "year": 2023,
 #     "categories": ["6775c685570f5fa0d3310a19","6775c691570f5fa0d3310a1d"],
 #     "actors": ["Actor 1", "Actor 2"],
@@ -92,18 +92,19 @@
 # }
 
 # GET http://127.0.0.1:3000/api/movies/67716db52d7374203ef574c3
-# Content-Type: application/json
+# # Content-Type: application/json
 
 # POST  http://127.0.0.1:3000/api/movies/
 # Content-Type: application/json
 
 # {
-#     "name": "mr nice guy",
+#     "name": "oren the king of nodejs",
 #     "year": 2026,
 #     "minutes": 30,
 #     "categories": [],
 #     "actors": ["itamar",  "amit bruchim"],
 #     "video": "https://example.com/inception-trailer",
+#     "display" "",
 #     "description": " good movie."
 
 # }

@@ -1,0 +1,139 @@
+import React, { useState, useEffect } from "react";
+import MovieForm from "./MovieForm/MovieForm";
+
+
+function MoviePanel({ movies, setMovies, categories }) {
+    const [selectedMovie, setSelectedMovie] = useState("");
+    const [movieAction, setMovieAction] = useState("");
+
+    return (
+        <div className="movies-panel">
+            <h2>Manage Movies</h2>
+            <div className="action-buttons">
+                <button onClick={() => setMovieAction("add")}>Add Movie</button>
+                <button onClick={() => setMovieAction("change")}>Change Movie</button>
+                <button onClick={() => setMovieAction("delete")}>Delete Movie</button>
+            </div>
+
+            {movieAction === "add" && (
+                <MovieForm
+                    categories={categories} // Pass categories to MovieForm
+                    onSubmit={async (newMovie) => {
+                        try {
+                            const response = await fetch(
+                                "http://localhost:5000/api/movies",
+                                {
+                                    method: "POST",
+                                    headers: { "Content-Type": "application/json","authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6Iml0YW1hciIsImlhdCI6MTczNzQ4OTMwMX0.Nd1K89qeySJLbsx91_YZG0UiVC2PzrB7SC4xnrItpAU" },
+                                    body: JSON.stringify(newMovie),
+                                }
+                            );
+                            if (response.ok) {
+                                const addedMovieId = await response.json();
+                                newMovie["_id"]=addedMovieId;
+                                setMovies([...movies, newMovie]);
+                                alert("Movie added successfully!");
+                            } else {
+                                alert("Failed to add movie");
+                            }
+                        } catch (error) {
+                            console.error("Error adding movie:", error);
+                        }
+                    }}
+                />
+            )}
+
+            {movieAction === "change" && (
+                <>
+                    <select
+                        value={selectedMovie}
+                        onChange={(e) => setSelectedMovie(e.target.value)}
+                    >
+                        <option value="">Select a movie</option>
+                        {movies.map((mov) => (
+                            <option key={mov._id} value={mov._id}>
+                                {mov.name}
+                            </option>
+                        ))}
+                    </select>
+                    {selectedMovie && (
+                        <MovieForm
+                            categories={categories} // Pass categories to MovieForm
+                            initialData={movies.find((mov) => mov._id === selectedMovie)}
+                            onSubmit={async (updatedMovie) => {
+                                try {
+                                    const response = await fetch(
+                                        `http://localhost:5000/api/movies/${selectedMovie}`,
+                                        {
+                                            method: "PUT",
+                                            headers: { "Content-Type": "application/json" },
+                                            body: JSON.stringify(updatedMovie),
+                                        }
+                                    );
+                                    if (response.ok) {
+                                        setMovies(
+                                            movies.map((mov) =>
+                                                mov._id === selectedMovie
+                                                    ? { ...mov, ...updatedMovie }
+                                                    : mov
+                                            )
+                                        );
+                                        alert("Movie updated successfully!");
+                                        setSelectedMovie("");
+                                        setMovieAction("");
+                                    } else {
+                                        alert("Failed to update movie");
+                                    }
+                                } catch (error) {
+                                    console.error("Error updating movie:", error);
+                                }
+                            }}
+                        />
+                    )}
+                </>
+            )}
+            {movieAction === "delete" && (
+    <div>
+        <h3>Select a movie to delete:</h3>
+        <select
+            value={selectedMovie}
+            onChange={(e) => setSelectedMovie(e.target.value)}
+        >
+            <option value="">Select a movie</option>
+            {movies.map((mov) => (
+                <option key={mov._id} value={mov._id}>
+                    {mov.name}
+                </option>
+            ))}
+        </select>
+        {selectedMovie && (
+            <button
+                onClick={async () => {
+                    try {
+                        const response = await fetch(
+                            `http://localhost:5000/api/movies/${selectedMovie}`,
+                            { method: "DELETE" }
+                        );
+                        if (response.ok) {
+                            setMovies(movies.filter((mov) => mov._id !== selectedMovie));
+                            setSelectedMovie("");
+                            alert("Movie deleted successfully!");
+                        } else {
+                            alert("Failed to delete movie");
+                        }
+                    } catch (error) {
+                        console.error("Error deleting movie:", error);
+                        alert("An error occurred while trying to delete the movie.");
+                    }
+                }}
+            >
+                Confirm Delete
+            </button>
+        )}
+    </div>
+)}
+        </div>
+    );
+}
+
+export default MoviePanel;

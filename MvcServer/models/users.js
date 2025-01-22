@@ -15,6 +15,7 @@ if (!existingModel) {
         movies: { type: [mongoose.Schema.Types.ObjectId], ref: "Movie", default: [] },
         recomended: {type: Boolean, default: false},
         cppId: { type: Number, unique: true },
+        isAdmin: {type: Boolean, default: false}
 
     });
 

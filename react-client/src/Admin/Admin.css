@@ -1,0 +1,95 @@
+.admin-container {
+    display: flex;
+    flex-direction: column; /* Stack header and panels */
+    padding: 20px;
+    background-image: url("../../public/admin.webp");
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* Header Section Styling */
+.admin-header {
+    display: flex;
+    justify-content: center; /* Center the header content */
+    align-items: center;
+    padding: 10px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.admin-header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    background-color: rgba(0, 0, 0, 0.7); /* Black background for text only */
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+
+/* Back to Home Button Styling */
+.home-button {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #007bff;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.home-button:hover {
+    background-color: #0056b3;
+}
+
+/* Panels Section */
+.panels-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    flex-grow: 1;
+}
+
+.categories-panel,
+.movies-panel {
+    background-color: rgba(0, 0, 0, 0.7); /* Dark background with transparency */
+    padding: 20px;
+    border-radius: 10px;
+    width: 45%; /* Panels take up equal width */
+    text-align: center;
+}
+
+button {
+    margin: 10px;
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+select {
+    margin: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+select[multiple] {
+    width: 100%;
+    height: auto;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}

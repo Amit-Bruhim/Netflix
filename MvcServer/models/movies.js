@@ -8,6 +8,7 @@ const Movie = new Schema({
     minutes: { type: Number, default:0 },
     categories: { type: [mongoose.Schema.Types.ObjectId], ref: 'Category', default: [] },
     actors: { type: [String], default: [] },
+    display: {type: String, default: "photos/h.jpg" },
     video: { type: String, default: "" },
     description: { type: String, default: "" },
     cpp_id: { type: Number, unique: true }, // Auto-incremented field

@@ -21,6 +21,10 @@ mongoose.connect(process.env.CONNECTION_STRING)
 // initialize app
 var app = express();
 
+//exposing the public files
+app.use("/public", express.static("./public"));
+
+
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ limit: '10mb', extended: true }));
 app.use("/pictures", express.static("./users_photos"));
