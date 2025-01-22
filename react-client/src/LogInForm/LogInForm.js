@@ -27,6 +27,7 @@ function LogInForm() {
             if (response.ok) {
                 const token = await response.text(); 
                 alert(`JWT: ${token}`);
+                // add home screen direction
             } else {
                 const error = await response.json();
                 alert(`Error: ${error.message}`);
