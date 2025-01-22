@@ -183,6 +183,12 @@ const Update_Movie = async (id, data) => {
     }
 };
 
+const Get_All_Movies = async()=>{
+    const movies = await Movie.find({}).sort({"name":1});
+    return movies;
+
+;}
+
 
 const Search_Movies = async (query_val) => {
     try {
@@ -235,5 +241,6 @@ module.exports = {
     Get_Movie_By_Id_For_User,
     Update_Movie,
     Is_Name_Taken,
-    Search_Movies
+    Search_Movies,
+    Get_All_Movies
 };

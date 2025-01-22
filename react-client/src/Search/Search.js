@@ -1,0 +1,62 @@
+import React, { useEffect, useState } from 'react';
+import './Search.css';
+import { useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
+
+function Search({ currentUser }) {
+    // State for search results
+    const [searchResults, setSearchResults] = useState([]);
+    const { query } = useParams();
+
+    // Fetch search results
+    useEffect(() => {
+        const fetchSearchResults = async () => {
+            try {
+                const response = await fetch(`http://localhost:5000/api/movies/search/${query}`, {
+                });
+                if (!response.ok) {
+                    console.log('Failed to fetch search results');
+                    return;
+                }
+                const data = await response.json();
+                setSearchResults(data);
+            } catch (error) {
+                console.error('Error fetching search results:', error);
+            }
+        };
+
+        fetchSearchResults();
+    }, [query, currentUser]);
+
+    return (
+        <div className="search-page">
+            <a href="/" className="back-home-button">Back to Home</a>
+            <h1>Search Results for: "{query}"</h1>
+            {searchResults.length > 0 ? (
+                <div className="search-results-grid">
+                    {searchResults.map((movie) => (
+                        <Link to={`/movie/${movie._id}`} key={movie._id} className="movie-link">
+                            <div className="movie-card">
+                                <img
+                                    src={"http://localhost:5000/public/" + movie.display}
+                                    alt={movie.title}
+                                    className="movie-poster"
+                                />
+                                <div className="movie-info">
+                                    <h3>{movie.name}</h3>
+                                    <p><strong>Genre:</strong> {movie.category}</p>
+                                    <p><strong>Year:</strong> {movie.year}</p>
+                                    <p><strong>Description:</strong> {movie.description}</p>
+                                </div>
+                            </div>
+                        </Link>
+                    ))}
+                </div>
+            ) : (
+                <p>No results found for your search.</p>
+            )}
+        </div>
+    );
+}
+
+export default Search;

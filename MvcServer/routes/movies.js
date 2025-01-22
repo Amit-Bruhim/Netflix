@@ -10,6 +10,9 @@ router.route('/')
     .get(authentication, movie_controller.Get_Movies_By_Categories)
     .post(movie_controller.Create_Movie);
 
+router.route('/getAll')
+    .get(movie_controller.Get_All_Movies)
+
 router.route('/search/:query')
     .get(movie_controller.Search_Movies)
 

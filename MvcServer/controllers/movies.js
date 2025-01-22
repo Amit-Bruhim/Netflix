@@ -37,6 +37,19 @@ const Create_Movie = async (req, res) => {
   }
 };
 
+// Return movie based on input id
+const Get_All_Movies = async (req, res) => {
+
+    try {
+        // Try to fetch the movie using the service
+        const movies = await movie_service.Get_All_Movies();
+        return res.status(200).json(movies); // Return the movie if found
+    } catch (error) {
+        // If the movie is not found, return 404
+        return res.sendStatus(500);
+    }
+};
+
 
 // Return movie based on input id
 const Get_Movie = async (req, res) => {
@@ -123,5 +136,6 @@ module.exports = {
     Get_Movie,
     Delete_Movie,
     Update_Movie,
-    Search_Movies
+    Search_Movies,
+    Get_All_Movies
 };
