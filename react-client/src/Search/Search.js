@@ -12,8 +12,7 @@ function Search({ currentUser }) {
     useEffect(() => {
         const fetchSearchResults = async () => {
             try {
-                const response = await fetch(`http://localhost:5000/api/movies/search/${query}`, {
-                });
+                const response = await fetch(`http://localhost:5000/api/movies/search/${query}`, {});
                 if (!response.ok) {
                     console.log('Failed to fetch search results');
                     return;
@@ -38,12 +37,18 @@ function Search({ currentUser }) {
                         <Link to={`/movie/${movie._id}`} key={movie._id} className="movie-link">
                             <div className="movie-card">
                                 <img
-                                    src={"http://localhost:5000/public/" + movie.display}
-                                    alt={movie.title}
+                                    src={
+                                        movie.display 
+                                            ? (movie.display.startsWith("data:image/") 
+                                                ? movie.display 
+                                                : `http://localhost:5000/public/${movie.display}`)
+                                            : "http://localhost:5000/public/default-image.jpg" // Fallback image
+                                    }
+                                    alt={movie.name}
                                     className="movie-poster"
                                 />
                                 <div className="movie-info">
-                                    <h3>{movie.name}</h3>
+                                    <h3>{movie.title}</h3>
                                     <p><strong>Genre:</strong> {movie.category}</p>
                                     <p><strong>Year:</strong> {movie.year}</p>
                                     <p><strong>Description:</strong> {movie.description}</p>

@@ -56,8 +56,14 @@ function MovieDetails({ currentUser }) {
             {movie ? (
                 <div className="movie-info-container">
                     <img
-                        src={"http://localhost:5000/public/" + movie.display}
-                        alt={movie.title}
+                        src={
+                            movie.display 
+                                ? (movie.display.startsWith("data:image/") 
+                                    ? movie.display 
+                                    : `http://localhost:5000/public/${movie.display}`)
+                                : "http://localhost:5000/public/default-image.jpg" // Fallback image
+                        }
+                        alt={movie.name}
                         className="movie-poster"
                     />
                     <div className="movie-meta shaded-background">
