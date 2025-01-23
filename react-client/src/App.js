@@ -7,6 +7,8 @@ import MovieDetails from './MovieDetails/MovieDetails';
 import Search from './Search/Search';
 import Admin from './Admin/Admin';
 import { useState } from 'react';
+// for test
+import LogInHomePage from './LogInHomePage/LogInHomePage';
 
 
 function App() {
@@ -14,6 +16,8 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Test */}
+        <Route path="/LogInHomePage" element={<LogInHomePage />} />
         {/* Home Page */}
         <Route path="/" element={<Home />} />
         {/* Sign Up Page */}

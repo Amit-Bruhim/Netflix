@@ -1,0 +1,11 @@
+body {
+    background-color: #141414;
+    background-image: none;
+    color: #fff;
+}
+
+.navbar-logo {
+    height: 40px; /* Adjust the size of the logo */
+    width: auto; /* Maintain the aspect ratio */
+    cursor: pointer; /* Add a pointer cursor to the image */
+}
