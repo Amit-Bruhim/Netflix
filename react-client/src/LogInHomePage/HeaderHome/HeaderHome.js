@@ -1,8 +1,10 @@
 import CtgList from './CtgList';
+import CheckAdmin from './CheckAdmin';
 import { useRef } from 'react';
 import { Link,  useNavigate } from 'react-router-dom';
 
-function HeaderHome() {
+
+function HeaderHome({currentUser}) {
 
     const navigate = useNavigate();
     const searchBox = useRef(null);
@@ -12,14 +14,11 @@ function HeaderHome() {
             navigate(`/search/${searchBox.current.value}`);
     };
 
-    const logOut = () => {
-        navigate('/');
-    };
-
 
     return (
-        <nav className="navbar navbar-expand-lg bg-body-tertiary">
-        {/* <nav className="navbar navbar-expand-lg" style={{ backgroundColor: '#141414' }}> */}
+        <nav className="navbar navbar-expand-lg bg-body-tertiary header-home">
+        {/* nav className="navbar navbar-expand-lg bg-body-tertiary">
+         <nav className="navbar navbar-expand-lg" style={{ backgroundColor: '#141414' }}> */}
             <div className="container-fluid">
                 <Link className="navbar-brand" to="/LogInHomePage">
                     <img src="/netflix_logo.png" alt="Logo" className="navbar-logo" />
@@ -40,16 +39,16 @@ function HeaderHome() {
 
                         <div className="d-flex" role="secondary-navigation">
                             <input ref={searchBox} onKeyUp={search} className="form-control me-2" type="search" placeholder="Search" aria-label="Search"></input>
-                            <li className="nav-item dropdown">
-                                <div className="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    {/* <img src="/netflix_logo.png" alt="Logo" className="navbar-logo" /> */}
+                            <div className="nav-item dropdown" style={{ width: 30, height: 30, marginTop: '8px', marginLeft: '5px' }}>
+                                <div id='userButton' className="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <img src={`http://localhost:5000/pictures/avatar1.png`} alt="UserLogo" className="navbar-userlogo" />
+                                    {/* <img src={`http://localhost:5000/pictures/${currentUser.photo}`} alt="Logo" className="navbar-logo" /> */} 
                                 </div>
-                                <ul className="dropdown-menu">   
-                                    <li><Link className="dropdown-item" to='#'>Admin Page</Link></li>  
-                                    <li><hr className="dropdown-divider" /></li>
-                                    <li><Link className="dropdown-item" to='#'>Log Out</Link></li> 
+                                <ul className="dropdown-menu dropdown-menu-end" style={{marginTop: '15px'}}>   
+                                    <CheckAdmin currentUser={currentUser} />
+                                    <li><Link className="dropdown-item" to='/'>Log Out</Link></li> 
                                 </ul>
-                            </li>
+                            </div>
 
                         </div>
 

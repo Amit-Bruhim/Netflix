@@ -5,8 +5,30 @@
     
 }
 
+.navbar-userlogo{
+    height: 30px; /* Adjust the size of the logo */
+    width: auto; /* Maintain the aspect ratio */
+    cursor: pointer; /* Add a pointer cursor to the image */
+
+}
+
+.container-fluid{
+    padding-right: calc(var(--bs-gutter-x)* 5);
+}
+
+
 #LogInHomePage{
     background-image: none;
     background-color: #141414;
     color: #fff;
+}
+
+
+#userButton{
+    color: var(--bs-navbar-active-color)
+} 
+
+.header-home{
+    position: fixed;
+    width: 100%;
 }

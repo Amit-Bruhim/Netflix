@@ -51,35 +51,49 @@ function LogInHomePage({ setCurrentUser, currentUser }) {
 
     return (
 
-        <div id="LogInHomePage">
-            <HeaderHome position='fixed' />
-            <>hello world</><br />
-            <>hello world</><br />
-            <>hello world</><br />
-            <>hello world</><br />
-            <>hello world</><br />
-            <>hello world</><br />
-            <>hello world</><br />
-            <>hello world</><br />
-            <>hello world</><br />
-            <>hello world</><br />
-            <>hello world</><br />
-            <>hello world</><br />
-            <>hello world</><br />
-            <>hello world</><br />
-            <>hello world</><br />
-            <>hello world</><br />
-            <>hello world</><br />
-            <>hello world</><br />
-            <>hello world</><br />
-            <>hello world</><br />
-            <>hello world</><br />
-            <>hello world</><br />
-            <>hello world</><br />
-            <>hello world</><br />
-            <>hello world</><br />
-            <>hello world</><br />
-            <>hello world</><br />
+
+        <div id="LogInHomePage" position='fixed'>
+            <HeaderHome id='HeaderHome' currentUser={currentUser}/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
         </div>
 
     );
