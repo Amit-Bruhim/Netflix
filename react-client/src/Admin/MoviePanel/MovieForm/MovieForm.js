@@ -27,7 +27,7 @@ function MovieForm({ initialData = {}, categories = [], onSubmit }) {
     };
 
     // Handle file upload
-    const handleFileUpload = (e) => {
+    const handleFileUpload = async (e) => {
         const file = e.target.files[0];
         if (file) {
             const reader = new FileReader();
@@ -37,6 +37,18 @@ function MovieForm({ initialData = {}, categories = [], onSubmit }) {
             reader.readAsDataURL(file);
         }
     };
+
+    const handleVideUpload = async (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = () => {
+                setMovieData({ ...movieData, video: reader.result });
+            };
+            reader.readAsDataURL(file);
+        }
+    };
+
 
     return (
         <form
@@ -77,14 +89,16 @@ function MovieForm({ initialData = {}, categories = [], onSubmit }) {
                 value={movieData.description}
                 onChange={handleChange}
             />
-
-            <label>Video URL:</label>
+<label>Video URL:</label>
+            {/* 
             <input
                 type="url"
                 name="video"
                 value={movieData.video}
-                onChange={handleChange}
-            />
+                onChange={handleVideUpload}
+            /> */}
+                        <input type="file" id="video" name="Display" accept='videp/*'
+                        onChange={handleVideUpload} />
 
 <label>Categories:</label>
 <div className="categories-list">
@@ -149,11 +163,12 @@ function MovieForm({ initialData = {}, categories = [], onSubmit }) {
                 Add Actor
             </button>
 
-            <label>Display (Image):</label>
-            <input type="file" accept="image/*" onChange={handleFileUpload} />
-            {movieData.display && (
+            <input type="file" id="Display" name="Display" accept='image/*'
+                        onChange={handleFileUpload} />
+
+            {/* {movieData.display && (
                 <img src={movieData.display} alt="Selected" />
-            )}
+            )} */}
 
             <button type="submit">Submit</button>
         </form>

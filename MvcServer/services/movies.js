@@ -3,6 +3,7 @@ const Category = require('../models/categories');
 const mongoose = require('mongoose');
 const User = require('../models/users'); 
 const appRecommSrv =  require('../app_recomsrv');
+const { write64File } = require('../util/util')
 
 
 //return all the relevant movies
@@ -67,7 +68,20 @@ const Create_Movie = async (data) => {
         }
 
         // Create and save the new movie
+
         const new_movie = new Movie(data);
+        var path
+        if(new_movie.display){
+            path = write64File("movies_display", new_movie.name, new_movie.display, "png")
+        }
+        var path_for_video
+        if(new_movie.display){
+            path_for_video = write64File("movies_files", new_movie.name, new_movie.display, "mp4")
+        }
+        new_movie.display=path
+        new_movie.video=path_for_video
+        console.log(path_for_video)
+
         const saved_movie = await new_movie.save();
 
         // Add the movie to each category it belongs to
@@ -75,9 +89,10 @@ const Create_Movie = async (data) => {
             { _id: { $in: data.categories } },
             { $push: { movies: saved_movie._id } }
         );
-
         return saved_movie;
     } catch (error) {
+        console.log("44444444")
+        console.log(error)
         throw error; // Re-throw the error to the controller
     }
 };
@@ -173,6 +188,16 @@ const Update_Movie = async (id, data) => {
             data,
             { new: true, runValidators: true }
         );
+        var path
+        if(new_movie.display){
+            path = write64File("movies_display", new_movie.name, new_movie.display, "png")
+        }
+        var path_for_video
+        if(new_movie.display){
+            path_for_video = write64File("movies_files", new_movie.name, new_movie.display, "mp4")
+        }
+        updated_movie.display=path
+        updated_movie.video=path_for_video
 
         // Add the movie to the new categories
         await Category.updateMany({ _id: { $in: data.categories } }, { $push: { movies: id } });

@@ -48,7 +48,7 @@ function Search({ currentUser }) {
                                     className="movie-poster"
                                 />
                                 <div className="movie-info">
-                                    <h3>{movie.title}</h3>
+                                <h1>{movie.name}</h1>
                                     <p><strong>Genre:</strong> {movie.category}</p>
                                     <p><strong>Year:</strong> {movie.year}</p>
                                     <p><strong>Description:</strong> {movie.description}</p>

@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import MovieDetails from './MovieDetails/MovieDetails';
 import Search from './Search/Search';
 import Admin from './Admin/Admin';
+import Video from './Video/Video';
 import { useState } from 'react';
 // for test
 import LogInHomePage from './LogInHomePage/LogInHomePage';
@@ -28,6 +29,8 @@ function App() {
         <Route path="/movie/:movieId" element={<MovieDetails currentUser={currentUser}/>}/>
         {/* Search Results Page */}
         <Route path="/search/:query" element={<Search currentUser={currentUser}/>}/>
+        {/* Video Page for each movie */}
+        <Route path="/video/:movieId" element={<MovieDetails currentUser={currentUser}/>}/>
         {/* admin page */}
         <Route path="/admin" element={<Admin currentUser={currentUser}/>}/>
       </Routes>
