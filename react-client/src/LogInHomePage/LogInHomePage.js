@@ -16,31 +16,29 @@ function LogInHomePage({ setCurrentUser, currentUser }) {
                         method: "GET",
                         headers: {
                             "Content-Type": "application/json",
-                            "Authorization": `Bearer ${token}`,
+                            "token": token,
                         },
-                    });
+                    });                  
 
                     if (!response.ok) {
                         alert("Token authorization failed");
                     } else {
                         const data = await response.json();
                         const username = data.username;
-
-                        const req_format_token = `Bearer ${token.replace(/^"|"$/g, '')}`;
-
+                        
                         const curUserResponse = await fetch(`http://localhost:5000/api/users/username/${username}`, {
                             method: "GET",
                             headers: {
                                 "Content-Type": "application/json",
-                                "Authorization": req_format_token
+                                "Authorization": token
                             },
                         });
-                        setCurrentUser(await curUserResponse.json())
-
+                        const userData = await curUserResponse.json();
+                        setCurrentUser(userData);
                     }
 
                 } catch (error) {
-
+                    console.error(error);
                 }
             }
         };
@@ -48,6 +46,10 @@ function LogInHomePage({ setCurrentUser, currentUser }) {
         checkToken();
 
     }, []);
+
+    useEffect(() => {
+        console.log(currentUser); // Log when `currentUser` changes
+    }, [currentUser]);
 
     return (
 

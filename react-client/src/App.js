@@ -16,14 +16,14 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Test */}
-        <Route path="/LogInHomePage" element={<LogInHomePage setCurrentUser={setCurrentUser} currentUser={currentUser}/>} />
         {/* Home Page */}
         <Route path="/" element={<Home />} />
         {/* Sign Up Page */}
         <Route path="/signup" element={<SignUp />} />
         {/* Log In Page */}
         <Route path="/login" element={<LogIn setCurrentUser={setCurrentUser}/>} />
+        {/* Log In Home Page */}
+        <Route path="/LogInHomePage" element={<LogInHomePage setCurrentUser={setCurrentUser} currentUser={currentUser}/>} />
         {/*show movie details and recom*/}
         <Route path="/movie/:movieId" element={<MovieDetails currentUser={currentUser}/>}/>
         {/* Search Results Page */}

@@ -127,3 +127,8 @@
 # GET http://localhost:5000/api/users/username/barak_kababia
 # Content-Type: application/json
 # Authorization: bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImJhcmFrX2thYmFiaWEiLCJpYXQiOjE3Mzc2NDgyNzR9.0tpNLBHmr4dbCv4xnG5Cq0cpYmlS5P7MWTxPTY10cvI
+
+GET http://localhost:5000/api/tokens
+Content-Type: application/json
+token: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImJhcmFrX2thYmFiaWEiLCJpYXQiOjE3Mzc2Njk1MTZ9.AUcAPmjPuKQpwoO7CNleatp-JwUEwr68kZhpbacMBos
+
