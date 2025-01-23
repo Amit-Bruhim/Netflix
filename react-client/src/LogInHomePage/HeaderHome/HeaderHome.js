@@ -1,7 +1,17 @@
 import CtgList from './CtgList';
-import { Link } from 'react-router-dom';
+import { useRef } from 'react';
+import { Link,  useNavigate } from 'react-router-dom';
 
 function HeaderHome() {
+
+    const navigate = useNavigate();
+    const searchBox = useRef(null);
+
+    const search = (event) => {
+        if (event.key === 'Enter')
+            navigate(`/search/${searchBox.current.value}`);
+    }
+
 
     return (
         <nav className="navbar navbar-expand-lg bg-body-tertiary">
@@ -24,10 +34,9 @@ function HeaderHome() {
                             </li>
                         </ul>
 
-                        {/* <form className="d-flex" role="search">
-                            <input className="form-control me-2" type="search" placeholder="Search" aria-label="Search"></input>
-                                <button className="btn btn-outline-success" type="submit">Search</button>
-                        </form> */}
+                        <div className="d-flex" role="secondary-navigation">
+                            <input ref={searchBox} onKeyUp={search} className="form-control me-2" type="search" placeholder="Search" aria-label="Search"></input>
+                        </div>
 
                     </div> 
             </div>
