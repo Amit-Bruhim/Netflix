@@ -4,11 +4,11 @@ import Headline from '../Headline/Headline';
 
 function SignUp() {
     return (
-        <>
+        <div className="login-container">
             <Headline />
             <LogInForm/>
-        </>
+        </div>
     );
 }
 
-export default SignUp;
+export default SignUp;

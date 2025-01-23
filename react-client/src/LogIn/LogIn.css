@@ -1,11 +1,7 @@
-
-body{
-    background-image:url("../../public/signUpPicture2.jpg");
+.login-container{
+    background-image:url("../../public/HomePic2.webp");
     background-size: 100% auto;
     background-position: center top;
     background-repeat: no-repeat;
     height: 100vh;
 }
-
-
-  

@@ -17,13 +17,13 @@ function App() {
     <BrowserRouter>
       <Routes>
         {/* Test */}
-        <Route path="/LogInHomePage" element={<LogInHomePage />} />
+        <Route path="/LogInHomePage" element={<LogInHomePage currentUser={currentUser}/>} />
         {/* Home Page */}
         <Route path="/" element={<Home />} />
         {/* Sign Up Page */}
         <Route path="/signup" element={<SignUp />} />
         {/* Log In Page */}
-        <Route path="/login" element={<LogIn />} />
+        <Route path="/login" element={<LogIn setCurrentUser={setCurrentUser}/>} />
         {/*show movie details and recom*/}
         <Route path="/movie/:movieId" element={<MovieDetails currentUser={currentUser}/>}/>
         {/* Search Results Page */}

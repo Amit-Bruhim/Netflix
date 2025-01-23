@@ -2,7 +2,7 @@ import './LogInForm.css';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-function LogInForm() {
+function LogInForm({setCurrentUser}) {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
 
@@ -26,8 +26,9 @@ function LogInForm() {
 
             if (response.ok) {
                 const token = await response.text(); 
-                alert(`JWT: ${token}`);
-                // add home screen direction
+                // alert(`JWT: ${token}`);
+                setCurrentUser()
+                navigate('/LogInHomePage')
             } else {
                 const error = await response.json();
                 alert(`Error: ${error.message}`);
