@@ -11,4 +11,4 @@ function SignUp({setCurrentUser}) {
     );
 }
 
-export default SignUp;
+export default SignUp;
