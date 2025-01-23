@@ -67,7 +67,23 @@ const Get_User = async (req, res) => {
 };
 
 
+// Get user details by Username
+const Get_User_By_Username = async (req, res) => {
+    const username = req.params.username;
+
+    try {
+        // Fetch the user without the password field
+        const user = await user_service.Get_User_By_UserName(username);
+        return res.status(200).json(user); // Return the user details
+    } catch (error) {
+        // If the user is not found, return 404
+        return res.sendStatus(404);
+    }
+};
+
+
 module.exports = {
     Create_User,
     Get_User,
+    Get_User_By_Username
 };

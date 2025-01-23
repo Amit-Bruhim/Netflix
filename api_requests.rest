@@ -41,18 +41,18 @@
 # Content-Type: application/jso
 
 
-POST http://localhost:5000/api/users
-Content-Type: application/json
+# POST http://localhost:5000/api/users
+# Content-Type: application/json
 
-{
-    "name": "oren the king",
-    "username": "or",
-    "password": "1",
-    "confirm password": "1",
-    "photo": "",
-    "movies": ""
+# {
+#     "name": "oren the king",
+#     "username": "or",
+#     "password": "1",
+#     "confirm password": "1",
+#     "photo": "",
+#     "movies": ""
 
- }
+#  }
 
 # POST http://localhost:3000/api/tokens
 # Content-Type: application/json
@@ -118,3 +118,12 @@ Content-Type: application/json
 
 # GET http://127.0.0.1:3000/api/categories/676f211b16bf408fcefd1bc1
 
+
+# GET http://localhost:5000/api/users/username/amit_bruhim
+# Content-Type: application/json
+# Authorization: bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImJhcmFrX2thYmFiaWEiLCJpYXQiOjE3Mzc2NDYzMTd9.o2CQhczd1gUaWeQL4qjBKg-McT-XAbIO04hDGqC9FWs
+
+
+# GET http://localhost:5000/api/users/username/barak_kababia
+# Content-Type: application/json
+# Authorization: bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImJhcmFrX2thYmFiaWEiLCJpYXQiOjE3Mzc2NDgyNzR9.0tpNLBHmr4dbCv4xnG5Cq0cpYmlS5P7MWTxPTY10cvI
