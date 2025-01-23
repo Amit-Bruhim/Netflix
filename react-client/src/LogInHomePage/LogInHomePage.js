@@ -8,8 +8,21 @@ function LogInHomePage({currentUser}) {
 
     return (
 
-        <div id="LogInHomePage">
-            <HeaderHome  position='fixed'/>
+        <div id="LogInHomePage" position='fixed'>
+            <HeaderHome id='HeaderHome' currentUser={currentUser}/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
+            <>hello world</><br/>
             <>hello world</><br/>
             <>hello world</><br/>
             <>hello world</><br/>
