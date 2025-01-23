@@ -26,8 +26,8 @@ function LogInForm({setCurrentUser}) {
 
             if (response.ok) {
                 const token = await response.text(); 
-                console.log(`JWT: ${token}`);
                 const req_format_token = `Bearer ${token.replace(/^"|"$/g, '')}`;
+                localStorage.setItem("token", req_format_token)
 
                 const curUserResponse = await fetch(`http://localhost:5000/api/users/username/${userData.username}`, {
                     method: "GET",
