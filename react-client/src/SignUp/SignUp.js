@@ -6,10 +6,10 @@ function SignUp() {
     // const user = "qwas.png";
     // <img src={"http://localhost:5000/pictures/qwas.png"} alt="user picture" />
     return (
-        <>
+        <div className='singUp-container'>
             <Headline />
             <SignUpForm />
-        </>
+        </div>
     );
 }
 
