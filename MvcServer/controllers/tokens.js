@@ -30,6 +30,19 @@ const Create_Token = async (req, res) => {
 
 };
 
+const Verify_User = async (req, res) => {
+    const { token } = req.body;
+    if(!token){
+        return res.status(400).json({message : "token required"}); // Bad Request
+    }
+    username = token_service.Verify_User(token)
+    if(!username){
+        return res.status(400).json({message : "invalid token"}); // Bad Request
+    }
+    return res.status(200).json({ username });};
+
+
 module.exports = {
     Create_Token,
+    Verify_User,
 };

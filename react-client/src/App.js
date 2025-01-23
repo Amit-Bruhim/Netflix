@@ -17,7 +17,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         {/* Test */}
-        <Route path="/LogInHomePage" element={<LogInHomePage currentUser={currentUser}/>} />
+        <Route path="/LogInHomePage" element={<LogInHomePage setCurrentUser={setCurrentUser} currentUser={currentUser}/>} />
         {/* Home Page */}
         <Route path="/" element={<Home />} />
         {/* Sign Up Page */}

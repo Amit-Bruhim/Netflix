@@ -1,7 +1,11 @@
-.login-container{
-    background-image:url("../../public/HomePic2.webp");
-    background-size: 100% auto;
-    background-position: center top;
-    background-repeat: no-repeat;
+.login-container {
+    background-image: url("../../public/h.jpg");
+    background-size: cover;
+    background-position: center;
     height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: rgb(255, 255, 255);
+    text-align: center;
 }
