@@ -9,9 +9,11 @@ router.route('/')
 
 // Define GET for the `/api/users/:id` endpoint
 router.route('/:id')
-// Define GET for the `/api/users/:id` endpoint
-router.route('/:id')
     .get(authentication, user_controller.Get_User);
+
+// Define GET for the `/api/users/:id` endpoint
+router.route('/username/:username')
+    .get(authentication, user_controller.Get_User_By_Username);
 
 // Export the router
 module.exports = router;

@@ -26,8 +26,18 @@ function LogInForm({setCurrentUser}) {
 
             if (response.ok) {
                 const token = await response.text(); 
-                // alert(`JWT: ${token}`);
-                setCurrentUser()
+                console.log(`JWT: ${token}`);
+                const req_format_token = `Bearer ${token.replace(/^"|"$/g, '')}`;
+
+                const curUserResponse = await fetch(`http://localhost:5000/api/users/username/${userData.username}`, {
+                    method: "GET",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": req_format_token
+                    },
+                });
+                setCurrentUser(await curUserResponse.json())
+
                 navigate('/LogInHomePage')
             } else {
                 const error = await response.json();
