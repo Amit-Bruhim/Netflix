@@ -1,12 +1,10 @@
 import CtgList from './CtgList';
 import CheckAdmin from './CheckAdmin';
-
 import { useState, useRef, useEffect } from 'react';
-
 import { Link,  useNavigate } from 'react-router-dom';
 
 
-function HeaderHome({currentUser, isAdmin}) {
+function HeaderHome({currentUser, isAdmin, logout}) {
 
     const [curUserPhoto, setCurUserPhoto] = useState([]);
 
@@ -74,7 +72,7 @@ function HeaderHome({currentUser, isAdmin}) {
                                 </div>
                                 <ul className="dropdown-menu dropdown-menu-end" style={{marginTop: '15px'}}>   
                                     <CheckAdmin isAdmin={isAdmin} />
-                                    <li><Link className="dropdown-item" to='/'>Log Out</Link></li> 
+                                    <li><button className="dropdown-item" style={{margin: '0'}} onClick={() => logout(navigate)}>Log Out</button></li>
                                 </ul>
                             </div>
 

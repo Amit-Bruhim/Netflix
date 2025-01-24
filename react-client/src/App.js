@@ -69,15 +69,13 @@ function App() {
     <BrowserRouter>
       <Routes>
         {/* Test */}
-        <Route path="/LogInHomePage" element={<LogInHomePage currentUser={currentUser} isAdmin={isAdmin} />} />
-
+        <Route path="/LogInHomePage" element={<LogInHomePage currentUser={currentUser} isAdmin={isAdmin} logout={logout} />} />
         {/* Home Page */}
         <Route path="/" element={<Home />} />
         {/* Sign Up Page */}
         <Route path="/signup" element={<SignUp />} />
         {/* Log In Page */}
         <Route path="/login" element={<LogIn setCurrentUser={setCurrentUser} setIsAdmin={setIsAdmin} />} />
-
         {/*show movie details and recom*/}
         <Route path="/movie/:movieId" element={<MovieDetails currentUser={currentUser} />} />
         {/* Search Results Page */}
