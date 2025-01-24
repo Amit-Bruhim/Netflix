@@ -50,7 +50,7 @@ function MovieDetails({ currentUser }) {
     return (
         <div className="movie-details">
             {/* back to Home Button */}
-            <a href="" className="back-home-button">Back to Home</a>
+            <a href="/LogInHomePage" className="back-home-button">Back to Home</a>
 
             {/* movie details Section */}
             {movie ? (

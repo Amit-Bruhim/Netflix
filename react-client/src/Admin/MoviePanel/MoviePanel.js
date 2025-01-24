@@ -20,6 +20,7 @@ function MoviePanel({ movies, setMovies, categories }) {
                     categories={categories} // Pass categories to MovieForm
                     onSubmit={async (newMovie) => {
                         try {
+                            
                             const response = await fetch(
                                 "http://localhost:5000/api/movies",
                                 {
@@ -62,11 +63,12 @@ function MoviePanel({ movies, setMovies, categories }) {
                             initialData={movies.find((mov) => mov._id === selectedMovie)}
                             onSubmit={async (updatedMovie) => {
                                 try {
+                                    const token = localStorage.getItem("token")
                                     const response = await fetch(
                                         `http://localhost:5000/api/movies/${selectedMovie}`,
                                         {
                                             method: "PUT",
-                                            headers: { "Content-Type": "application/json" },
+                                            headers: { "Content-Type": "application/json", "Authorization": token },
                                             body: JSON.stringify(updatedMovie),
                                         }
                                     );
@@ -110,9 +112,11 @@ function MoviePanel({ movies, setMovies, categories }) {
             <button
                 onClick={async () => {
                     try {
+                        const token = localStorage.getItem("token")
                         const response = await fetch(
                             `http://localhost:5000/api/movies/${selectedMovie}`,
-                            { method: "DELETE" }
+                            { method: "DELETE",
+                                headers: { "Content-Type": "application/json" , "Authorization": token } }
                         );
                         if (response.ok) {
                             setMovies(movies.filter((mov) => mov._id !== selectedMovie));
