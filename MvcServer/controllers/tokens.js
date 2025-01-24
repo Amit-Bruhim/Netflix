@@ -37,11 +37,11 @@ const Verify_User = async (req, res) => {
     if(!token){
         return res.status(400).json({message : "token required"}); // Bad Request
     }
-    username = token_service.Verify_User(token)
-    if(!username){
+    data = token_service.Verify_User(token)
+    if(!data){
         return res.status(400).json({message : "invalid token"}); // Bad Request
     }
-    return res.status(200).json({ username });};
+    return res.status(200).json( data );};
 
 
 module.exports = {

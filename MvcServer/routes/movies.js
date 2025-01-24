@@ -2,12 +2,12 @@ const express = require('express');
 const router = express.Router();
 const movie_controller = require('../controllers/movies');
 const recommend_controller = require('../controllers/recommend');
-const authentication = require('../middleware/authenticate_user');
+const {authenticate_user, admin_required} = require('../middleware/authenticate_user');
 
 
 // Define GET and POST for the `/api/movies` endpoint
 router.route('/')
-    .get(authentication, movie_controller.Get_Movies_By_Categories)
+    .get(authenticate_user, movie_controller.Get_Movies_By_Categories)
     .post(movie_controller.Create_Movie);
 
 router.route('/getAll')
@@ -18,8 +18,8 @@ router.route('/search/:query')
 
 // Add the recommendation-related routes
 router.route('/:id/recommend')
-    .post(authentication, recommend_controller.Update_Contain_Movie)
-    .get(authentication, recommend_controller.Get_Recommendations);
+    .post(authenticate_user, recommend_controller.Update_Contain_Movie)
+    .get(authenticate_user, recommend_controller.Get_Recommendations);
 
 router.route('/:id')
     .get(movie_controller.Get_Movie)

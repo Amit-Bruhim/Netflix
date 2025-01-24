@@ -10,8 +10,8 @@ const Create_Token = (data) => {
 const Verify_User = (Token) => {
     const token = Token.split(" ")[1];
     try {
-        const user = jwt.verify(token, process.env.SECRET_KEY);
-        return user.username
+        const data = jwt.verify(token, process.env.SECRET_KEY);
+        return data
     } catch (err) {
         return null
     }
