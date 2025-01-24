@@ -20,6 +20,7 @@ RUN apt-get update && apt-get install -y iputils-ping net-tools
 # ENV NODE_ENV=local
 ENV CONNECTION_STRING='mongodb://mongosrv:27017/Netflix'
 ENV PORT=4000
+ENV SECRET_KEY="i am the secret key"
 
 # Expose the port your app runs on (replace 4000 with your app's port if needed)
 EXPOSE 4000

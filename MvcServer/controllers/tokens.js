@@ -33,7 +33,7 @@ const Create_Token = async (req, res) => {
 };
 
 const Verify_User = async (req, res) => {
-    const { token } = req.body;
+    const token = req.headers.token;
     if(!token){
         return res.status(400).json({message : "token required"}); // Bad Request
     }
