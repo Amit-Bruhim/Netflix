@@ -4,6 +4,7 @@ import MoviesByCtg from './MoviesByCtg/MoviesByCtg.js';
 
 
 function LogInHomePage({ currentUser, isAdmin }) {
+    
 
     return (
 
