@@ -15,6 +15,7 @@ import LogInHomePage from './LogInHomePage/LogInHomePage';
 function App() {
   const [currentUser, setCurrentUser] = useState(null);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const autoLogin = async () => {
@@ -44,6 +45,7 @@ function App() {
 
         }
       }
+      setLoading(false);
     };
     autoLogin();
   }, []);
@@ -60,6 +62,9 @@ function App() {
     logout(navigate)
   }
 
+  if(loading){
+    return <div></div>
+  }
   return (
     <BrowserRouter>
       <Routes>
