@@ -50,6 +50,7 @@ form {
 
 .bi-info-circle {
     color: #4a90e2;
+    cursor: help;
 }
 
 #formContainer {
