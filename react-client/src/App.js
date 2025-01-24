@@ -13,17 +13,19 @@ import LogInHomePage from './LogInHomePage/LogInHomePage';
 
 function App() {
   const[currentUser, setCurrentUser] = useState(null);
+  const[isAdmin, setIsAdmin] = useState(false);
+
   return (
     <BrowserRouter>
       <Routes>
         {/* Test */}
-        <Route path="/LogInHomePage" element={<LogInHomePage setCurrentUser={setCurrentUser} currentUser={currentUser}/>} />
+        <Route path="/LogInHomePage" element={<LogInHomePage setCurrentUser={setCurrentUser} currentUser={currentUser} isAdmin={isAdmin}/>} />
         {/* Home Page */}
         <Route path="/" element={<Home />} />
         {/* Sign Up Page */}
         <Route path="/signup" element={<SignUp />} />
         {/* Log In Page */}
-        <Route path="/login" element={<LogIn setCurrentUser={setCurrentUser}/>} />
+        <Route path="/login" element={<LogIn setCurrentUser={setCurrentUser} setIsAdmin={setIsAdmin}/>} />
         {/*show movie details and recom*/}
         <Route path="/movie/:movieId" element={<MovieDetails currentUser={currentUser}/>}/>
         {/* Search Results Page */}

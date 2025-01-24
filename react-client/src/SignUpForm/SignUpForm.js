@@ -1,7 +1,11 @@
 import './SignUpForm.css';
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+
 
 function SignUpForm() {
+    const navigate = useNavigate();
+
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
@@ -44,6 +48,8 @@ function SignUpForm() {
             if (response.ok) {
                 // const result = await response.json();
                 alert("Welcome to Netflix!");
+                navigate('/login');
+
             } else {
                 const error = await response.json();
                 alert(`Error: ${error.message}`);

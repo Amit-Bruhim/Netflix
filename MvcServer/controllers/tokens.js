@@ -23,9 +23,11 @@ const Create_Token = async (req, res) => {
     if (user.password !== password) {
         return res.status(400).json({message : "incorrect password"}); // Bad Request
     }
-    
-    token = token_service.Create_Token(username)
-    return res.status(201).json(token);
+    const isAdmin = user.isAdmin
+    const userID = user._id
+
+    token = token_service.Create_Token({userID, isAdmin})
+    return res.status(201).json({token, isAdmin, userID});
 
 
 };

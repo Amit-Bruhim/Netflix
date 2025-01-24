@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import { Link,  useNavigate } from 'react-router-dom';
 
 
-function HeaderHome({currentUser}) {
+function HeaderHome({currentUser, isAdmin}) {
 
     const navigate = useNavigate();
     const searchBox = useRef(null);
@@ -45,7 +45,7 @@ function HeaderHome({currentUser}) {
                                     {/* <img src={`http://localhost:5000/pictures/${currentUser.photo}`} alt="Logo" className="navbar-logo" /> */} 
                                 </div>
                                 <ul className="dropdown-menu dropdown-menu-end" style={{marginTop: '15px'}}>   
-                                    <CheckAdmin currentUser={currentUser} />
+                                    <CheckAdmin isAdmin={isAdmin} />
                                     <li><Link className="dropdown-item" to='/'>Log Out</Link></li> 
                                 </ul>
                             </div>

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 
-function CheckAdmin( {currentUser} ){
-    if(currentUser.isAdmin){
+function CheckAdmin({isAdmin}){
+    if(isAdmin){
         return (
             <>
                 <li><Link className="dropdown-item" to='/admin'>Admin Page</Link></li>  

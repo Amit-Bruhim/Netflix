@@ -2,7 +2,7 @@ import './LogInForm.css';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-function LogInForm({setCurrentUser}) {
+function LogInForm({setCurrentUser, setIsAdmin}) {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
 
@@ -25,19 +25,12 @@ function LogInForm({setCurrentUser}) {
             });
 
             if (response.ok) {
-                const token = await response.text(); 
+                const data = await response.json(); 
+                const {token, isAdmin, userID} = data
                 const req_format_token = `Bearer ${token.replace(/^"|"$/g, '')}`;
                 localStorage.setItem("token", req_format_token)
-
-                const curUserResponse = await fetch(`http://localhost:5000/api/users/username/${userData.username}`, {
-                    method: "GET",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Authorization": req_format_token
-                    },
-                });
-                setCurrentUser(await curUserResponse.json())
-
+                setCurrentUser(userID)
+                setIsAdmin(isAdmin)
                 navigate('/LogInHomePage')
             } else {
                 const error = await response.json();

@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
 
 
-function LogInHomePage({ setCurrentUser, currentUser }) {
+function LogInHomePage({ setCurrentUser, currentUser, isAdmin }) {
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -49,11 +49,13 @@ function LogInHomePage({ setCurrentUser, currentUser }) {
 
     }, []);
 
+    
+
     return (
 
 
         <div id="LogInHomePage" position='fixed'>
-            <HeaderHome id='HeaderHome' currentUser={currentUser}/>
+            <HeaderHome id='HeaderHome' currentUser={currentUser} isAdmin = {isAdmin}/>
             <>hello world</><br/>
             <>hello world</><br/>
             <>hello world</><br/>
