@@ -15,11 +15,13 @@ import LogInHomePage from './LogInHomePage/LogInHomePage';
 function App() {
   const [currentUser, setCurrentUser] = useState(null);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const autoLogin = async () => {
       const token = localStorage.getItem("token");
       if (token) {
+        // console.log(token)
         try {
           const response = await fetch("http://localhost:5000/api/tokens", {
             method: "GET",
@@ -29,20 +31,40 @@ function App() {
             },
           });
           if (response.status === 200) {
-            setCurrentUser(response.data.userID);
-            setIsAdmin(response.data.isAdmin);
+            const data = await response.json();
+            setCurrentUser(data.userID);
+            setIsAdmin(data.isAdmin);
+          }
+          if (response.status === 400) {
+            alert("aaa")
           }
         }
 
         catch (error) {
-          alert("impelement sign out")
+          alert("implement sign out")
 
         }
       }
+      setLoading(false);
     };
     autoLogin();
   }, []);
 
+  function logout(navigate) {
+    setIsAdmin(false);
+    localStorage.removeItem("token");
+    setCurrentUser(null);
+    navigate("/");
+  }
+
+  function expiredToken(navigate){
+    alert("Invalid token, please log in again");
+    logout(navigate)
+  }
+
+  if(loading){
+    return <div></div>
+  }
   return (
     <BrowserRouter>
       <Routes>

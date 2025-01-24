@@ -1,12 +1,14 @@
 import CtgList from './CtgList';
 import CheckAdmin from './CheckAdmin';
-import { useRef, useEffect } from 'react';
+
+import { useState, useRef, useEffect } from 'react';
+
 import { Link,  useNavigate } from 'react-router-dom';
 
 
 function HeaderHome({currentUser, isAdmin}) {
 
-    const [curUserJSON, setCurUser] = useState([]);
+    const [curUserPhoto, setCurUserPhoto] = useState([]);
 
     const navigate = useNavigate();
     const searchBox = useRef(null);
@@ -33,12 +35,12 @@ function HeaderHome({currentUser, isAdmin}) {
             catch {
                 console.log("failed")
             }
-            console.log(response.json())
             const userdetails = await response.json();
-            setCurUser(userdetails);
+            setCurUserPhoto(userdetails.photo);
         }
         getUser();
     }, []);
+
 
 
     return (
@@ -67,8 +69,8 @@ function HeaderHome({currentUser, isAdmin}) {
                             <input ref={searchBox} onKeyUp={search} className="form-control me-2" type="search" placeholder="Search" aria-label="Search"></input>
                             <div className="nav-item dropdown" style={{ width: 30, height: 30, marginTop: '8px', marginLeft: '5px' }}>
                                 <div id='userButton' className="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    <img src={`http://localhost:5000/pictures/avatar1.png`} alt="UserLogo" className="navbar-userlogo" />
-                                    {/* <img src={`http://localhost:5000/pictures/${curUserJSON.photo}`} alt="Logo" className="navbar-logo" />  */}
+                                    {/* <img src={`http://localhost:5000/pictures/avatar1.png`} alt="UserLogo" className="navbar-userlogo" /> */}
+                                    <img src={`http://localhost:5000/pictures/${curUserPhoto}`} alt="Logo" className="navbar-logo" /> 
                                 </div>
                                 <ul className="dropdown-menu dropdown-menu-end" style={{marginTop: '15px'}}>   
                                     <CheckAdmin isAdmin={isAdmin} />
