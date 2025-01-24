@@ -1,6 +1,6 @@
 import MoviesList from './MoviesList.js';
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+
 
 function MoviesByCtg(){
 
@@ -30,6 +30,7 @@ function MoviesByCtg(){
     const CtgItem = ({ name }) => {
         return ( <div className="CtgMovHeader">
                     <h4>{name}</h4><br/>
+                    <MoviesList ctgName={name} />
                 </div> );
     };
 

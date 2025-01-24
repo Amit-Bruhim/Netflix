@@ -67,8 +67,7 @@ function HeaderHome({currentUser, isAdmin, logout}) {
                             <input ref={searchBox} onKeyUp={search} className="form-control me-2" type="search" placeholder="Search" aria-label="Search"></input>
                             <div className="nav-item dropdown" style={{ width: 30, height: 30, marginTop: '8px', marginLeft: '5px' }}>
                                 <div id='userButton' className="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    {/* <img src={`http://localhost:5000/pictures/avatar1.png`} alt="UserLogo" className="navbar-userlogo" /> */}
-                                    <img src={`http://localhost:5000/pictures/${curUserPhoto}`} alt="Logo" className="navbar-logo" /> 
+                                    <img src={`http://localhost:5000/pictures/${curUserPhoto}`} alt="UserLogo" className="navbar-userlogo" />
                                 </div>
                                 <ul className="dropdown-menu dropdown-menu-end" style={{marginTop: '15px'}}>   
                                     <CheckAdmin isAdmin={isAdmin} />
