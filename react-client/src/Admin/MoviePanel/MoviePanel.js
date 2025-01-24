@@ -20,12 +20,12 @@ function MoviePanel({ movies, setMovies, categories }) {
                     categories={categories} // Pass categories to MovieForm
                     onSubmit={async (newMovie) => {
                         try {
-                            
+                            const token = localStorage.getItem("token")
                             const response = await fetch(
                                 "http://localhost:5000/api/movies",
                                 {
                                     method: "POST",
-                                    headers: { "Content-Type": "application/json","authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6Iml0YW1hciIsImlhdCI6MTczNzQ4OTMwMX0.Nd1K89qeySJLbsx91_YZG0UiVC2PzrB7SC4xnrItpAU" },
+                                    headers: { "Content-Type": "application/json","authorization": token },
                                     body: JSON.stringify(newMovie),
                                 }
                             );
