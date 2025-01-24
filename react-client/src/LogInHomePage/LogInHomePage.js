@@ -56,46 +56,24 @@ function LogInHomePage({ setCurrentUser, currentUser }) {
 
         <div id="LogInHomePage" position='fixed'>
             <HeaderHome id='HeaderHome' currentUser={currentUser}/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
-            <>hello world</><br/>
+            <div className="CtgMovHeader">
+                <h4>Drama</h4><br/>
+            </div>
+            <div className="CtgMovHeader">
+                <h4>Thriller</h4><br/>
+            </div>
+            <div className="CtgMovHeader">
+                <h4>Comedy</h4><br/>
+            </div>
+            <div className="CtgMovHeader">
+                <h4>Action</h4><br/>
+            </div>
+            <div className="CtgMovHeader">
+                <h4>Watch Again</h4><br/>
+            </div>
+            <div className="CtgMovHeader">
+                <h4>Recommended</h4><br/>
+            </div>
         </div>
 
     );

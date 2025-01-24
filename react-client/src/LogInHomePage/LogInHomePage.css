@@ -32,3 +32,8 @@
     position: fixed;
     width: 100%;
 }
+
+.CtgMovHeader {
+    padding-top: 130px; /* Adds space between HeaderHome and the h2 header */
+    color: #e5e5e5
+  }
