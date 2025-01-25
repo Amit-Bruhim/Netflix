@@ -2,16 +2,24 @@ import React, { useState, useEffect } from "react";
 import "./Admin.css";
 import CategoryPanel from "./CategoryPanel/CategoryPanel";
 import MoviePanel from "./MoviePanel/MoviePanel";
+import { useNavigate } from 'react-router-dom';
+
 
 function Admin() {
     const [categories, setCategories] = useState([]); // Dynamic categories
     const [movies, setMovies] = useState([]); // Dynamic movies
-
+    const navigate = useNavigate();
     // Fetch categories and movies from the backend
     useEffect(() => {
         const fetchCategories = async () => {
             try {
-                const response = await fetch("http://localhost:5000/api/categories");
+                const token = localStorage.getItem("token")
+                const response = await fetch("http://localhost:5000/api/categories",
+
+                    {
+                        headers: { "Content-Type": "application/json", "Authorization": token }
+                    }
+                );
                 if (response.ok) {
                     const data = await response.json();
                     setCategories(data);
@@ -25,7 +33,13 @@ function Admin() {
 
         const fetchMovies = async () => {
             try {
-                const response = await fetch("http://localhost:5000/api/movies/getAll");
+                const token = localStorage.getItem("token")
+                const response = await fetch("http://localhost:5000/api/movies/getAll",
+
+                    {
+                        headers: { "Content-Type": "application/json", "Authorization": token }
+                    }
+                );
                 if (response.ok) {
                     const data = await response.json();
                     setMovies(data);
@@ -49,7 +63,7 @@ function Admin() {
                 <button
                     className="home-button"
                     onClick={() => {
-                        alert("Home page is not ready yet!");
+                        navigate('/LogInHomePage');
                     }}
                 >
                     Back to Home

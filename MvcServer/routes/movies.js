@@ -8,13 +8,13 @@ const {authenticate_user, admin_required} = require('../middleware/authenticate_
 // Define GET and POST for the `/api/movies` endpoint
 router.route('/')
     .get(authenticate_user, movie_controller.Get_Movies_By_Categories)
-    .post(movie_controller.Create_Movie);
+    .post(admin_required, movie_controller.Create_Movie);
 
 router.route('/getAll')
-    .get(movie_controller.Get_All_Movies)
+    .get(authenticate_user, movie_controller.Get_All_Movies)
 
 router.route('/search/:query')
-    .get(movie_controller.Search_Movies)
+    .get(authenticate_user, movie_controller.Search_Movies)
 
 // Add the recommendation-related routes
 router.route('/:id/recommend')
@@ -22,9 +22,9 @@ router.route('/:id/recommend')
     .get(authenticate_user, recommend_controller.Get_Recommendations);
 
 router.route('/:id')
-    .get(movie_controller.Get_Movie)
-    .put(movie_controller.Update_Movie)
-    .delete(movie_controller.Delete_Movie);
+    .get(authenticate_user, movie_controller.Get_Movie)
+    .put(admin_required, movie_controller.Update_Movie)
+    .delete(admin_required, movie_controller.Delete_Movie);
 
 
 // Export the router

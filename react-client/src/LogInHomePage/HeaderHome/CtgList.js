@@ -11,7 +11,11 @@ function CtgList() {
     useEffect(() => {
         const fetchCategories = async () => {
             try {
-                const response = await fetch('http://localhost:5000/api/categories');
+                const token = localStorage.getItem("token")
+                const response = await fetch('http://localhost:5000/api/categories',
+                    {
+                        headers: { "Content-Type": "application/json", "Authorization": token }
+                    });
                 if (!response.ok) {
                     throw new Error('Failed to fetch categories');
                 }
@@ -29,7 +33,7 @@ function CtgList() {
 
     // create a list item tag with for each category
     const CtgItem = ({ name }) => {
-        return ( <li><Link className="dropdown-item" to={`/search/${name}`}>{name}</Link></li> );
+        return (<li><Link className="dropdown-item" to={`/search/${name}`}>{name}</Link></li>);
     };
 
     // loop over all the categories and create an object with all their li tags
@@ -39,8 +43,8 @@ function CtgList() {
 
 
     return (
-        <ul className="dropdown-menu">   
-            {ctgList}                    
+        <ul className="dropdown-menu">
+            {ctgList}
         </ul>
     )
 

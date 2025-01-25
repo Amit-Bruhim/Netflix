@@ -7,6 +7,8 @@ import MovieDetails from './MovieDetails/MovieDetails';
 import Search from './Search/Search';
 import Admin from './Admin/Admin';
 import { useEffect, useState } from "react";
+import { Navigate } from 'react-router-dom';
+
 
 // for test
 import LogInHomePage from './LogInHomePage/LogInHomePage';
@@ -68,21 +70,21 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Test */}
-        <Route path="/LogInHomePage" element={<LogInHomePage currentUser={currentUser} isAdmin={isAdmin} logout={logout} />} />
         {/* Home Page */}
         <Route path="/" element={<Home />} />
-        {/* Sign Up Page */}
+        {/* Test */}
         <Route path="/signup" element={<SignUp />} />
         {/* Log In Page */}
         <Route path="/login" element={<LogIn setCurrentUser={setCurrentUser} setIsAdmin={setIsAdmin} />} />
+        {/* Sign Up Page */}
+        <Route path="/LogInHomePage" element={currentUser ? <LogInHomePage currentUser={currentUser} isAdmin={isAdmin} logout={logout} /> : <Navigate to="/" />} />
         {/*show movie details and recom*/}
-        <Route path="/movie/:movieId" element={<MovieDetails currentUser={currentUser} />} />
+        <Route path="/movie/:movieId" element={currentUser ? <MovieDetails currentUser={currentUser} /> : <Navigate to="/" />} />
         {/* Search Results Page */}
-        <Route path="/search/:query" element={<Search currentUser={currentUser} />} />
+        <Route path="/search/:query" element={currentUser ? <Search currentUser={currentUser} /> : <Navigate to="/login" />} />
         {/* admin page */}
-        <Route path="/admin" element={<Admin currentUser={currentUser} />} />
-      </Routes>
+        <Route path="/admin" element={isAdmin ? <Admin currentUser={currentUser} /> : <Navigate to="/" />} />
+        </Routes>
     </BrowserRouter>
   );
 }
