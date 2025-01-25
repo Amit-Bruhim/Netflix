@@ -1,6 +1,6 @@
 import MoviesList from './MoviesList.js';
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+
 
 function MoviesByCtg() {
 
@@ -32,9 +32,12 @@ function MoviesByCtg() {
 
     // create a list item tag with for each category
     const CtgItem = ({ name }) => {
-        return (<div className="CtgMovHeader">
-            <h4>{name}</h4><br />
-        </div>);
+
+        return ( <div className="CtgMovHeader">
+                    <h4 className="category-title">{name}</h4>
+                    <MoviesList ctgName={name} /><br/><br/><br/>
+                </div> );
+
     };
 
     // loop over all the categories and create an object with all their li tags
