@@ -37,6 +37,7 @@
 
 .CtgMovHeader {
     padding-top: 30px; /* Adds space between HeaderHome and the h2 header */
+    padding-bottom: 30px; /* Adds space between HeaderHome and the h2 header */
     color: #e5e5e5;
   }
 
@@ -46,7 +47,6 @@
 
 .category-container {
     width: 100%;
-    margin-bottom: 20px;
     padding: 0 20px;
 }
 
