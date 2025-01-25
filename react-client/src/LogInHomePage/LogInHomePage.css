@@ -31,10 +31,12 @@
 .header-home{
     position: fixed;
     width: 100%;
+    z-index: 100; /* Ensure the header is on top of all other elements */
+
 }
 
 .CtgMovHeader {
-    padding-top: 90px; /* Adds space between HeaderHome and the h2 header */
+    padding-top: 30px; /* Adds space between HeaderHome and the h2 header */
     color: #e5e5e5;
   }
 
@@ -52,3 +54,60 @@
     margin-left: 20px;
 }
 
+
+.category-container {
+    position: relative; /* Create a positioning context for scroll buttons */
+
+    width: 100%; /* Take up the full width of the screen */
+    overflow: hidden; /* Hide overflow to make the slider clean */
+}
+
+.movies-slider {
+    display: flex; /* Arrange items horizontally */
+    gap: 10px; /* Add spacing between images */
+    overflow-x: auto; /* Allow horizontal scrolling */
+    scroll-behavior: smooth; /* Smooth scrolling effect */
+}
+
+.movies-slider::-webkit-scrollbar {
+    display: none; /* Hide the scrollbar for a cleaner look */
+}
+
+.moviesByCtg img {
+
+    width: 200px; /* Define the width of the movie images */
+    height: 140px; /* Define the height of the movie images */
+    object-fit: fill; /* Prevent distortion */
+    border-radius: 5px; /* Optional: Round corners */
+    transition: transform 0.2s ease-in-out; /* Add hover effect */
+}
+
+.moviesByCtg img:hover {
+    transform: scale(1.1); /* Enlarge the image slightly on hover */
+}
+
+.scroll-button {
+    position: absolute;
+    top: 40%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 50%;
+}
+
+.scroll-button.left {
+    left: 10px;
+}
+
+.scroll-button.right {
+    right: 10px;
+}
+
+.scroll-button:hover {
+    background: rgba(0, 0, 0, 0.8);
+}

@@ -1,61 +1,68 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 
-
 function MoviesList({ ctgName }) {
-
-    // State to hold categories fetched from the API
     const [MovByCtgArr, setMovByCtg] = useState([]);
+    const sliderRef = useRef(null);
 
-    // Fetch categories from the API when the component mounts
     useEffect(() => {
         const fetchMoviesByCategory = async () => {
             try {
                 const token = localStorage.getItem("token");
-                const response = await fetch(`http://localhost:5000/api/movies/search/${ctgName}`, 
-                    {
-                        headers: { "Content-Type": "application/json", "Authorization": token }
-                    });
+                const response = await fetch(`http://localhost:5000/api/movies/search/${ctgName}`, {
+                    headers: { "Content-Type": "application/json", "Authorization": token },
+                });
                 if (!response.ok) {
                     throw new Error('Failed to fetch movies by category');
                 }
                 const data = await response.json();
-                // Assuming the API returns an array of objects with a "name" field
                 setMovByCtg(data);
-                // console.log(data)
             } catch (error) {
                 console.error('Error fetching movies by category:', error);
             }
         };
 
         fetchMoviesByCategory();
-    }, []); // Empty dependency array ensures this runs only once
+    }, []);
 
+    const MovieItem = ({ _id, name, display }) => (
+        <div>
+            <Link className="moviesByCtg" to={`/movie/${_id}`}>
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                    <img
+                        src={display}
+                        alt={name}
+                        style={{ width: '200px', height: '140px', objectFit: 'fill', marginRight: '10px' }}
+                    />
+                </div>
+            </Link>
+        </div>
+    );
 
-    // create a list item tag with for each category
-    const MovieItem = ({ _id, name, display }) => {
-        return (<div>
-                    <Link className="moviesByCtg" to={`/movie/${_id}`}>
-                        <div style={{ display: 'flex', alignItems: 'center' }}>
-                            <img src={display} alt={name} style={{width: '245px', height: '138px', objectFit: 'cover', marginRight: '10px'}} />
-                        </div> 
-                    </Link>
-                </div> );
+    const scrollLeft = () => {
+        sliderRef.current.scrollBy({ left: -500, behavior: 'smooth' });
     };
 
-    // loop over all the categories and create an object with all their li tags
-    const movieList = MovByCtgArr.map((movie) => {
-        return <MovieItem {...movie} key={movie.id} />
-    });
+    const scrollRight = () => {
+        sliderRef.current.scrollBy({ left: 500, behavior: 'smooth' });
+    };
 
+    const movieList = MovByCtgArr.map((movie) => <MovieItem {...movie} key={movie._id} />);
 
     return (
-        <div className="category-container">   
-            {movieList}                    
+        <div className="category-container">
+            <button className="scroll-button left" onClick={scrollLeft}>
+                ◀
+            </button>
+            <div className="movies-slider" ref={sliderRef}>
+                {movieList}
+            </div>
+            <button className="scroll-button right" onClick={scrollRight}>
+                ▶
+            </button>
         </div>
-    )
-
+    );
 }
 
-export default MoviesList
+export default MoviesList;
 

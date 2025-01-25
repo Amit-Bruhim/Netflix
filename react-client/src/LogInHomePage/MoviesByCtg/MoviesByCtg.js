@@ -35,7 +35,7 @@ function MoviesByCtg() {
 
         return ( <div className="CtgMovHeader">
                     <h4 className="category-title">{name}</h4>
-                    <MoviesList ctgName={name} /><br/><br/><br/>
+                    <MoviesList ctgName={name} />
                 </div> );
 
     };

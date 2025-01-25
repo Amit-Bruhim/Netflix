@@ -13,6 +13,7 @@ function LogInHomePage({ currentUser, isAdmin, logout }) {
 
         <div id="LogInHomePage" position='fixed'>
             <HeaderHome id='HeaderHome' currentUser={currentUser} isAdmin={isAdmin} logout={logout}/>
+            <br/><br/><br/>
             <MoviesByCtg id="test" />
 
             <div className="CtgMovHeader">
@@ -27,3 +28,4 @@ function LogInHomePage({ currentUser, isAdmin, logout }) {
 }
 
 export default LogInHomePage;
+
