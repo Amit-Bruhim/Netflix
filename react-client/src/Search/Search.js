@@ -12,7 +12,10 @@ function Search({ currentUser }) {
     useEffect(() => {
         const fetchSearchResults = async () => {
             try {
-                const response = await fetch(`http://localhost:5000/api/movies/search/${query}`, {});
+                const token = localStorage.getItem("token")
+                const response = await fetch(`http://localhost:5000/api/movies/search/${query}`, {
+                    headers: { "Content-Type": "application/json", "Authorization": token }
+                });
                 if (!response.ok) {
                     console.log('Failed to fetch search results');
                     return;
