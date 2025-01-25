@@ -11,7 +11,11 @@ function MoviesList({ ctgName }) {
     useEffect(() => {
         const fetchMoviesByCategory = async () => {
             try {
-                const response = await fetch(`http://localhost:5000/api/movies/search/${ctgName}`);
+                const token = localStorage.getItem("token");
+                const response = await fetch(`http://localhost:5000/api/movies/search/${ctgName}`, 
+                    {
+                        headers: { "Content-Type": "application/json", "Authorization": token }
+                    });
                 if (!response.ok) {
                     throw new Error('Failed to fetch movies by category');
                 }
@@ -29,9 +33,9 @@ function MoviesList({ ctgName }) {
 
 
     // create a list item tag with for each category
-    const MovieItem = ({ id, name, display }) => {
+    const MovieItem = ({ _id, name, display }) => {
         return (<div>
-                    <Link className="moviesByCtg" to={`/movie/${id}`}>
+                    <Link className="moviesByCtg" to={`/movie/${_id}`}>
                         <div style={{ display: 'flex', alignItems: 'center' }}>
                             <img src={display} alt={name} style={{width: '245px', height: '138px', objectFit: 'cover', marginRight: '10px'}} />
                         </div> 
