@@ -2,7 +2,7 @@ import './LogInForm.css';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-function LogInForm() {
+function LogInForm({setCurrentUser, setIsAdmin}) {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
 
@@ -25,9 +25,13 @@ function LogInForm() {
             });
 
             if (response.ok) {
-                const token = await response.text(); 
-                alert(`JWT: ${token}`);
-                // add home screen direction
+                const data = await response.json(); 
+                const {token, isAdmin, userID} = data
+                const req_format_token = `Bearer ${token.replace(/^"|"$/g, '')}`;
+                localStorage.setItem("token", req_format_token)
+                setCurrentUser(userID)
+                setIsAdmin(isAdmin)
+                navigate('/LogInHomePage')
             } else {
                 const error = await response.json();
                 alert(`Error: ${error.message}`);

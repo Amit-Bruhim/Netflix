@@ -41,7 +41,24 @@ const Get_User_By_Id = async (id) => {
     }
 };
 
+
+// Fetch user by username without the password
+const Get_User_By_UserName = async (username) => {
+    try {
+        // Exclude the password field
+        const user = await User.findOne({"username": username}).select('-password');
+        if (!user) {
+            throw new Error("User not found");
+        }
+        return user;
+    } catch (error) {
+        throw error; // Re-throw the error to the controller
+    }
+};
+
+
 module.exports = {
     Register_User,
     Get_User_By_Id,
+    Get_User_By_UserName
 };

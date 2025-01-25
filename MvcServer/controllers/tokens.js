@@ -23,13 +23,28 @@ const Create_Token = async (req, res) => {
     if (user.password !== password) {
         return res.status(400).json({message : "incorrect password"}); // Bad Request
     }
-    
-    token = token_service.Create_Token(username)
-    return res.status(201).json(token);
+    const isAdmin = user.isAdmin
+    const userID = user._id
+
+    token = token_service.Create_Token({userID, isAdmin})
+    return res.status(201).json({token, isAdmin, userID});
 
 
 };
 
+const Verify_User = async (req, res) => {
+    const token = req.headers.authorization;
+    if(!token){
+        return res.status(400).json({message : "token required"}); // Bad Request
+    }
+    data = token_service.Verify_User(token)
+    if(!data){
+        return res.status(400).json({message : "invalid token"}); // Bad Request
+    }
+    return res.status(200).json( data );};
+
+
 module.exports = {
     Create_Token,
+    Verify_User,
 };

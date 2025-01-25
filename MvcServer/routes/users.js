@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const user_controller = require('../controllers/users');
-const authentication = require('../middleware/authenticate_user');
+const {authenticate_user, admin_required} = require('../middleware/authenticate_user');
 
 // Define POST for the `/api/users` endpoint
 router.route('/')
@@ -9,9 +9,7 @@ router.route('/')
 
 // Define GET for the `/api/users/:id` endpoint
 router.route('/:id')
-// Define GET for the `/api/users/:id` endpoint
-router.route('/:id')
-    .get(authentication, user_controller.Get_User);
+    .get(authenticate_user, user_controller.Get_User);
 
 // Export the router
 module.exports = router;

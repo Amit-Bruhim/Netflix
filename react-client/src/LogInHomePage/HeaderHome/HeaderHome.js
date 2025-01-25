@@ -1,11 +1,50 @@
 import CtgList from './CtgList';
-import { Link } from 'react-router-dom';
+import CheckAdmin from './CheckAdmin';
+import { useState, useRef, useEffect } from 'react';
+import { Link,  useNavigate } from 'react-router-dom';
 
-function HeaderHome() {
+
+function HeaderHome({currentUser, isAdmin, logout}) {
+
+    const [curUserPhoto, setCurUserPhoto] = useState([]);
+
+    const navigate = useNavigate();
+    const searchBox = useRef(null);
+
+    const search = (event) => {
+        if (event.key === 'Enter')
+            navigate(`/search/${searchBox.current.value}`);
+    };
+
+
+    useEffect(() => {
+        const getUser = async () => {
+            const token = localStorage.getItem("token")
+            let response;
+            try{
+                response = await fetch(`http://localhost:5000/api/users/${currentUser}`, {
+                    method: "GET",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": token
+                    }
+                });
+            }
+            catch {
+                console.log("failed")
+            }
+            const userdetails = await response.json();
+            setCurUserPhoto(userdetails.photo);
+        }
+        getUser();
+    }, []);
+
+
 
     return (
-        <nav className="navbar navbar-expand-lg bg-body-tertiary">
-        {/* <nav className="navbar navbar-expand-lg" style={{ backgroundColor: '#141414' }}> */}
+        <nav className="navbar navbar-expand-lg bg-body-tertiary header-home">
+        {/* nav className="navbar navbar-expand-lg bg-body-tertiary">
+         <nav className="navbar navbar-expand-lg" style={{ backgroundColor: '#141414' }}> */}
             <div className="container-fluid">
                 <Link className="navbar-brand" to="/LogInHomePage">
                     <img src="/netflix_logo.png" alt="Logo" className="navbar-logo" />
@@ -17,17 +56,26 @@ function HeaderHome() {
                             </li>
 
                             <li className="nav-item dropdown">
-                                <a className="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <div className="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                     Categories
-                                </a>
+                                </div>
                                 <CtgList />
                             </li>
                         </ul>
 
-                        {/* <form className="d-flex" role="search">
-                            <input className="form-control me-2" type="search" placeholder="Search" aria-label="Search"></input>
-                                <button className="btn btn-outline-success" type="submit">Search</button>
-                        </form> */}
+                        <div className="d-flex" role="secondary-navigation">
+                            <input ref={searchBox} onKeyUp={search} className="form-control me-2" type="search" placeholder="Search" aria-label="Search"></input>
+                            <div className="nav-item dropdown" style={{ width: 30, height: 30, marginTop: '8px', marginLeft: '5px' }}>
+                                <div id='userButton' className="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <img src={`http://localhost:5000/pictures/${curUserPhoto}`} alt="UserLogo" className="navbar-userlogo" />
+                                </div>
+                                <ul className="dropdown-menu dropdown-menu-end" style={{marginTop: '15px'}}>   
+                                    <CheckAdmin isAdmin={isAdmin} />
+                                    <li><button className="dropdown-item" style={{margin: '0'}} onClick={() => logout(navigate)}>Log Out</button></li>
+                                </ul>
+                            </div>
+
+                        </div>
 
                     </div> 
             </div>

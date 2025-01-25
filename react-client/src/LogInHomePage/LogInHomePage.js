@@ -1,18 +1,25 @@
 import './LogInHomePage.css';
 import HeaderHome from './HeaderHome/HeaderHome.js';
-import { useNavigate } from 'react-router-dom';
+import MoviesByCtg from './MoviesByCtg/MoviesByCtg.js';
 
 
-function LogInHomePage() {
-    const navigate = useNavigate();
+function LogInHomePage({ currentUser, isAdmin, logout }) {
+    
 
     return (
 
-        <div id="LogInHomePage">
-            <HeaderHome />
+
+        <div id="LogInHomePage" position='fixed'>
+            <HeaderHome id='HeaderHome' currentUser={currentUser} isAdmin={isAdmin} logout={logout}/>
+            <br/><br/><br/>
+            <div className="CtgMovHeader">
+                <h4 className="category-title">Keep Watching</h4><br/>
+            </div>
+            <MoviesByCtg id="test" />
         </div>
 
     );
 }
 
 export default LogInHomePage;
+

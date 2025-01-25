@@ -12,7 +12,10 @@ function Search({ currentUser }) {
     useEffect(() => {
         const fetchSearchResults = async () => {
             try {
-                const response = await fetch(`http://localhost:5000/api/movies/search/${query}`, {});
+                const token = localStorage.getItem("token")
+                const response = await fetch(`http://localhost:5000/api/movies/search/${query}`, {
+                    headers: { "Content-Type": "application/json", "Authorization": token }
+                });
                 if (!response.ok) {
                     console.log('Failed to fetch search results');
                     return;
@@ -29,7 +32,7 @@ function Search({ currentUser }) {
 
     return (
         <div className="search-page">
-            <Link href="/" className="back-home-button">Back to Home</Link>
+            <Link href="/LogInHomePage" className="back-home-button">Back to Home</Link>
             <h1>Search Results for: "{query}"</h1>
             {searchResults.length > 0 ? (
                 <div className="search-results-grid">

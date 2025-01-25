@@ -8,11 +8,14 @@ function MovieDetails({ currentUser }) {
     const [categoryNames, setCategoryNames] = useState([]); // State for category names
     const [recommendations, setRecommendations] = useState([]); // State for recommended movies
     const { movieId } = useParams();
+    const token = localStorage.getItem("token");
 
     useEffect(() => {
         const fetchMovieDetails = async () => {
             try {
-                const response = await fetch(`http://localhost:5000/api/movies/${movieId}`);
+                const response = await fetch(`http://localhost:5000/api/movies/${movieId}`, 
+                    { headers: { "Content-Type": "application/json", "Authorization": token } }
+                );
                 if (!response.ok) {
                     console.error('Failed to fetch movie details');
                     return;
@@ -30,7 +33,7 @@ function MovieDetails({ currentUser }) {
             try {
                 const response = await fetch(`http://localhost:5000/api/movies/${movieId}/recommend`, {
                     headers: {
-                        user: currentUser?._id || "678d0ab7a5cf16d85dae6c99",
+                        'user': currentUser._id || "678d0ab7a5cf16d85dae6c99", "Authorization": token 
                     },
                 });
                 if (response.ok) {

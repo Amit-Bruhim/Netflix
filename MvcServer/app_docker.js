@@ -20,11 +20,16 @@ mongoose.connect(process.env.CONNECTION_STRING)
 
 // initialize app
 var app = express();
+// app.use("media", express.static("./user_photos"))
+
+//exposing the public files
+app.use("/public", express.static("./public"));
+
+
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ limit: '10mb', extended: true }));
+app.use("/pictures", express.static("./users_photos"));
 app.use(cors());
-app.use(bodyParser.urlencoded({
-    extended: true
-}));
-app.use(express.json());
 
 // define routes for commands
 app.use('/api/categories', categories_routes);

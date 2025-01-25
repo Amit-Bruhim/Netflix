@@ -25,11 +25,12 @@ return(
         <CategoryForm
             onSubmit={async (newCategory) => {
                 try {
+                    const token = localStorage.getItem("token")
                     const response = await fetch(
                         "http://localhost:5000/api/categories",
                         {
                             method: "POST",
-                            headers: { "Content-Type": "application/json" },
+                            headers: { "Content-Type": "application/json" , "Authorization": token},
                             body: JSON.stringify(newCategory),
                         }
                     );
@@ -68,11 +69,12 @@ return(
                     initialData={categories.find((cat) => cat._id === selectedCategory)}
                     onSubmit={async (updatedCategory) => {
                         try {
+                            const token = localStorage.getItem("token")
                             const response = await fetch(
                                 `http://localhost:5000/api/categories/${selectedCategory}`,
                                 {
                                     method: "PATCH",
-                                    headers: { "Content-Type": "application/json" },
+                                    headers: { "Content-Type": "application/json" , "Authorization": token },
                                     body: JSON.stringify(updatedCategory),
                                 }
                             );
@@ -117,9 +119,12 @@ return(
                 <button
                     onClick={async () => {
                         try {
+                            const token = localStorage.getItem("token")
                             const response = await fetch(
                                 `http://localhost:5000/api/categories/${selectedCategory}`,
-                                { method: "DELETE" }
+                                { method: "DELETE" ,
+                                    headers: { "Content-Type": "application/json" , "Authorization": token }
+                                }
                             );
                             if (response.ok) {
                                 setCategories(

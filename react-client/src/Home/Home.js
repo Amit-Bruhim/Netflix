@@ -25,7 +25,7 @@ function Home() {
                 <p>Already have an account? Click below to sign in.</p>
                 {/* Bootstrap button for "Sign In" */}
                 <button onClick={loginClicked} type="button" className="btn btn-secondary">
-                    Sign In
+                    Log In
                 </button>
             </div>
         </div>

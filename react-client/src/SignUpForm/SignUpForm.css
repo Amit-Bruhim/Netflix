@@ -50,12 +50,13 @@ form {
 
 .bi-info-circle {
     color: #4a90e2;
+    cursor: help;
 }
 
 #formContainer {
     background-color: rgba(0, 0, 0, 0.6);
     width: fit-content;
-    height: 400px;
+    height: 515px;
     padding-top: 30px;
     padding-right: 20px;
     padding-left: 20px;

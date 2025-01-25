@@ -2,11 +2,11 @@ import './LogIn.css';
 import LogInForm from '../LogInForm/LogInForm';
 import Headline from '../Headline/Headline';
 
-function SignUp() {
+function SignUp({setCurrentUser , setIsAdmin}) {
     return (
         <div className="login-container">
             <Headline />
-            <LogInForm/>
+            <LogInForm setCurrentUser={setCurrentUser} setIsAdmin={setIsAdmin}/>
         </div>
     );
 }
