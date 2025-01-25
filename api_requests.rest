@@ -41,18 +41,18 @@
 # Content-Type: application/jso
 
 
-POST http://localhost:5000/api/users
-Content-Type: application/json
+# POST http://localhost:5000/api/users
+# Content-Type: application/json
 
-{
-    "name": "oren the king",
-    "username": "or",
-    "password": "1",
-    "confirm password": "1",
-    "photo": "",
-    "movies": ""
+# {
+#     "name": "oren the king",
+#     "username": "or",
+#     "password": "1",
+#     "confirm password": "1",
+#     "photo": "",
+#     "movies": ""
 
- }
+#  }
 
 # POST http://localhost:3000/api/tokens
 # Content-Type: application/json

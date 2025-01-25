@@ -97,7 +97,7 @@ function MovieForm({ initialData = {}, categories = [], onSubmit }) {
                 value={movieData.video}
                 onChange={handleVideUpload}
             /> */}
-                        <input type="file" id="video" name="Display" accept='videp/*'
+                        <input type="file" id="video" name="Video" accept='videp/*'
                         onChange={handleVideUpload} />
 
 <label>Categories:</label>

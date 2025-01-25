@@ -3,7 +3,8 @@ const Category = require('../models/categories');
 const mongoose = require('mongoose');
 const User = require('../models/users'); 
 const appRecommSrv =  require('../app_recomsrv');
-const { write64File } = require('../util/util')
+const { write64File } = require('../util/util');
+const categories = require('../models/categories');
 
 
 //return all the relevant movies
@@ -41,7 +42,6 @@ const Get_Movies_By_Categories = async (currentUserId) => {
     return movies_by_categories; // Return all movies in a flat list
 };
 
-//add movie
 const Create_Movie = async (data) => {
     try {
         // Check if the movie name already exists
@@ -50,57 +50,55 @@ const Create_Movie = async (data) => {
             throw new Error("Movie name already exists");
         }
 
-
-        // Validate that all category IDs are valid MongoDB ObjectIds
+        // Validate category IDs
         if (data.categories && data.categories.length > 0) {
             const invalidCategories = data.categories.filter(cat => !mongoose.Types.ObjectId.isValid(cat));
             if (invalidCategories.length > 0) {
-                throw new Error("Invalid category ID");
+                throw new Error("Invalid category ID(s)");
             }
 
-            // Check if all category IDs exist in the database
             const existingCategories = await Category.find({ _id: { $in: data.categories } }).select('_id');
             const existingCategoryIds = existingCategories.map(cat => cat._id.toString());
             const notFoundCategories = data.categories.filter(cat => !existingCategoryIds.includes(cat.toString()));
             if (notFoundCategories.length > 0) {
-                throw new Error("Invalid category ID");
+                throw new Error("Invalid category ID(s)");
             }
         }
 
-        // Create and save the new movie
+        // Sanitize _id
+        const { _id, ...movieData } = data;
 
-        const new_movie = new Movie(data);
-        var path
-        if(new_movie.display){
-            path = write64File("movies_display", new_movie.name, new_movie.display, "png")
+        // Create and save the new movie
+        const new_movie = new Movie(movieData);
+        if (data.display) {
+            Ndisplay = write64File("movies_display", data.name, data.display, "png");
         }
-        var path_for_video
-        if(new_movie.display){
-            path_for_video = write64File("movies_files", new_movie.name, new_movie.display, "mp4")
+        if (data.video) {
+            Nvideo = write64File("movie_files", data.name, data.video, "mp4");
         }
-        new_movie.display=path
-        new_movie.video=path_for_video
-        console.log(path_for_video)
+        new_movie.display=Ndisplay
+        new_movie.video=Nvideo
 
         const saved_movie = await new_movie.save();
 
-        // Add the movie to each category it belongs to
+        // Update categories with the new movie
         await Category.updateMany(
-            { _id: { $in: data.categories } },
+            { _id: { $in: movieData.categories } },
             { $push: { movies: saved_movie._id } }
         );
+
         return saved_movie;
     } catch (error) {
-        console.log("44444444")
-        console.log(error)
-        throw error; // Re-throw the error to the controller
+        console.error("Error in Create_Movie:", error);
+        throw error;
     }
 };
+
 
 //return the user for the client(with no password)
 const Get_Movie_By_Id_For_User = async (id) => {
     // Find the movie by ID.select('-_id')
-    const movie = await Movie.findById(id);
+    const movie = await Movie.findById(id).populate({path:"categories", select:"name"});
     if (!movie) {
         throw new Error("Movie not found"); // Throw an error if the movie does not exist
     }
@@ -176,11 +174,25 @@ const ValidateCategories = async (categories) => {
 
 const Update_Movie = async (id, data) => {
     try {
-        // Validate categories using the helper function
-        await ValidateCategories(data.categories);
+        // Validate categories
+        if (data.categories && data.categories.length > 0) {
+            await ValidateCategories(data.categories);
+        }
 
-        // Remove the movie from all current categories
+        // Remove the movie from all categories
         await Category.updateMany({ movies: id }, { $pull: { movies: id } });
+        var newPath
+        var newVideoPath
+        // Handle file updates
+        if (data.display) {
+             newPath = write64File("movies_display", data.name , data.display, "png");
+            data.display = newPath;
+        }
+
+        if (data.video) {
+             newVideoPath = write64File("movie_files", data.name, data.video, "mp4");
+            data.video = newVideoPath;
+        }
 
         // Update the movie with the new data
         const updated_movie = await Movie.findByIdAndUpdate(
@@ -188,23 +200,26 @@ const Update_Movie = async (id, data) => {
             data,
             { new: true, runValidators: true }
         );
-        var path
-        if(new_movie.display){
-            path = write64File("movies_display", new_movie.name, new_movie.display, "png")
+        
+        updated_movie.display=newPath
+        updated_movie.video=newVideoPath
+
+        if (!updated_movie) {
+            throw new Error("Movie not found");
         }
-        var path_for_video
-        if(new_movie.display){
-            path_for_video = write64File("movies_files", new_movie.name, new_movie.display, "mp4")
-        }
-        updated_movie.display=path
-        updated_movie.video=path_for_video
 
         // Add the movie to the new categories
-        await Category.updateMany({ _id: { $in: data.categories } }, { $push: { movies: id } });
+        if (data.categories && data.categories.length > 0) {
+            await Category.updateMany(
+                { _id: { $in: data.categories } },
+                { $push: { movies: id } }
+            );
+        }
 
         return updated_movie;
     } catch (error) {
-        throw error; // Re-throw the error to the controller
+        console.error("Error in Update_Movie:", error);
+        throw error;
     }
 };
 
@@ -245,7 +260,14 @@ const Search_Movies = async (query_val) => {
             },
             {
                 $project: {
-                    category_info: 0  // Exclude the 'category_info' field from the results
+                    _id:1,
+                    name:1,
+                    year:1,
+                    minutes:1,
+                    actors:1,
+                    display:1,
+                    description:1,
+                    "category_info.name": 1  // Exclude the 'category_info' field from the results
                 }
             }
         ]);

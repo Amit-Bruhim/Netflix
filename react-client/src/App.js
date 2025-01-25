@@ -30,7 +30,7 @@ function App() {
         {/* Search Results Page */}
         <Route path="/search/:query" element={<Search currentUser={currentUser}/>}/>
         {/* Video Page for each movie */}
-        <Route path="/video/:movieId" element={<MovieDetails currentUser={currentUser}/>}/>
+        <Route path="/video/:movieId" element={<Video />} />
         {/* admin page */}
         <Route path="/admin" element={<Admin currentUser={currentUser}/>}/>
       </Routes>

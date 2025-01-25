@@ -29,7 +29,7 @@ function Search({ currentUser }) {
 
     return (
         <div className="search-page">
-            <a href="/" className="back-home-button">Back to Home</a>
+            <Link href="/" className="back-home-button">Back to Home</Link>
             <h1>Search Results for: "{query}"</h1>
             {searchResults.length > 0 ? (
                 <div className="search-results-grid">
@@ -41,7 +41,7 @@ function Search({ currentUser }) {
                                         movie.display 
                                             ? (movie.display.startsWith("data:image/") 
                                                 ? movie.display 
-                                                : `http://localhost:5000/public/${movie.display}`)
+                                                : `http://localhost:5000/display/${movie.display}`)
                                             : "http://localhost:5000/public/default-image.jpg" // Fallback image
                                     }
                                     alt={movie.name}
@@ -49,7 +49,7 @@ function Search({ currentUser }) {
                                 />
                                 <div className="movie-info">
                                 <h1>{movie.name}</h1>
-                                    <p><strong>Genre:</strong> {movie.category}</p>
+                                    <p><strong>Genres:</strong> {movie.category_info.map(item=>item.name).join(", ")}</p>
                                     <p><strong>Year:</strong> {movie.year}</p>
                                     <p><strong>Description:</strong> {movie.description}</p>
                                 </div>

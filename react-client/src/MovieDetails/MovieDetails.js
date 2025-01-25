@@ -1,43 +1,44 @@
 import React, { useEffect, useState } from 'react';
 import './MovieDetails.css';
-import { useParams } from "react-router-dom";
+import { useParams,Link } from "react-router-dom";
+
 
 function MovieDetails({ currentUser }) {
-    // State for movie details
-    const [movie, setMovie] = useState(null);
-    // State for recommended movies
-    const [recommendations, setRecommendations] = useState([]);
+    const [movie, setMovie] = useState(null); // State for movie details
+    const [categoryNames, setCategoryNames] = useState([]); // State for category names
+    const [recommendations, setRecommendations] = useState([]); // State for recommended movies
     const { movieId } = useParams();
 
-    // Fetch movie details and recommendations
     useEffect(() => {
-        // Fetch movie details
         const fetchMovieDetails = async () => {
             try {
-                const response = await fetch(`http://localhost:5000/api/movies/${movieId}`, { method: "get" });
+                const response = await fetch(`http://localhost:5000/api/movies/${movieId}`);
                 if (!response.ok) {
-                    console.log('Failed to fetch movie details');
+                    console.error('Failed to fetch movie details');
+                    return;
                 }
                 const movieData = await response.json();
                 setMovie(movieData);
+                setCategoryNames(movieData.categories.map(item=>item.name))
+
             } catch (error) {
-                console.log('Error fetching movie details:', error);
+                console.error('Error fetching movie details:', error);
             }
         };
 
-        // Fetch recommended movies
         const fetchRecommendations = async () => {
             try {
                 const response = await fetch(`http://localhost:5000/api/movies/${movieId}/recommend`, {
                     headers: {
-                        'user': currentUser._id || "678d0ab7a5cf16d85dae6c99",
+                        user: currentUser?._id || "678d0ab7a5cf16d85dae6c99",
                     },
                 });
-                if (!response.ok) {
-                    console.log('Failed to fetch recommendations');
+                if (response.ok) {
+                    const recommendationData = await response.json();
+                    setRecommendations(recommendationData);
+                } else {
+                    console.error('Failed to fetch recommendations');
                 }
-                const recommendationData = await response.json();
-                setRecommendations(recommendationData);
             } catch (error) {
                 console.error('Error fetching recommendations:', error);
             }
@@ -45,33 +46,27 @@ function MovieDetails({ currentUser }) {
 
         fetchMovieDetails();
         fetchRecommendations();
-    }, [currentUser]);
+    }, [movieId, currentUser]);
 
     return (
         <div className="movie-details">
-            {/* back to Home Button */}
-            <a href="" className="back-home-button">Back to Home</a>
+            {/* Back to Home Button */}
+            <Link to="/LoginHomePage" className="back-home-button">Back to Home</Link>
 
-            {/* movie details Section */}
+            {/* Movie Details Section */}
             {movie ? (
                 <div className="movie-info-container">
                     <img
-                        src={
-                            movie.display 
-                                ? (movie.display.startsWith("data:image/") 
-                                    ? movie.display 
-                                    : `http://localhost:5000/public/${movie.display}`)
-                                : "http://localhost:5000/public/default-image.jpg" // Fallback image
-                        }
+                        src={`http://localhost:5000/display/${movie.display}`}
                         alt={movie.name}
                         className="movie-poster"
                     />
                     <div className="movie-meta shaded-background">
                         <h1>{movie.name}</h1>
-                        <p><strong>Genre:</strong> {movie.category}</p>
+                        <p><strong>Genres:</strong> {categoryNames.join(", ")}</p>
                         <p><strong>Year:</strong> {movie.year}</p>
                         <p><strong>Description:</strong> {movie.description}</p>
-                        <p><strong>Actors:</strong> {movie.actors}</p>
+                        <p><strong>Actors:</strong> {movie.actors.join(", ")}</p>
                     </div>
                 </div>
             ) : (
@@ -86,11 +81,11 @@ function MovieDetails({ currentUser }) {
                         {recommendations.map((recMovie) => (
                             <div className="recommendation-card shaded-background" key={recMovie._id}>
                                 <img
-                                    src={"http://localhost:5000/public/" + recMovie.display}
-                                    alt={recMovie.title}
+                                    src={`../../../MvcServer/movies_display/${recMovie.name}.png`} // Dynamically generate recommendation image path
+                                    alt={recMovie.name}
                                     className="recommendation-poster"
                                 />
-                                <h3>{recMovie.title}</h3>
+                                <h3>{recMovie.name}</h3>
                                 <p>{recMovie.description}</p>
                             </div>
                         ))}
