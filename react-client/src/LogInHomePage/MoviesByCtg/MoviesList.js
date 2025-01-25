@@ -11,13 +11,14 @@ function MoviesList({ ctgName }) {
     useEffect(() => {
         const fetchMoviesByCategory = async () => {
             try {
-                const response = await fetch(`http://localhost:5000/api/movies/query/${ctgName}`);
+                const response = await fetch(`http://localhost:5000/api/movies/search/${ctgName}`);
                 if (!response.ok) {
                     throw new Error('Failed to fetch movies by category');
                 }
                 const data = await response.json();
                 // Assuming the API returns an array of objects with a "name" field
                 setMovByCtg(data);
+                // console.log(data)
             } catch (error) {
                 console.error('Error fetching movies by category:', error);
             }
@@ -29,13 +30,13 @@ function MoviesList({ ctgName }) {
 
     // create a list item tag with for each category
     const MovieItem = ({ id, name, display }) => {
-        return ( <li>
-                    <Link className="dropdown-item" to={`/movie/${id}`}>
+        return (<div>
+                    <Link className="moviesByCtg" to={`/movie/${id}`}>
                         <div style={{ display: 'flex', alignItems: 'center' }}>
-                            <img src={display} alt={name} style={{width: '50px', height: '50px', objectFit: 'cover', marginRight: '10px'}} />
-                        </div>
+                            <img src={display} alt={name} style={{width: '245px', height: '138px', objectFit: 'cover', marginRight: '10px'}} />
+                        </div> 
                     </Link>
-                </li> );
+                </div> );
     };
 
     // loop over all the categories and create an object with all their li tags
@@ -45,11 +46,12 @@ function MoviesList({ ctgName }) {
 
 
     return (
-        <ul className="dropdown-menu">   
+        <div className="category-container">   
             {movieList}                    
-        </ul>
+        </div>
     )
 
 }
 
 export default MoviesList
+
