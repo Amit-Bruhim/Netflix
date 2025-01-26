@@ -15,7 +15,7 @@ import LogInHomePage from './LogInHomePage/LogInHomePage';
 
 
 function App() {
-  const [colorMode, setColorMode] = useState("light");
+  const [colorMode, setColorMode] = useState("dark");
   const [currentUser, setCurrentUser] = useState(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -51,14 +51,19 @@ function App() {
       setLoading(false);
     };
     autoLogin();
+    // set the theme color for the app
+    const color = localStorage.getItem("theme")  
+    setColorMode(color ? color: "dark")  
   }, []);
 
 
   function changeColor(){
     if (colorMode == "light"){
         setColorMode("dark");
+        localStorage.setItem("theme", "dark")
     } else {
         setColorMode("light");
+        localStorage.setItem("theme", "light")
     }
   }
 

@@ -1,3 +1,43 @@
+#LogInHomePage{
+    transition: 0.3s;
+}
+
+.light #LogInHomePage{
+    background-color: #EEEEEE;
+    color: #141414;
+}
+
+.dark #LogInHomePage{
+    background-color: #1c1c1c;
+    color: #fff;
+}
+
+.header-home{
+    position: fixed;
+    width: 100%;
+    z-index: 100; /* Ensure the header is on top of all other elements */
+}
+
+.dark .navbar-current {
+    --bs-bg-opacity: 1;
+    background-color: #141414;
+}
+
+
+.light .navbar-current {
+    --bs-bg-opacity: 1;
+    background-color: rgba(var(--bs-tertiary-bg-rgb),var(--bs-bg-opacity));
+}
+
+
+.container-fluid{
+    padding-right: calc(var(--bs-gutter-x)* 1.5);
+}
+
+.d-flex {
+    align-items: center;
+}
+
 .navbar-logo {
     height: 40px; /* Adjust the size of the logo */
     width: auto; /* Maintain the aspect ratio */
@@ -12,35 +52,10 @@
 
 }
 
-.container-fluid{
-    padding-right: calc(var(--bs-gutter-x)* 5);
-}
-
-
-.light #LogInHomePage{
-    background-color: #EEEEEE;
-    color: #141414;
-}
-
-.dark #LogInHomePage{
-    background-color: #141414;
-    color: #fff;
-}
-
-#LogInHomePage{
-    transition: 0.3s;
-}
 
 #userButton{
     color: var(--bs-navbar-active-color)
 } 
-
-.header-home{
-    position: fixed;
-    width: 100%;
-    z-index: 100; /* Ensure the header is on top of all other elements */
-
-}
 
 .light .CtgMovHeader {
     color: #141414;;
@@ -127,24 +142,28 @@
 }
 
 #darkmode-toggle {
-    width: 100px;
+    width: 70px;
     height: 30px;
     position: relative;
-    display: block;
-    background: #ebebeb;
+    display: flex;
     border-radius: 30px;
-    box-shadow: inset 0px 5px 15px rgba(0, 0, 0, 0.4), inset 0px -5px 15px rgba(255, 255, 255, 0.4);
     cursor: pointer;
+    justify-content: center;
+    align-items: center;
 }
 
-#darkmode-toggle:after {
-    content: "";
-    width: 80px;
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    background: linear-gradient(80deg,#ffcc89,#d8860b);
-    border-radius: 80px;
-    box-shadow: inset 0px 5px 15px rgba(0, 0, 0, 0.2);
-    cursor: pointer;
+
+.light #darkmode-toggle {
+    background: #ebebeb;
+    color: #141414;
+    box-shadow: inset 0px 5px 15px rgba(0, 0, 0, 0.2), inset 0px -5px 15px rgba(255, 255, 255, 0.2);
 }
+
+.dark #darkmode-toggle {
+    border: 1px solid;
+    border-color: #e5e5e5;
+    background: #1c1c1c;
+    color: #e5e5e5;
+}
+
+

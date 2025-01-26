@@ -2,6 +2,7 @@ import CtgList from './CtgList';
 import CheckAdmin from './CheckAdmin';
 import { useState, useRef, useEffect } from 'react';
 import { Link,  useNavigate } from 'react-router-dom';
+import { SunIcon } from '../../Icons/SunIcon';
 
 
 function HeaderHome({currentUser, isAdmin, logout, changeColor}) {
@@ -42,9 +43,7 @@ function HeaderHome({currentUser, isAdmin, logout, changeColor}) {
 
 
     return (
-        <nav className="navbar navbar-expand-lg bg-body-tertiary header-home">
-        {/* nav className="navbar navbar-expand-lg bg-body-tertiary">
-         <nav className="navbar navbar-expand-lg" style={{ backgroundColor: '#141414' }}> */}
+        <nav className="navbar navbar-expand-lg header-home navbar-current">
             <div className="container-fluid">
                 <Link className="navbar-brand" to="/LogInHomePage">
                     <img src="/netflix_logo.png" alt="Logo" className="navbar-logo" />
@@ -66,7 +65,7 @@ function HeaderHome({currentUser, isAdmin, logout, changeColor}) {
                         <div className="d-flex" role="secondary-navigation">
                             <input ref={searchBox} onKeyUp={search} className="form-control me-2" type="search" placeholder="Search" aria-label="Search"></input>
                             
-                            <input type='checkbox' onChange={changeColor} id='darkmode-toggle'></input>
+                            <button onClick={changeColor} id='darkmode-toggle'><SunIcon /></button>
 
 
                             <div className="nav-item dropdown" style={{ width: 30, height: 30, marginTop: '8px', marginLeft: '5px' }}>
