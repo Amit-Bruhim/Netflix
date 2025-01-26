@@ -12,8 +12,8 @@
 //Content-Type: application/json
 
 
-# POST http://127.0.0.1:3000/api/movies/678e670e0f075cc97d431060/recommend
-# user: 678d0ab7a5cf16d85dae6c99
+POST http://127.0.0.1:3000/api/movies/678fce664996e5854f93a5c3/recommend
+user: 678d0ab7a5cf16d85dae6c99
 
 # curl -i -X GET http://127.0.0.1:3000/api/movies \
 # -H "user:6775c8c829c16758a64c000d"

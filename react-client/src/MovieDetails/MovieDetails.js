@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import './MovieDetails.css';
-import { useParams,Link } from "react-router-dom";
-
+import { useParams, Link } from "react-router-dom";
 
 function MovieDetails({ currentUser }) {
     const [movie, setMovie] = useState(null); // State for movie details
@@ -13,17 +12,19 @@ function MovieDetails({ currentUser }) {
     useEffect(() => {
         const fetchMovieDetails = async () => {
             try {
-                const response = await fetch(`http://localhost:5000/api/movies/${movieId}`, 
-                    { headers: { "Content-Type": "application/json", "Authorization": token } }
-                );
+                const response = await fetch(`http://localhost:5000/api/movies/${movieId}`, {
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": token
+                    }
+                });
                 if (!response.ok) {
                     console.error('Failed to fetch movie details');
                     return;
                 }
                 const movieData = await response.json();
                 setMovie(movieData);
-                setCategoryNames(movieData.categories.map(item=>item.name))
-
+                setCategoryNames(movieData.categories.map(item => item.name));
             } catch (error) {
                 console.error('Error fetching movie details:', error);
             }
@@ -33,8 +34,9 @@ function MovieDetails({ currentUser }) {
             try {
                 const response = await fetch(`http://localhost:5000/api/movies/${movieId}/recommend`, {
                     headers: {
-                        'user': currentUser._id || "678d0ab7a5cf16d85dae6c99", "Authorization": token 
-                    },
+                        'user': currentUser._id || "678d0ab7a5cf16d85dae6c99",
+                        "Authorization": token
+                    }
                 });
                 if (response.ok) {
                     const recommendationData = await response.json();
@@ -70,6 +72,14 @@ function MovieDetails({ currentUser }) {
                         <p><strong>Year:</strong> {movie.year}</p>
                         <p><strong>Description:</strong> {movie.description}</p>
                         <p><strong>Actors:</strong> {movie.actors.join(", ")}</p>
+
+                        {/* Link to Watch Movie */}
+                        <Link
+                            to={`http://localhost:5000/videos/${movie.video}`}
+                            className="watch-movie-link"
+                        >
+                            Watch Movie
+                        </Link>
                     </div>
                 </div>
             ) : (
@@ -82,15 +92,21 @@ function MovieDetails({ currentUser }) {
                 {recommendations.length > 0 ? (
                     <div className="recommendations-grid">
                         {recommendations.map((recMovie) => (
-                            <div className="recommendation-card shaded-background" key={recMovie._id}>
-                                <img
-                                    src={`../../../MvcServer/movies_display/${recMovie.name}.png`} // Dynamically generate recommendation image path
-                                    alt={recMovie.name}
-                                    className="recommendation-poster"
-                                />
-                                <h3>{recMovie.name}</h3>
-                                <p>{recMovie.description}</p>
-                            </div>
+                            <Link
+                                to={`/movie/${recMovie._id}`} // Navigate to the selected movie's detail page
+                                key={recMovie._id}
+                                className="recommendation-link"
+                            >
+                                <div className="recommendation-card shaded-background">
+                                    <img
+                                        src={`http://localhost:5000/display/${recMovie.display}`}
+                                        alt={recMovie.name}
+                                        className="recommendation-poster"
+                                    />
+                                    <h3>{recMovie.name}</h3>
+                                    <p>{recMovie.description}</p>
+                                </div>
+                            </Link>
                         ))}
                     </div>
                 ) : (
