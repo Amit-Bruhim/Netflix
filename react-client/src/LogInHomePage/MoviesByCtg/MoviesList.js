@@ -30,7 +30,7 @@ function MoviesList({ ctgName }) {
             <Link className="moviesByCtg" to={`/movie/${_id}`}>
                 <div style={{ display: 'flex', alignItems: 'center' }}>
                     <img
-                        src={display}
+                        src={`http://localhost:5000/display/${display}`}
                         alt={name}
                         style={{ width: '200px', height: '140px', objectFit: 'fill', marginRight: '10px' }}
                     />
