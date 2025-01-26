@@ -111,3 +111,26 @@
 .scroll-button:hover {
     background: rgba(0, 0, 0, 0.8);
 }
+
+#darkmode-toggle {
+    width: 100px;
+    height: 30px;
+    position: relative;
+    display: block;
+    background: #ebebeb;
+    border-radius: 30px;
+    box-shadow: inset 0px 5px 15px rgba(0, 0, 0, 0.4), inset 0px -5px 15px rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+}
+
+#darkmode-toggle:after {
+    content: "";
+    width: 80px;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: linear-gradient(80deg,#ffcc89,#d8860b);
+    border-radius: 80px;
+    box-shadow: inset 0px 5px 15px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}

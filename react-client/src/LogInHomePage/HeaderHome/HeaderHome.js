@@ -65,6 +65,10 @@ function HeaderHome({currentUser, isAdmin, logout}) {
 
                         <div className="d-flex" role="secondary-navigation">
                             <input ref={searchBox} onKeyUp={search} className="form-control me-2" type="search" placeholder="Search" aria-label="Search"></input>
+                            
+                            <input type='checkbox' id='darkmode-toggle'></input>
+
+
                             <div className="nav-item dropdown" style={{ width: 30, height: 30, marginTop: '8px', marginLeft: '5px' }}>
                                 <div id='userButton' className="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                     <img src={`http://localhost:5000/pictures/${curUserPhoto}`} alt="UserLogo" className="navbar-userlogo" />

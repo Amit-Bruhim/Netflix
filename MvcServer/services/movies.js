@@ -7,37 +7,32 @@ const appRecommSrv =  require('../app_recomsrv');
 
 //return all the relevant movies
 const Get_Movies_By_Categories = async (currentUserId) => {
-    // Check if the user exists
     const currentUser = await User.findById(currentUserId);
     if (!currentUser) {
         throw new Error("User not found");
     }
-
     const movies_by_categories = [];
-
-    // Fetch all promoted categories
-    const categories = await Category.find({ promoted: true });
-
-    for (const category of categories) {
-        // Fetch movies that the user has not watched
-        const unwatchedMovies = await Movie.aggregate([
-            { $match: { _id: { $in: category.movies, $nin: currentUser.movies } } },
-            { $sample: { size: 20 } }, // Randomly pick up to 20 movies
-        ]);
-
-        movies_by_categories.push(...unwatchedMovies);
-    }
-
-    // Add the category for watched movies
     if (currentUser.movies.length > 0) {
         const watchedMovies = await Movie.find({ _id: { $in: currentUser.movies } })
-            .sort({ last_watched: -1 }) // Sort by most recently watched
+            .sort({ last_watched: -1 })
             .limit(20);
-
-        movies_by_categories.push(...watchedMovies);
+        movies_by_categories.push({
+            cat_name: "Keep Watching",
+            movies: watchedMovies
+        });
     }
-
-    return movies_by_categories; // Return all movies in a flat list
+    const categories = await Category.find({ promoted: true });
+    for (const category of categories) {
+        const unwatchedMovies = await Movie.aggregate([
+            { $match: { _id: { $in: category.movies, $nin: currentUser.movies } } },
+            { $sample: { size: 20 } }
+        ]);
+        movies_by_categories.push({
+            cat_name: category.name,
+            movies: unwatchedMovies
+        });
+    }
+    return movies_by_categories
 };
 
 //add movie
