@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Link,  useNavigate } from 'react-router-dom';
 
 
-function HeaderHome({currentUser, isAdmin, logout}) {
+function HeaderHome({currentUser, isAdmin, logout, changeColor}) {
 
     const [curUserPhoto, setCurUserPhoto] = useState([]);
 
@@ -66,7 +66,7 @@ function HeaderHome({currentUser, isAdmin, logout}) {
                         <div className="d-flex" role="secondary-navigation">
                             <input ref={searchBox} onKeyUp={search} className="form-control me-2" type="search" placeholder="Search" aria-label="Search"></input>
                             
-                            <input type='checkbox' id='darkmode-toggle'></input>
+                            <input type='checkbox' onChange={changeColor} id='darkmode-toggle'></input>
 
 
                             <div className="nav-item dropdown" style={{ width: 30, height: 30, marginTop: '8px', marginLeft: '5px' }}>

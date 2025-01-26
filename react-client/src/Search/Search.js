@@ -32,7 +32,7 @@ function Search({ currentUser }) {
 
     return (
         <div className="search-page">
-            <Link href="/LogInHomePage" className="back-home-button">Back to Home</Link>
+            <Link to="/LogInHomePage" className="back-home-button">Back to Home</Link>
             <h1>Search Results for: "{query}"</h1>
             {searchResults.length > 0 ? (
                 <div className="search-results-grid">

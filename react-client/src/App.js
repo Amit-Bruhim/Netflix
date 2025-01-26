@@ -15,6 +15,7 @@ import LogInHomePage from './LogInHomePage/LogInHomePage';
 
 
 function App() {
+  const [colorMode, setColorMode] = useState("light");
   const [currentUser, setCurrentUser] = useState(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -52,6 +53,16 @@ function App() {
     autoLogin();
   }, []);
 
+
+  function changeColor(){
+    if (colorMode == "light"){
+        setColorMode("dark");
+    } else {
+        setColorMode("light");
+    }
+  }
+
+
   function logout(navigate) {
     setIsAdmin(false);
     localStorage.removeItem("token");
@@ -77,7 +88,7 @@ function App() {
         {/* Log In Page */}
         <Route path="/login" element={<LogIn setCurrentUser={setCurrentUser} setIsAdmin={setIsAdmin} />} />
         {/* Sign Up Page */}
-        <Route path="/LogInHomePage" element={currentUser ? <LogInHomePage currentUser={currentUser} isAdmin={isAdmin} logout={logout} /> : <Navigate to="/" />} />
+        <Route path="/LogInHomePage" element={currentUser ? <LogInHomePage currentUser={currentUser} isAdmin={isAdmin} logout={logout} changeColor={changeColor} /> : <Navigate to="/" />} />
         {/*show movie details and recom*/}
         <Route path="/movie/:movieId" element={currentUser ? <MovieDetails currentUser={currentUser} /> : <Navigate to="/" />} />
         {/* Search Results Page */}

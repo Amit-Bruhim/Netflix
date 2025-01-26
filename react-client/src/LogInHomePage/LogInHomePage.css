@@ -19,7 +19,8 @@
 
 #LogInHomePage{
     background-image: none;
-    background-color: #141414;
+    /* background-color: #141414; */
+    background-color: #EEEEEE;
     color: #fff;
 }
 
@@ -38,7 +39,8 @@
 .CtgMovHeader {
     padding-top: 30px; /* Adds space between HeaderHome and the h2 header */
     padding-bottom: 30px; /* Adds space between HeaderHome and the h2 header */
-    color: #e5e5e5;
+    color: #141414;;
+    /* color: #e5e5e5; */
   }
 
 .moviesByCtg{
