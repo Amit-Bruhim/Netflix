@@ -3,8 +3,8 @@ export function SunIcon(props) {
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 24 24"
-        width="1.75em"
-        height="1.75em"
+        width="1.65em"
+        height="1.65em"
         {...props}
       >
         <path

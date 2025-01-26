@@ -39,7 +39,7 @@ function App() {
             setIsAdmin(data.isAdmin);
           }
           if (response.status === 400) {
-            alert("aaa")
+            // alert("aaa")
           }
         }
 

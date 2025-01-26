@@ -1,7 +1,7 @@
 .movie-details {
     /* Main container styling for the movie details page */
     padding: 20px;
-    background-image: url("../../public/HomePic2.webp");
+    background-image: url("../../public/signUpPicture2.jpg");
     background-size: cover; /* Ensure background covers the entire page */
     background-position: center;
     background-repeat: no-repeat;
@@ -43,7 +43,7 @@
 .movie-poster {
     /* Main movie poster size and styling */
     width: 20%; /* Reduced size */
-    height: auto;
+    height: 640px;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }

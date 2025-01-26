@@ -3,6 +3,7 @@ import CheckAdmin from './CheckAdmin';
 import { useState, useRef, useEffect } from 'react';
 import { Link,  useNavigate } from 'react-router-dom';
 import { SunIcon } from '../../Icons/SunIcon';
+import { MoonIcon } from '../../Icons/MoonIcon';
 
 
 function HeaderHome({currentUser, isAdmin, logout, changeColor}) {
@@ -63,10 +64,12 @@ function HeaderHome({currentUser, isAdmin, logout, changeColor}) {
                         </ul>
 
                         <div className="d-flex" role="secondary-navigation">
+                            
                             <input ref={searchBox} onKeyUp={search} className="form-control me-2" type="search" placeholder="Search" aria-label="Search"></input>
                             
-                            <button onClick={changeColor} id='darkmode-toggle'><SunIcon /></button>
-
+                            <button onClick={changeColor} id='darkmode-toggle'>
+                                {localStorage.getItem('theme') == 'light' ? <SunIcon /> : <MoonIcon />}
+                            </button>
 
                             <div className="nav-item dropdown" style={{ width: 30, height: 30, marginTop: '8px', marginLeft: '5px' }}>
                                 <div id='userButton' className="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
