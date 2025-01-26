@@ -28,6 +28,8 @@ app.use("/public", express.static("./public"));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ limit: '10mb', extended: true }));
 app.use("/pictures", express.static("./users_photos"));
+app.use("/display", express.static("./movies_display"));
+app.use("/videos", express.static("./movie_files"));
 app.use(cors());
 
 // define routes for commands
