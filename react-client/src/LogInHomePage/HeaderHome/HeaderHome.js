@@ -2,9 +2,11 @@ import CtgList from './CtgList';
 import CheckAdmin from './CheckAdmin';
 import { useState, useRef, useEffect } from 'react';
 import { Link,  useNavigate } from 'react-router-dom';
+import { SunIcon } from '../../Icons/SunIcon';
+import { MoonIcon } from '../../Icons/MoonIcon';
 
 
-function HeaderHome({currentUser, isAdmin, logout}) {
+function HeaderHome({currentUser, isAdmin, logout, changeColor}) {
 
     const [curUserPhoto, setCurUserPhoto] = useState([]);
 
@@ -42,9 +44,7 @@ function HeaderHome({currentUser, isAdmin, logout}) {
 
 
     return (
-        <nav className="navbar navbar-expand-lg bg-body-tertiary header-home">
-        {/* nav className="navbar navbar-expand-lg bg-body-tertiary">
-         <nav className="navbar navbar-expand-lg" style={{ backgroundColor: '#141414' }}> */}
+        <nav className="navbar navbar-expand-lg header-home navbar-current">
             <div className="container-fluid">
                 <Link className="navbar-brand" to="/LogInHomePage">
                     <img src="/netflix_logo.png" alt="Logo" className="navbar-logo" />
@@ -64,7 +64,13 @@ function HeaderHome({currentUser, isAdmin, logout}) {
                         </ul>
 
                         <div className="d-flex" role="secondary-navigation">
+                            
                             <input ref={searchBox} onKeyUp={search} className="form-control me-2" type="search" placeholder="Search" aria-label="Search"></input>
+                            
+                            <button onClick={changeColor} id='darkmode-toggle'>
+                                {localStorage.getItem('theme') == 'light' ? <SunIcon /> : <MoonIcon />}
+                            </button>
+
                             <div className="nav-item dropdown" style={{ width: 30, height: 30, marginTop: '8px', marginLeft: '5px' }}>
                                 <div id='userButton' className="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                     <img src={`http://localhost:5000/pictures/${curUserPhoto}`} alt="UserLogo" className="navbar-userlogo" />

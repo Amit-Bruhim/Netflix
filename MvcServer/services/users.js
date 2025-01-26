@@ -12,7 +12,7 @@ const Register_User = async ({ name, username, password, photo }) => {
     // add the photo the data
     var path
     if (photo) {
-        path = write64File(username, photo, "png")
+        path = write64File("users_photos", username, photo, "png")
     }
 
     // Create the new user object

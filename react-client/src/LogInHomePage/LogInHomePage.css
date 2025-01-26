@@ -1,3 +1,86 @@
+#LogInHomePage{
+    transition: 0.3s;
+}
+
+.light #LogInHomePage{
+    background-color: #EEEEEE;
+    color: #141414;
+}
+
+.dark #LogInHomePage{
+    background-color: #141414;
+    color: #fff;
+}
+
+.header-home{
+    position: fixed;
+    width: 100%;
+    z-index: 100; /* Ensure the header is on top of all other elements */
+}
+
+.dark .navbar-current {
+    --bs-bg-opacity: 1;
+    background-color: #1c1c1c;
+}
+
+
+.light .navbar-current {
+    --bs-bg-opacity: 1;
+    background-color: rgba(var(--bs-tertiary-bg-rgb),var(--bs-bg-opacity));
+}
+
+.dark .navbar-nav .nav-link.active, .dark .navbar-nav .nav-link.show {
+    color: #e5e5e5;
+}
+
+
+.dark .nav-link {
+    color: #e5e5e5;
+}
+
+
+.dark .dropdown-menu{
+    background-color: #000000;
+    border: 1px solid hsla(0, 0%, 100%, .15);
+}
+
+.dark .dropdown-item{
+    background-color: #000000;
+    color: #e5e5e5;    
+}
+
+.dark .dropdown-item:hover {
+    background-color: hsla(0, 0%, 100%, .15); /* Change the background color on hover */
+}
+
+.container-fluid{
+    padding-right: calc(var(--bs-gutter-x)* 1.5);
+}
+
+.d-flex {
+    align-items: center;
+}
+
+.form-control:focus{
+    box-shadow: none;
+    border-color: #e5e5e5;
+}
+
+.dark .form-control::placeholder{
+    color: #e5e5e5; 
+    opacity: 0.8;
+}
+
+.dark .form-control:focus {
+    color: #e5e5e5; /* Change the text color to white */
+}
+
+.dark .form-control{
+    background-color: #030303;
+    color: #e5e5e5
+}
+
+
 .navbar-logo {
     height: 40px; /* Adjust the size of the logo */
     width: auto; /* Maintain the aspect ratio */
@@ -12,34 +95,26 @@
 
 }
 
-.container-fluid{
-    padding-right: calc(var(--bs-gutter-x)* 5);
-}
-
-
-#LogInHomePage{
-    background-image: none;
-    background-color: #141414;
-    color: #fff;
-}
-
-
-#userButton{
+.light #userButton{
     color: var(--bs-navbar-active-color)
 } 
 
-.header-home{
-    position: fixed;
-    width: 100%;
-    z-index: 100; /* Ensure the header is on top of all other elements */
+.dark #userButton {
+    color: #e5e5e5;
+}
 
+.light .CtgMovHeader {
+    color: #141414;;
+}
+
+.dark .CtgMovHeader {
+    color: #e5e5e5;
 }
 
 .CtgMovHeader {
     padding-top: 30px; /* Adds space between HeaderHome and the h2 header */
     padding-bottom: 30px; /* Adds space between HeaderHome and the h2 header */
-    color: #e5e5e5;
-  }
+}
 
 .moviesByCtg{
     float: left;
@@ -111,3 +186,31 @@
 .scroll-button:hover {
     background: rgba(0, 0, 0, 0.8);
 }
+
+#darkmode-toggle {
+    border: 1px solid;
+    width: 70px;
+    height: 30px;
+    position: relative;
+    display: flex;
+    border-radius: 30px;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.light #darkmode-toggle {
+    border-color: darkgrey;
+    background: #ebebeb;
+    color: #141414;
+    box-shadow: inset 0px 5px 15px rgba(0, 0, 0, 0.15), inset 0px -5px 15px rgba(255, 255, 255, 0.2);
+}
+
+.dark #darkmode-toggle {
+    border-color: #e5e5e5;
+    background: #1c1c1c;
+    color: #e5e5e5;
+}
+
+

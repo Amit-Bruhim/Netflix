@@ -1,46 +1,49 @@
 import React, { useEffect, useState } from 'react';
 import './MovieDetails.css';
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 
 function MovieDetails({ currentUser }) {
-    // State for movie details
-    const [movie, setMovie] = useState(null);
-    // State for recommended movies
-    const [recommendations, setRecommendations] = useState([]);
+    const [movie, setMovie] = useState(null); // State for movie details
+    const [categoryNames, setCategoryNames] = useState([]); // State for category names
+    const [recommendations, setRecommendations] = useState([]); // State for recommended movies
     const { movieId } = useParams();
     const token = localStorage.getItem("token");
 
-    // Fetch movie details and recommendations
     useEffect(() => {
-        // Fetch movie details
         const fetchMovieDetails = async () => {
             try {
-                const response = await fetch(`http://localhost:5000/api/movies/${movieId}`, 
-                    { headers: { "Content-Type": "application/json", "Authorization": token } }
-                );
+                const response = await fetch(`http://localhost:5000/api/movies/${movieId}`, {
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": token
+                    }
+                });
                 if (!response.ok) {
-                    console.log('Failed to fetch movie details');
+                    console.error('Failed to fetch movie details');
+                    return;
                 }
                 const movieData = await response.json();
                 setMovie(movieData);
+                setCategoryNames(movieData.categories.map(item => item.name));
             } catch (error) {
-                console.log('Error fetching movie details:', error);
+                console.error('Error fetching movie details:', error);
             }
         };
 
-        // Fetch recommended movies
         const fetchRecommendations = async () => {
             try {
                 const response = await fetch(`http://localhost:5000/api/movies/${movieId}/recommend`, {
                     headers: {
-                        'user': currentUser._id || "678d0ab7a5cf16d85dae6c99", "Authorization": token 
-                    },
+                        'user': currentUser._id || "678d0ab7a5cf16d85dae6c99",
+                        "Authorization": token
+                    }
                 });
-                if (!response.ok) {
-                    console.log('Failed to fetch recommendations');
+                if (response.ok) {
+                    const recommendationData = await response.json();
+                    setRecommendations(recommendationData);
+                } else {
+                    console.error('Failed to fetch recommendations');
                 }
-                const recommendationData = await response.json();
-                setRecommendations(recommendationData);
             } catch (error) {
                 console.error('Error fetching recommendations:', error);
             }
@@ -48,33 +51,35 @@ function MovieDetails({ currentUser }) {
 
         fetchMovieDetails();
         fetchRecommendations();
-    }, [currentUser]);
+    }, [movieId, currentUser]);
 
     return (
         <div className="movie-details">
-            {/* back to Home Button */}
-            <a href="/LogInHomePage" className="back-home-button">Back to Home</a>
+            {/* Back to Home Button */}
+            <Link to="/LogInHomePage" className="back-home-button">Back to Home</Link>
 
-            {/* movie details Section */}
+            {/* Movie Details Section */}
             {movie ? (
                 <div className="movie-info-container">
                     <img
-                        src={
-                            movie.display 
-                                ? (movie.display.startsWith("data:image/") 
-                                    ? movie.display 
-                                    : `http://localhost:5000/public/${movie.display}`)
-                                : "http://localhost:5000/public/default-image.jpg" // Fallback image
-                        }
+                        src={`http://localhost:5000/display/${movie.display}`}
                         alt={movie.name}
                         className="movie-poster"
                     />
                     <div className="movie-meta shaded-background">
                         <h1>{movie.name}</h1>
-                        <p><strong>Genre:</strong> {movie.category}</p>
+                        <p><strong>Genres:</strong> {categoryNames.join(", ")}</p>
                         <p><strong>Year:</strong> {movie.year}</p>
                         <p><strong>Description:</strong> {movie.description}</p>
-                        <p><strong>Actors:</strong> {movie.actors}</p>
+                        <p><strong>Actors:</strong> {movie.actors.join(", ")}</p>
+
+                        {/* Link to Watch Movie */}
+                        <Link
+                            to={`http://localhost:5000/videos/${movie.video}`}
+                            className="watch-movie-link"
+                        >
+                            Watch Movie
+                        </Link>
                     </div>
                 </div>
             ) : (
@@ -87,15 +92,21 @@ function MovieDetails({ currentUser }) {
                 {recommendations.length > 0 ? (
                     <div className="recommendations-grid">
                         {recommendations.map((recMovie) => (
-                            <div className="recommendation-card shaded-background" key={recMovie._id}>
-                                <img
-                                    src={"http://localhost:5000/public/" + recMovie.display}
-                                    alt={recMovie.title}
-                                    className="recommendation-poster"
-                                />
-                                <h3>{recMovie.title}</h3>
-                                <p>{recMovie.description}</p>
-                            </div>
+                            <Link
+                                to={`/movie/${recMovie._id}`} // Navigate to the selected movie's detail page
+                                key={recMovie._id}
+                                className="recommendation-link"
+                            >
+                                <div className="recommendation-card shaded-background">
+                                    <img
+                                        src={`http://localhost:5000/display/${recMovie.display}`}
+                                        alt={recMovie.name}
+                                        className="recommendation-poster"
+                                    />
+                                    <h3>{recMovie.name}</h3>
+                                    <p>{recMovie.description}</p>
+                                </div>
+                            </Link>
                         ))}
                     </div>
                 ) : (
