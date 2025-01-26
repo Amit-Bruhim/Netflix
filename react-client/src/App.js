@@ -79,26 +79,28 @@ function App() {
     return <div></div>
   }
   return (
-    <BrowserRouter>
-      <Routes>
-        {/* Home Page */}
-        <Route path="/" element={<Home />} />
-        {/* Test */}
-        <Route path="/signup" element={<SignUp />} />
-        {/* Log In Page */}
-        <Route path="/login" element={<LogIn setCurrentUser={setCurrentUser} setIsAdmin={setIsAdmin} />} />
-        {/* Sign Up Page */}
-        <Route path="/LogInHomePage" element={currentUser ? <LogInHomePage currentUser={currentUser} isAdmin={isAdmin} logout={logout} changeColor={changeColor} /> : <Navigate to="/" />} />
-        {/*show movie details and recom*/}
-        <Route path="/movie/:movieId" element={currentUser ? <MovieDetails currentUser={currentUser} /> : <Navigate to="/" />} />
-        {/* Search Results Page */}
-        <Route path="/search/:query" element={currentUser ? <Search currentUser={currentUser} /> : <Navigate to="/login" />} />
-        {/* Video Page for each movie */}
-        <Route path="/video/:movieId" element={<Video />} />
-        {/* admin page */}
-        <Route path="/admin" element={isAdmin ? <Admin currentUser={currentUser} /> : <Navigate to="/" />} />
-        </Routes>
-    </BrowserRouter>
+    <div className={"app "+colorMode}>
+      <BrowserRouter>
+        <Routes>
+          {/* Home Page */}
+          <Route path="/" element={<Home />} />
+          {/* Test */}
+          <Route path="/signup" element={<SignUp />} />
+          {/* Log In Page */}
+          <Route path="/login" element={<LogIn setCurrentUser={setCurrentUser} setIsAdmin={setIsAdmin} />} />
+          {/* Sign Up Page */}
+          <Route path="/LogInHomePage" element={currentUser ? <LogInHomePage currentUser={currentUser} isAdmin={isAdmin} logout={logout} changeColor={changeColor} /> : <Navigate to="/" />} />
+          {/*show movie details and recom*/}
+          <Route path="/movie/:movieId" element={currentUser ? <MovieDetails currentUser={currentUser} /> : <Navigate to="/" />} />
+          {/* Search Results Page */}
+          <Route path="/search/:query" element={currentUser ? <Search currentUser={currentUser} /> : <Navigate to="/login" />} />
+          {/* Video Page for each movie */}
+          <Route path="/video/:movieId" element={<Video />} />
+          {/* admin page */}
+          <Route path="/admin" element={isAdmin ? <Admin currentUser={currentUser} /> : <Navigate to="/" />} />
+          </Routes>
+      </BrowserRouter>
+    </div>
   );
 }
 

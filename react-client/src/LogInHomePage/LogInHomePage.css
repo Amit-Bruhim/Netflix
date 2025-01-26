@@ -17,13 +17,19 @@
 }
 
 
-#LogInHomePage{
-    background-image: none;
-    /* background-color: #141414; */
+.light #LogInHomePage{
     background-color: #EEEEEE;
+    color: #141414;
+}
+
+.dark #LogInHomePage{
+    background-color: #141414;
     color: #fff;
 }
 
+#LogInHomePage{
+    transition: 0.3s;
+}
 
 #userButton{
     color: var(--bs-navbar-active-color)
@@ -36,12 +42,18 @@
 
 }
 
+.light .CtgMovHeader {
+    color: #141414;;
+}
+
+.dark .CtgMovHeader {
+    color: #e5e5e5;
+}
+
 .CtgMovHeader {
     padding-top: 30px; /* Adds space between HeaderHome and the h2 header */
     padding-bottom: 30px; /* Adds space between HeaderHome and the h2 header */
-    color: #141414;;
-    /* color: #e5e5e5; */
-  }
+}
 
 .moviesByCtg{
     float: left;
