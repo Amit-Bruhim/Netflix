@@ -9,3 +9,8 @@
     /* font-family: 'Playfair Display', serif; */
     font-family: 'Roboto', 'Arial', sans-serif;;
 }
+
+.headline-photo {
+    height: 120px;
+    width: auto;
+}

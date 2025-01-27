@@ -3,7 +3,8 @@ import './Headline.css';
 function Headline() {
     return (
         <div id="headline">
-            Netflix
+            {/* Netflix */}
+            <img src="/netflix_logo.png" alt="Logo" className="headline-photo" />
         </div >
     );
 }
