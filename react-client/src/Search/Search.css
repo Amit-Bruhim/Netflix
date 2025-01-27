@@ -57,6 +57,7 @@
 
 .movie-info {
     padding: 10px;
+    
 }
 
 .movie-info h3 {
@@ -68,4 +69,8 @@
     margin: 5px 0;
     font-size: 0.9em;
     text-align: left; /* Ensures text alignment for paragraphs */
+}
+
+.movie-link {
+    text-decoration: none;
 }

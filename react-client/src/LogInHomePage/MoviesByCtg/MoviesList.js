@@ -4,10 +4,18 @@ import { Link } from 'react-router-dom';
 function MoviesList({ moviesArr }) {
 
     const sliderRef = useRef(null);
+    const [iframeSrc, setIframeSrc] = useState(null); // State for the iframe source
+
+    // Function to handle movie click
+    const handleMovieClick = (event, _id) => {
+        event.preventDefault(); // Prevent navigation
+        setIframeSrc(`/movie/${_id}`); // Set the iframe source
+    };
 
     const MovieItem = ({ _id, name, display }) => (
+
         <div>
-            <Link className="moviesByCtg" to={`/movie/${_id}`}>
+            <Link className="moviesByCtg" to={`/movie/${_id}`} onClick={(e) => handleMovieClick(e, _id)} >
                 <div style={{ display: 'flex', alignItems: 'center' }}>
                     <img
                         src={`http://localhost:5000/display/${display}`}
@@ -31,6 +39,8 @@ function MoviesList({ moviesArr }) {
 
     return (
         <div className="category-container">
+
+            {/* Scroll Buttons */}
             <button className="scroll-button left" onClick={scrollLeft}>
                 ◀
             </button>
@@ -40,6 +50,55 @@ function MoviesList({ moviesArr }) {
             <button className="scroll-button right" onClick={scrollRight}>
                 ▶
             </button>
+
+            {/* Conditionally render the iframe */}
+            {iframeSrc && (
+                <div
+                    style={{
+                        position: "fixed",
+                        top: 0,
+                        left: 0,
+                        width: "100%",
+                        height: "100%",
+                        backgroundColor: "rgba(0, 0, 0, 0.9)", // Dimmed background
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        zIndex: 1000,
+                    }}
+                >
+                    {/* Close Button */}
+                    <button
+                        onClick={() => setIframeSrc(null)}
+                        style={{
+                            position: "absolute",
+                            top: "20px",
+                            right: "20px",
+                            background: "none",
+                            border: "none",
+                            color: "white",
+                            fontSize: "24px",
+                            cursor: "pointer",
+                            zIndex: 1001,
+                        }}
+                    >
+                        ✕
+                    </button>
+
+                    {/* Iframe */}
+                    <iframe
+                        src={iframeSrc}
+                        style={{
+                            width: "80%",
+                            height: "80%",
+                            // border: "1px solid #ccc",
+                            borderRadius: "10px", // Optional: rounded corners
+                        }}
+                        title="Movie Display"
+                    />
+                </div>
+            )}
+
         </div>
     );
 }
