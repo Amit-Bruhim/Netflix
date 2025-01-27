@@ -108,33 +108,35 @@ function MovieDetails({ currentUser }) {
                 <p>Loading movie details...</p>
             )}
 
-{/* Recommendations Section */}
-<div className="recommendations"><br/><br/>
-    <h2>More Movies for You:</h2>
-    {Array.isArray(recommendations) && recommendations.length > 0 ? (
-        <div className="recommendations-grid">
-            {recommendations.map((recMovie) => (
-                <Link
-                    to={`/movie/${recMovie._id}`} // Navigate to the selected movie's detail page
-                    key={recMovie._id}
-                    className="recommendation-link"
-                >
-                    <div className="recommendation-card shaded-background">
-                        <img
-                            src={`http://localhost:5000/display/${recMovie.display}`} // Display image
-                            alt={recMovie.name || "Recommended Movie"} // Handle missing name
-                            className="recommendation-poster"
-                        />
-                        <h3>{recMovie.name || "Untitled"}</h3>
-                        <p>{recMovie.description || "No description available."}</p>
+
+            {/* Recommendations Section */}
+            <br /><br /><h2>More Movies for You:</h2>
+            <div className="recommendations">
+
+                {Array.isArray(recommendations) && recommendations.length > 0 ? (
+                    <div className="recommendations-grid">
+                        {recommendations.map((recMovie) => (
+                            <Link
+                                to={`/movie/${recMovie._id}`} // Navigate to the selected movie's detail page
+                                key={recMovie._id}
+                                className="recommendation-link"
+                            >
+                                <div className="recommendation-card shaded-background">
+                                    <img
+                                        src={`http://localhost:5000/display/${recMovie.display}`} // Display image
+                                        alt={recMovie.name || "Recommended Movie"} // Handle missing name
+                                        className="recommendation-poster"
+                                    />
+                                    <h3>{recMovie.name || "Untitled"}</h3>
+                                    <p>{recMovie.description || "No description available."}</p>
+                                </div>
+                            </Link>
+                        ))}
                     </div>
-                </Link>
-            ))}
-        </div>
-    ) : (
-        <p>No recommendations available.</p>
-    )}
-</div>
+                ) : (
+                    <p>No recommendations available.</p>
+                )}
+            </div>
         </div>
     );
 }

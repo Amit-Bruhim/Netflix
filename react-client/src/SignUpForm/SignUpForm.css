@@ -54,10 +54,10 @@ form {
 }
 
 #formContainer {
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: rgba(0, 0, 0, 0.8);
     width: fit-content;
-    height: 515px;
-    padding-top: 30px;
+    height: 530px;
+    padding-top: 10px;
     padding-right: 20px;
     padding-left: 20px;
 
@@ -66,12 +66,8 @@ form {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    border-radius: 20px;
+    border-radius: 5px;
 
 }
 
 
-#submit {
-    background-color: #0d6efd;
-    width: 80px;
-}
