@@ -17,19 +17,10 @@
     /* Styling for the "Back to Home" button */
     position: absolute;
     top: 20px;
-    right: 20px;
-    background-color: rgba(0, 0, 0, 0.7);
-    color: #fff;
-    padding: 10px 15px;
-    border-radius: 5px;
-    text-decoration: none;
-    font-weight: bold;
+    right: 30px;
     transition: background-color 0.3s;
 }
 
-.back-home-button:hover {
-    background-color: rgba(255, 0, 0, 0.7);
-}
 
 .movie-info-container {
     /* Layout for movie image and details */
@@ -40,9 +31,8 @@
     gap: 20px; /* Space between the image and details */
 }
 
-.movie-poster {
+.details-movie-poster {
     /* Main movie poster size and styling */
-    width: 20%; /* Reduced size */
     height: 640px;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);

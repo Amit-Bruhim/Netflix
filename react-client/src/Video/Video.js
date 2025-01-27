@@ -1,6 +1,5 @@
 import React from "react";
 import { useParams, Link } from "react-router-dom";
-import "./Video.css";
 
 function Video() {
     const { movieName } = useParams(); // Extract movie name from the URL params
@@ -9,7 +8,7 @@ function Video() {
     return (
         <div style={{ position: "relative", width: "100%", height: "100vh" }}>
             {/* Back to Home Button */}
-            <Link to="/LogInHomePage" className="back-home-button">
+            <Link to="/LogInHomePage" className="btn btn-dark back-home-button">
                 Back to Home
             </Link>
             <video
