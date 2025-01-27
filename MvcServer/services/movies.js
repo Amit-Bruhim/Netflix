@@ -223,6 +223,25 @@ const Get_All_Movies = async()=>{
 
 ;}
 
+const Get_Rand_Movie = async () => {
+    try {
+        const movies = await Movie.find({}).populate("categories");
+        if (!movies || movies.length === 0) {
+            return null;
+        }
+        const promotedMovies = movies.filter(movie => 
+            movie.categories.some(category => category.promoted === true)
+        );
+        if (promotedMovies.length === 0) {
+            return null;
+        }
+        const randomIndex = Math.floor(Math.random() * promotedMovies.length);
+        return Get_Movie_By_Id(promotedMovies[randomIndex]._id);
+    } catch (error) {
+        console.error("Error fetching random promoted movie:", error);
+        throw error;
+    }
+};
 
 const Search_Movies = async (query_val) => {
     try {
@@ -283,5 +302,6 @@ module.exports = {
     Update_Movie,
     Is_Name_Taken,
     Search_Movies,
-    Get_All_Movies
+    Get_All_Movies,
+    Get_Rand_Movie
 };

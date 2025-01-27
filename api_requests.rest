@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 # PATCH http://127.0.0.1:5000/api/categories/678f81e33791f2ceffc561dc
 # Content-Type: application/json
@@ -142,3 +143,155 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InIzI
 # Content-Type: application/json
 # Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySUQiOiI2NzkyYjEzZGQzNjc3YjY0ZTVjZGExMDgiLCJpc0FkbWluIjp0cnVlLCJpYXQiOjE3Mzc5Mzg4MDksImV4cCI6MTczNzk0MjQwOX0.McyHPYHu-h5uqiACWnNm3JYXaaejtaXqW80CVf-KIcQ
 # user: 6792b13dd3677b64e5cda108
+=======
+
+# PATCH http://127.0.0.1:5000/api/categories/678f81e33791f2ceffc561dc
+# Content-Type: application/json
+
+# {
+#     "name": "ection",
+#     "promoted": false
+# }
+
+# GET http://127.0.0.1:5000/api/movies/getAll
+# user: 677d5aae73abf7eec8f3c096
+//Content-Type: application/json
+# GET http://127.0.0.1:5000/api/movies/67912bef3a043199c96abf83
+# user: 678fce664996e5854f93a5c3
+# Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InIzIiwiaWF0IjoxNzM3MDI4NTM5fQ.HiLdfxL7GqsdBZQ8aQK_TBDI55m09epFk5D3UVK-llU
+
+GET http://127.0.0.1:5000/api/movies/getRandMovie
+user: 678fce664996e5854f93a5c3
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InIzIiwiaWF0IjoxNzM3MDI4NTM5fQ.HiLdfxL7GqsdBZQ8aQK_TBDI55m09epFk5D3UVK-llU
+# 67912bef3a043199c96abf83
+# GET http://127.0.0.1:5000/api/movies/67912bef3a043199c96abf83/recommend
+# user: 678fce664996e5854f93a5c3
+# Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InIzIiwiaWF0IjoxNzM3MDI4NTM5fQ.HiLdfxL7GqsdBZQ8aQK_TBDI55m09epFk5D3UVK-llU
+# curl -i -X GET http://127.0.0.1:3000/api/movies \
+# -H "user:6775c8c829c16758a64c000d"
+
+#  POST http://127.0.0.1:3000/api/tokens/
+#  Content-Type: application/json
+
+#  {
+#      "username" : "aa",
+#      "password":"bb"
+#  }
+
+# PATCH http://127.0.0.1:3000/api/categories/6770196263a1cd5f950acd64
+# Content-Type: application/json
+
+# {
+#     "name": "comedy"
+
+#  # }
+# GET http://127.0.0.1:5000/api/categories/
+
+# # Content-Type: application/json
+
+# GET http://localhost:3000/api/users/67766f945576823b7306f45c
+# Content-Type: application/jso
+
+
+# POST http://localhost:5000/api/users
+# Content-Type: application/json
+
+# {
+#     "name": "oren the king",
+#     "username": "or",
+#     "password": "1",
+#     "confirm password": "1",
+#     "photo": "",
+#     "movies": ""
+
+#  }
+
+# POST http://localhost:3000/api/tokens
+# Content-Type: application/json
+
+# {
+#   "username": "r3",
+#   "password": "1"
+# }
+
+
+# GET http://localhost:3000/api/users/6788e883ef2496591fb13e7b
+# Content-Type: application/json
+# Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InIzIiwiaWF0IjoxNzM3MDI4NTM5fQ.HiLdfxL7GqsdBZQ8aQK_TBDI55m09epFk5D3UVK-llU
+
+
+
+
+# # # 67716e1e2d7374203ef574c7
+
+# PUT http://127.0.0.1:3000/api/movies/67716db52d7374203ef574c3
+# Content-Type: application/json
+
+# {
+#     "name": "pls worke"
+# }
+
+# PUT http://127.0.0.1:3000/api/movies/67716db52d7374203ef574c3
+# Content-Type: application/json
+
+# {
+#     "name": "test",
+#     "year": 2023,
+#     "categories": ["6775c685570f5fa0d3310a19","6775c691570f5fa0d3310a1d"],
+#     "actors": ["Actor 1", "Actor 2"],
+#     "video": "https://example.com/trailer",
+#     "description": "Updated description"
+# }
+
+# GET http://127.0.0.1:3000/api/movies/67716db52d7374203ef574c3
+# # Content-Type: application/json
+
+# POST  http://127.0.0.1:3000/api/movies/
+# Content-Type: application/json
+
+# {
+#     "name": "oren the king of nodejs",
+#     "year": 2026,
+#     "minutes": 30,
+#     "categories": [],
+#     "actors": ["itamar",  "amit bruchim"],
+#     "video": "https://example.com/inception-trailer",
+#     "display" "",
+#     "description": " good movie."
+
+# }
+
+# DELETE http://127.0.0.1:3000/api/categories/67769a3440e1d7845b7c48d5
+# Content-Type: application/json
+
+# GET http://127.0.0.1:3000/api/movies/677d5a6673abf7eec8f3c090
+
+# GET http://127.0.0.1:3000/api/categories/
+
+# GET http://127.0.0.1:3000/api/categories/676f211b16bf408fcefd1bc1
+
+
+# GET http://localhost:5000/api/users/username/amit_bruhim
+# Content-Type: application/json
+# Authorization: bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImJhcmFrX2thYmFiaWEiLCJpYXQiOjE3Mzc2NDYzMTd9.o2CQhczd1gUaWeQL4qjBKg-McT-XAbIO04hDGqC9FWs
+
+
+# GET http://localhost:5000/api/users/username/barak_kababia
+# Content-Type: application/json
+# Authorization: bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImJhcmFrX2thYmFiaWEiLCJpYXQiOjE3Mzc2NDgyNzR9.0tpNLBHmr4dbCv4xnG5Cq0cpYmlS5P7MWTxPTY10cvI
+
+# GET http://localhost:5000/api/tokens
+# Content-Type: application/json
+# token: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImJhcmFrX2thYmFiaWEiLCJpYXQiOjE3Mzc2Njk1MTZ9.AUcAPmjPuKQpwoO7CNleatp-JwUEwr68kZhpbacMBos
+
+
+# GET http://localhost:5000/api/movies
+# Content-Type: application/json
+# Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySUQiOiI2NzkyYjEzZGQzNjc3YjY0ZTVjZGExMDgiLCJpc0FkbWluIjp0cnVlLCJpYXQiOjE3Mzc3NjA1NjUsImV4cCI6MTczNzc2NDE2NX0.xWpbvWnAnHPQ0eT-UZPgYGW7RAnBa-4jQelfMAxjfXs
+# user: 6792b13dd3677b64e5cda108
+
+# GET http://localhost:5000/api/movies
+# Content-Type: application/json
+# Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySUQiOiI2NzkyYjEzZGQzNjc3YjY0ZTVjZGExMDgiLCJpc0FkbWluIjp0cnVlLCJpYXQiOjE3Mzc5Mzg4MDksImV4cCI6MTczNzk0MjQwOX0.McyHPYHu-h5uqiACWnNm3JYXaaejtaXqW80CVf-KIcQ
+# user: 6792b13dd3677b64e5cda108
+>>>>>>> main
