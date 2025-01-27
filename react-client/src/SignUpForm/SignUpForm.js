@@ -85,7 +85,7 @@ function SignUpForm() {
                     <input type="file" id="photo" name="photo" accept='image/*'
                         onChange={HandlePhoto} />
                     <br />
-                    <input id="submit" type="submit" value="Sign Up" />
+                    <input className="submit-btn" type="submit" value="Sign Up" />
 
                 </form>
                 {photo && <img src={photo} id="showPhoto" alt="selected"/>}

@@ -15,17 +15,23 @@ function Home() {
 
     return (
         <div className="home-container">
+            {/* Logo Image */}
+            <div>
+                <img src="/netflix_logo.png" alt="Logo" className="big-Netflix-logo" />
+            </div>
+            
+
             <div className="home-text">
                 <h1>Movies, TV shows, and more - Unlimited!</h1>
+                <p>Have an account? Click below to sign in.</p>
+                {/* Bootstrap button for "Sign In" */}
+                <button onClick={loginClicked} id="HomeLogIn" type="button">
+                    Log In
+                </button>
                 <p>Want to start watching? Click below to sign up.</p>
                 {/* Bootstrap button for "Sign Up" */}
-                < button onClick={signupClicked} type="button" className="btn btn-primary">
-                    Sign Up
-                </button>
-                <p>Already have an account? Click below to sign in.</p>
-                {/* Bootstrap button for "Sign In" */}
-                <button onClick={loginClicked} type="button" className="btn btn-secondary">
-                    Log In
+                < button onClick={signupClicked} type="button" className="join-now-btn">
+                    Join Now
                 </button>
             </div>
         </div>

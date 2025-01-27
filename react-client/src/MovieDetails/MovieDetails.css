@@ -48,6 +48,10 @@
     margin-top: 20px;
 }
 
+.recommendation-link {
+    text-decoration: none;
+}
+
 .recommendation-poster {
     /* Styling for recommended movie posters */
     width: 180px; /* Smaller than the main movie poster */
@@ -67,6 +71,8 @@
     padding: 10px;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    color: white;
+    text-decoration: none;
 }
 
 .shaded-background {

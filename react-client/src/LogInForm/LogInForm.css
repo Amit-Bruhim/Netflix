@@ -7,7 +7,17 @@
 }
 
 #SignUpbtn{
-    margin-top: 5px;
+    margin-top: 10px;
+    width: 90px;
+    font-weight: 500;
+    background-color: #434341;
+    border-color: #434341;
+    transition: background-color 0.3s ease; 
+}
+
+#SignUpbtn:hover {
+    background-color: #2d2d2b;
+    border-color: #2d2d2b;
 }
 
 input {
@@ -28,9 +38,9 @@ form {
 }
 
 #formContainer2 {
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: rgba(0, 0, 0, 0.8);
     width: fit-content;
-    height: 350px;
+    height: 370px;
     padding-top: 30px;
     padding-right: 20px;
     padding-left: 20px;
@@ -40,12 +50,20 @@ form {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    border-radius: 20px;
+    border-radius: 5px;
 
 }
 
+.submit-btn {
+    background-color: #e21c20;
+    border-color: #e21c20;
+    width: 90px;
+    color: white;
+    font-weight: 700;
+    transition: background-color 0.3s ease; 
+}
 
-#submit {
-    background-color: #0d6efd;
-    width: 80px;
+.submit-btn:hover {
+    background-color: #c21817;
+    border-color: #c21817;
 }

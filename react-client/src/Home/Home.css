@@ -1,14 +1,20 @@
 
 .home-container {
-    background-image:url("../../public/h.jpg");
+    /* background-image:url("../../public/netflix_login_back.jpg"); */
+    background-color: #141414;
     background-size: cover;
     background-position: center;
     height: 100vh;
     display: flex;
+    flex-direction: column; /* Stack children vertically */
     justify-content: center;
     align-items: center;
     color: rgb(255, 255, 255);
     text-align: center;
+}
+
+.home-text{
+    transform: translateY(-60px);
 }
 
 .home-text h1 {
@@ -28,4 +34,51 @@ button {
     border: none;
     border-radius: 5px;
     cursor: pointer;
+}
+
+.join-now-btn{
+    background-color: #e21c20;
+    border-color: #e21c20;
+    height: 40px;
+    width: 100px;
+    color: white;
+    font-weight: 600;
+    display: inline-flex;             /* Enables flexbox */
+    justify-content: center;          /* Centers content horizontally */
+    align-items: center;              /* Centers content vertically */
+    transition: background-color 0.3s ease;
+}
+
+.join-now-btn:hover {
+    background-color: #c21817;
+    border-color: #c21817;
+}
+
+#HomeLogIn{
+    margin-top: 10px;
+    width: 100px;
+    height: 40px;
+    font-weight: 600;
+    background-color: #434341;
+    border-color: #434341;
+    display: inline-flex;             /* Enables flexbox */
+    justify-content: center;          /* Centers content horizontally */
+    align-items: center;    
+    transition: background-color 0.3s ease; 
+}
+
+#HomeLogIn:hover {
+    background-color: #2d2d2b;
+    border-color: #2d2d2b;
+}
+
+.big-Netflix-logo{
+    display: block; /* Ensures it's treated as a block element */
+    margin: 0 auto; /* Centers the image horizontally */
+    margin-bottom: 1rem; /* Adds spacing below the logo */
+}
+
+.big-Netflix-logo{
+    height: 300px;
+    transform: translateY(-80px);
 }
