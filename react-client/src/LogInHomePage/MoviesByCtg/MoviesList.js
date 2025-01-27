@@ -55,49 +55,60 @@ function MoviesList({ moviesArr }) {
             {iframeSrc && (
                 <div
                     style={{
-                        position: "fixed",
+                        position: 'fixed',
                         top: 0,
                         left: 0,
-                        width: "100%",
-                        height: "100%",
-                        backgroundColor: "rgba(0, 0, 0, 0.9)", // Dimmed background
-                        display: "flex",
-                        justifyContent: "center",
-                        alignItems: "center",
+                        width: '100%',
+                        height: '100%',
+                        backgroundColor: 'rgba(0, 0, 0, 0.9)', // Dimmed background
+                        display: 'flex',
+                        justifyContent: 'center',
+                        alignItems: 'center',
                         zIndex: 1000,
                     }}
                 >
-                    {/* Close Button */}
-                    <button
-                        onClick={() => setIframeSrc(null)}
-                        style={{
-                            position: "absolute",
-                            top: "20px",
-                            right: "20px",
-                            background: "none",
-                            border: "none",
-                            color: "white",
-                            fontSize: "24px",
-                            cursor: "pointer",
-                            zIndex: 1001,
-                        }}
-                    >
-                        ✕
-                    </button>
+                    {/* Iframe Container with Close Button */}
+                    <div style={{position: 'relative', width: '80%', height: '80%',}} >
+                        
+                        {/* Close Button */}
+                        <button
+                            onClick={() => setIframeSrc(null)}
+                            style={{
+                                position: 'absolute',
+                                top: '10px',
+                                right: '30px',
+                                backgroundColor: 'rgba(0, 0, 0, 0.6)', // Semi-transparent black
+                                border: 'none',
+                                color: 'white',
+                                fontSize: '24px',
+                                cursor: 'pointer',
+                                zIndex: 1001,
+                                width: '40px',
+                                height: '40px',
+                                display: 'flex',
+                                justifyContent: 'center',
+                                alignItems: 'center',
+                                borderRadius: '50%', // Makes it circular
+                            }}
+                        >
+                            ✕
+                        </button>
 
-                    {/* Iframe */}
-                    <iframe
-                        src={iframeSrc}
-                        style={{
-                            width: "80%",
-                            height: "80%",
-                            // border: "1px solid #ccc",
-                            borderRadius: "10px", // Optional: rounded corners
-                        }}
-                        title="Movie Display"
-                    />
+                        {/* Iframe */}
+                        <iframe
+                            src={iframeSrc}
+                            style={{
+                                width: '100%',
+                                height: '100%',
+                                // border: '1px solid #ccc',
+                                borderRadius: '10px', // Optional: rounded corners
+                            }}
+                            title="Movie Display"
+                        />
+                    </div>
                 </div>
             )}
+
 
         </div>
     );

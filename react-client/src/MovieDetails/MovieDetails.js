@@ -77,7 +77,7 @@ function MovieDetails({ currentUser }) {
     return (
         <div className="movie-details">
             {/* Back to Home Button */}
-            <Link to="/LogInHomePage" className="btn btn-lg btn-dark back-home-button">Back to Home</Link>
+            {/* <Link to="/LogInHomePage" className="btn btn-lg btn-dark back-home-button">Back to Home</Link> */}
 
             {/* Movie Details Section */}
             {movie ? (
@@ -97,10 +97,10 @@ function MovieDetails({ currentUser }) {
                         {/* Link to Watch Movie */}
                         <Link
                             to={`http://localhost:5000/videos/${movie.video}`}
-                            className="watch-movie-link"
+                            className="btn btn-light"
                             onClick={handleWatchMovie} // Call the function on click
                         >
-                            Watch Movie
+                            Watch Movie ▶
                         </Link>
                     </div>
                 </div>
@@ -109,7 +109,7 @@ function MovieDetails({ currentUser }) {
             )}
 
 {/* Recommendations Section */}
-<div className="recommendations">
+<div className="recommendations"><br/><br/>
     <h2>More Movies for You:</h2>
     {Array.isArray(recommendations) && recommendations.length > 0 ? (
         <div className="recommendations-grid">
