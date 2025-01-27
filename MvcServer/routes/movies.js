@@ -13,6 +13,10 @@ router.route('/')
 router.route('/getAll')
     .get(authenticate_user, movie_controller.Get_All_Movies)
 
+    
+router.route('/getRandMovie')
+    .get(authenticate_user, movie_controller.Get_Rand_Movie)
+
 router.route('/search/:query')
     .get(authenticate_user, movie_controller.Search_Movies)
 
