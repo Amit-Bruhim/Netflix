@@ -2,7 +2,7 @@ import MoviesList from './MoviesList.js';
 import React, { useState, useEffect } from 'react';
 
 
-function MoviesByCtg() {
+function MoviesByCtg( {currentUser} ) {
 
     // State to hold categories fetched from the API
     const [ctgArr, setCtgArr] = useState([]);
@@ -12,9 +12,9 @@ function MoviesByCtg() {
         const fetchCategories = async () => {
             try {
                 const token = localStorage.getItem("token")
-                const response = await fetch('http://localhost:5000/api/categories',
+                const response = await fetch('http://localhost:5000/api/movies',
                     {
-                        headers: { "Content-Type": "application/json", "Authorization": token }
+                        headers: { "Content-Type": "application/json", "Authorization": token, user: currentUser}
                     });
                 if (!response.ok) {
                     throw new Error('Failed to fetch categories');
@@ -31,11 +31,11 @@ function MoviesByCtg() {
     }, []); // Empty dependency array ensures this runs only once
 
     // create a list item tag with for each category
-    const CtgItem = ({ name }) => {
+    const CtgItem = ({ cat_name, movies }) => {
 
         return ( <div className="CtgMovHeader">
-                    <h4 className="category-title">{name}</h4>
-                    <MoviesList ctgName={name} />
+                    <h4 className="category-title">{cat_name}</h4>
+                    <MoviesList moviesArr={movies} />
                 </div> );
 
     };

@@ -12,10 +12,10 @@ function LogInHomePage({ currentUser, isAdmin, logout, changeColor }) {
         <div id="LogInHomePage" position='fixed'>
             <HeaderHome id='HeaderHome' currentUser={currentUser} isAdmin={isAdmin} logout={logout} changeColor={changeColor}/>
             <br/><br/><br/>
-            <div className="CtgMovHeader">
+            {/* <div className="CtgMovHeader">
                 <h4 className="category-title">Keep Watching</h4><br/>
-            </div>
-            <MoviesByCtg id="test" />
+            </div> */}
+            <MoviesByCtg id="test" currentUser={currentUser} />
         </div>
 
     );
