@@ -32,26 +32,47 @@ function MovieDetails({ currentUser }) {
 
         const fetchRecommendations = async () => {
             try {
-                const response = await fetch(`http://localhost:5000/api/movies/${movieId}/recommend`, {
+                let response = await fetch(`http://127.0.0.1:5000/api/movies/${movieId}/recommend`, {
+                    method: "GET",
                     headers: {
-                        'user': currentUser._id || "678d0ab7a5cf16d85dae6c99",
+                        "Content-Type": "application/json",
+                        "user": currentUser,
                         "Authorization": token
                     }
                 });
+
                 if (response.ok) {
                     const recommendationData = await response.json();
-                    setRecommendations(recommendationData);
+                    setRecommendations(recommendationData); // Set recommendations state
                 } else {
-                    console.error('Failed to fetch recommendations');
+                    console.error("Failed to fetch recommendations");
                 }
             } catch (error) {
-                console.error('Error fetching recommendations:', error);
+                console.error("Error fetching recommendations:", error);
             }
         };
 
         fetchMovieDetails();
         fetchRecommendations();
     }, [movieId, currentUser]);
+
+    const handleWatchMovie = async () => {
+        try {
+            const response = await fetch(`http://127.0.0.1:5000/api/movies/${movieId}/recommend`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "user": currentUser,
+                    "Authorization": token
+                }
+            });
+            if (!response.ok) {
+                console.error("Failed to send recommendation request");
+            }
+        } catch (error) {
+            console.error("Error sending recommendation request:", error);
+        }
+    };
 
     return (
         <div className="movie-details">
@@ -77,6 +98,7 @@ function MovieDetails({ currentUser }) {
                         <Link
                             to={`http://localhost:5000/videos/${movie.video}`}
                             className="watch-movie-link"
+                            onClick={handleWatchMovie} // Call the function on click
                         >
                             Watch Movie
                         </Link>
@@ -86,33 +108,33 @@ function MovieDetails({ currentUser }) {
                 <p>Loading movie details...</p>
             )}
 
-            {/* Recommendations Section */}
-            <div className="recommendations">
-                <h2>More Movies for You:</h2>
-                {recommendations.length > 0 ? (
-                    <div className="recommendations-grid">
-                        {recommendations.map((recMovie) => (
-                            <Link
-                                to={`/movie/${recMovie._id}`} // Navigate to the selected movie's detail page
-                                key={recMovie._id}
-                                className="recommendation-link"
-                            >
-                                <div className="recommendation-card shaded-background">
-                                    <img
-                                        src={`http://localhost:5000/display/${recMovie.display}`}
-                                        alt={recMovie.name}
-                                        className="recommendation-poster"
-                                    />
-                                    <h3>{recMovie.name}</h3>
-                                    <p>{recMovie.description}</p>
-                                </div>
-                            </Link>
-                        ))}
+{/* Recommendations Section */}
+<div className="recommendations">
+    <h2>More Movies for You:</h2>
+    {Array.isArray(recommendations) && recommendations.length > 0 ? (
+        <div className="recommendations-grid">
+            {recommendations.map((recMovie) => (
+                <Link
+                    to={`/movie/${recMovie._id}`} // Navigate to the selected movie's detail page
+                    key={recMovie._id}
+                    className="recommendation-link"
+                >
+                    <div className="recommendation-card shaded-background">
+                        <img
+                            src={`http://localhost:5000/display/${recMovie.display}`} // Display image
+                            alt={recMovie.name || "Recommended Movie"} // Handle missing name
+                            className="recommendation-poster"
+                        />
+                        <h3>{recMovie.name || "Untitled"}</h3>
+                        <p>{recMovie.description || "No description available."}</p>
                     </div>
-                ) : (
-                    <p>No recommendations available.</p>
-                )}
-            </div>
+                </Link>
+            ))}
+        </div>
+    ) : (
+        <p>No recommendations available.</p>
+    )}
+</div>
         </div>
     );
 }
