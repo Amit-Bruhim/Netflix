@@ -12,9 +12,9 @@
 //Content-Type: application/json
 
 
-# POST http://127.0.0.1:3000/api/movies/678fce664996e5854f93a5c3/recommend
-# user: 678d0ab7a5cf16d85dae6c99
-
+GET http://127.0.0.1:5000/api/movies/67912bef3a043199c96abf83/recommend
+user: 678fce664996e5854f93a5c3
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InIzIiwiaWF0IjoxNzM3MDI4NTM5fQ.HiLdfxL7GqsdBZQ8aQK_TBDI55m09epFk5D3UVK-llU
 # curl -i -X GET http://127.0.0.1:3000/api/movies \
 # -H "user:6775c8c829c16758a64c000d"
 

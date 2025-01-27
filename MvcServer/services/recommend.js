@@ -89,8 +89,12 @@ const Get_Recommendations = async (userId, movieId) => {
         // Fetch movies from MongoDB using the cpp_ids
         const recommendedMovies = await Movie.find({ cpp_id: { $in: movieIdsArray } });
     
-        // Return the array of recommended movie objects
-        return recommendedMovies;
+            // Remove 'video' field from each movie object
+            const sanitizedMovies = recommendedMovies.map(movie => {
+                const { video, ...rest } = movie.toObject();
+                return rest;
+            });
+            return sanitizedMovies; 
     } catch (err) {
         // Log the error and throw it back to the caller
         console.error("Error handling recommendations:", err);
