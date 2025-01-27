@@ -42,31 +42,31 @@
 .recommendations-grid {
     /* Grid layout for recommended movies */
     display: flex;
-    flex-wrap: wrap; /* Allow wrapping to new rows */
-    gap: 20px; /* Space between movie cards */
+    flex-wrap: wrap;
+    gap: 20px;
     justify-content: center;
     margin-top: 20px;
 }
 
 .recommendation-poster {
     /* Styling for recommended movie posters */
-    width: 10%; /* Smaller than the main movie poster */
-    height: auto;
+    width: 180px; /* Smaller than the main movie poster */
+    height: 180px;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 .recommendation-card {
     /* Card styling for recommended movies */
-    width: 15%; /* Matches poster size */
+    width: 180px; /* Matches poster size */
     display: flex;
-    flex-direction: column; /* Stack image and text */
+    flex-direction: column;
     align-items: center;
     text-align: center;
-    background-color: rgba(0, 0, 0, 0.7);
+    background-color: rgba(109, 86, 86, 0.7);
     padding: 10px;
     border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 .shaded-background {
