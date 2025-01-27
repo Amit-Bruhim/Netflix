@@ -49,7 +49,20 @@ const Get_All_Movies = async (req, res) => {
         return res.sendStatus(500);
     }
 };
-
+// Return one rand movie with category promoted
+const Get_Rand_Movie = async (req, res) => {
+    try {
+        // Call the service to get a random movie
+        const randomMovie = await movie_service.Get_Rand_Movie();
+        if (!randomMovie) {
+            return res.status(404).json({ message: "All movies not promoted" });
+        }
+        return res.status(200).json(randomMovie); 
+    } catch (error) {
+        console.error("error fetching random movie:", error);
+        return res.sendStatus(500);
+    }
+};
 
 // Return movie based on input id
 const Get_Movie = async (req, res) => {
@@ -137,5 +150,6 @@ module.exports = {
     Delete_Movie,
     Update_Movie,
     Search_Movies,
-    Get_All_Movies
+    Get_All_Movies,
+    Get_Rand_Movie
 };
