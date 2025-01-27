@@ -61,7 +61,7 @@ function LogInForm({setCurrentUser, setIsAdmin}) {
                         onChange={(e) => setPassword(e.target.value)} />
 
                     <br />
-                    <input id="submit" type="submit" value="Log In" />
+                    <input className="submit-btn" type="submit" value="Log In" />
                     <br />
                     <label>Don't have an account yet?</label>
                     <button onClick={signupClicked} id="SignUpbtn" type="button" className="btn btn-success">Sign Up</button>

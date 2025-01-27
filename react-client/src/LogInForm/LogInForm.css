@@ -12,6 +12,12 @@
     font-weight: 500;
     background-color: #434341;
     border-color: #434341;
+    transition: background-color 0.3s ease; 
+}
+
+#SignUpbtn:hover {
+    background-color: #2d2d2b;
+    border-color: #2d2d2b;
 }
 
 input {
@@ -48,10 +54,16 @@ form {
 
 }
 
-#submit {
+.submit-btn {
     background-color: #e21c20;
     border-color: #e21c20;
     width: 90px;
     color: white;
     font-weight: 700;
+    transition: background-color 0.3s ease; 
+}
+
+.submit-btn:hover {
+    background-color: #c21817;
+    border-color: #c21817;
 }
