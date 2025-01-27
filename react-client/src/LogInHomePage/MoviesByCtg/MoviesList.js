@@ -68,13 +68,8 @@ function MoviesList({ moviesArr }) {
                     }}
                 >
                     {/* Iframe Container with Close Button */}
-                    <div
-                        style={{
-                            position: 'relative',
-                            width: '80%',
-                            height: '80%',
-                        }}
-                    >
+                    <div style={{position: 'relative', width: '80%', height: '80%',}} >
+                        
                         {/* Close Button */}
                         <button
                             onClick={() => setIframeSrc(null)}
@@ -82,12 +77,18 @@ function MoviesList({ moviesArr }) {
                                 position: 'absolute',
                                 top: '10px',
                                 right: '30px',
-                                background: 'none',
+                                backgroundColor: 'rgba(0, 0, 0, 0.6)', // Semi-transparent black
                                 border: 'none',
                                 color: 'white',
                                 fontSize: '24px',
                                 cursor: 'pointer',
                                 zIndex: 1001,
+                                width: '40px',
+                                height: '40px',
+                                display: 'flex',
+                                justifyContent: 'center',
+                                alignItems: 'center',
+                                borderRadius: '50%', // Makes it circular
                             }}
                         >
                             ✕
