@@ -56,7 +56,7 @@ function MovieDetails({ currentUser }) {
     return (
         <div className="movie-details">
             {/* Back to Home Button */}
-            <Link to="/LogInHomePage" className="back-home-button">Back to Home</Link>
+            <Link to="/LogInHomePage" className="btn btn-lg btn-dark back-home-button">Back to Home</Link>
 
             {/* Movie Details Section */}
             {movie ? (
@@ -64,7 +64,7 @@ function MovieDetails({ currentUser }) {
                     <img
                         src={`http://localhost:5000/display/${movie.display}`}
                         alt={movie.name}
-                        className="movie-poster"
+                        className="details-movie-poster"
                     />
                     <div className="movie-meta shaded-background">
                         <h1>{movie.name}</h1>

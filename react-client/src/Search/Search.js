@@ -32,8 +32,8 @@ function Search({ currentUser }) {
 
     return (
         <div className="search-page">
-            <Link to="/LogInHomePage" className="back-home-button">Back to Home</Link>
-            <h1>Search Results for: "{query}"</h1>
+            <Link to="/LogInHomePage" className="btn btn-lg btn-dark back-home-button-search">Back to Home</Link>
+            <h1 className='Search-Headers'>Search Results for: "{query}"</h1>
             {searchResults.length > 0 ? (
                 <div className="search-results-grid">
                     {searchResults.map((movie) => (
@@ -48,10 +48,10 @@ function Search({ currentUser }) {
                                             : "http://localhost:5000/public/default-image.jpg" // Fallback image
                                     }
                                     alt={movie.name}
-                                    className="movie-poster"
+                                    className="search-movie-poster"
                                 />
                                 <div className="movie-info">
-                                <h1>{movie.name}</h1>
+                                <h1 className='Search-Headers'>{movie.name}</h1>
                                     <p><strong>Genres:</strong> {movie.category_info.map(item=>item.name).join(", ")}</p>
                                     <p><strong>Year:</strong> {movie.year}</p>
                                     <p><strong>Description:</strong> {movie.description}</p>
