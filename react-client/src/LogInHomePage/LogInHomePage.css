@@ -1,5 +1,6 @@
 #LogInHomePage{
     transition: 0.3s;
+    min-height: 100vh;
 }
 
 .light #LogInHomePage{
@@ -54,7 +55,7 @@
 }
 
 .container-fluid{
-    padding-right: calc(var(--bs-gutter-x)* 1.5);
+    padding-right: calc(var(--bs-gutter-x)* 2);
 }
 
 .d-flex {
@@ -212,5 +213,4 @@
     background: #1c1c1c;
     color: #e5e5e5;
 }
-
 

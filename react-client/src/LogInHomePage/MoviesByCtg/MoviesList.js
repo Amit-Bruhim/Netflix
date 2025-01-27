@@ -1,29 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 
-function MoviesList({ ctgName }) {
-    const [MovByCtgArr, setMovByCtg] = useState([]);
+function MoviesList({ moviesArr }) {
+
     const sliderRef = useRef(null);
-
-    useEffect(() => {
-        const fetchMoviesByCategory = async () => {
-            try {
-                const token = localStorage.getItem("token");
-                const response = await fetch(`http://localhost:5000/api/movies/search/${ctgName}`, {
-                    headers: { "Content-Type": "application/json", "Authorization": token },
-                });
-                if (!response.ok) {
-                    throw new Error('Failed to fetch movies by category');
-                }
-                const data = await response.json();
-                setMovByCtg(data);
-            } catch (error) {
-                console.error('Error fetching movies by category:', error);
-            }
-        };
-
-        fetchMoviesByCategory();
-    }, []);
 
     const MovieItem = ({ _id, name, display }) => (
         <div>
@@ -47,7 +27,7 @@ function MoviesList({ ctgName }) {
         sliderRef.current.scrollBy({ left: 500, behavior: 'smooth' });
     };
 
-    const movieList = MovByCtgArr.map((movie) => <MovieItem {...movie} key={movie._id} />);
+    const movieList = moviesArr.map((movie) => <MovieItem {...movie} key={movie._id} />);
 
     return (
         <div className="category-container">

@@ -12,8 +12,8 @@
 //Content-Type: application/json
 
 
-POST http://127.0.0.1:3000/api/movies/678fce664996e5854f93a5c3/recommend
-user: 678d0ab7a5cf16d85dae6c99
+# POST http://127.0.0.1:3000/api/movies/678fce664996e5854f93a5c3/recommend
+# user: 678d0ab7a5cf16d85dae6c99
 
 # curl -i -X GET http://127.0.0.1:3000/api/movies \
 # -H "user:6775c8c829c16758a64c000d"
@@ -140,5 +140,5 @@ user: 678d0ab7a5cf16d85dae6c99
 
 # GET http://localhost:5000/api/movies
 # Content-Type: application/json
-# Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySUQiOiI2NzkyYjEzZGQzNjc3YjY0ZTVjZGExMDgiLCJpc0FkbWluIjp0cnVlLCJpYXQiOjE3Mzc4NDQ1MzYsImV4cCI6MTczNzg0ODEzNn0.6xIOeyyNghe8IbOhfy5Jt78UNYQD1gA7sAgEJOM2YsA
+# Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySUQiOiI2NzkyYjEzZGQzNjc3YjY0ZTVjZGExMDgiLCJpc0FkbWluIjp0cnVlLCJpYXQiOjE3Mzc5Mzg4MDksImV4cCI6MTczNzk0MjQwOX0.McyHPYHu-h5uqiACWnNm3JYXaaejtaXqW80CVf-KIcQ
 # user: 6792b13dd3677b64e5cda108
