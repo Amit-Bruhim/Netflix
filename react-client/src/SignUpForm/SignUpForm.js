@@ -86,7 +86,7 @@ function SignUpForm() {
                         onChange={HandlePhoto} />
                     {photo && <img src={photo} id="showPhoto" alt="selected" />}
                     <br />
-                    <input className="submit-btn" type="submit" value="Sign Up" />
+                    <input id="btn3" className="submit-btn" type="submit" value="Sign Up" />
 
                 </form>
             </div >

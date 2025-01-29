@@ -2,23 +2,51 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 37vh;
+    height: 34vh;
     margin: 0;
 }
 
 #SignUpbtn{
     margin-top: 10px;
     width: 90px;
+    height: 55px;
     font-weight: 500;
     background-color: #434341;
     border-color: #434341;
     transition: background-color 0.3s ease; 
+    display: flex; /* Enable flexbox */
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
 }
 
 #SignUpbtn:hover {
     background-color: #2d2d2b;
     border-color: #2d2d2b;
 }
+
+
+#Username {
+    font-size: 10px;
+    width: 150px;
+}
+
+#Password {
+    font-size: 10px;
+    width: 150px;
+}
+
+#label1 {
+    font-size: 15px;
+}
+
+#label2 {
+    font-size: 15px;
+}
+
+#label3 {
+    vertical-align: middle;
+}
+
 
 input {
     border-radius: 5px;
@@ -28,6 +56,8 @@ input {
 }
 
 label {
+    align-items: center;
+    justify-content: center;
     color: white;
     font-family: 'Open Sans', sans-serif;
 }
@@ -40,7 +70,7 @@ form {
 #formContainer2 {
     background-color: rgba(0, 0, 0, 0.8);
     width: fit-content;
-    height: 370px;
+    height: 300px;
     padding-top: 30px;
     padding-right: 20px;
     padding-left: 20px;
@@ -58,6 +88,7 @@ form {
     background-color: #e21c20;
     border-color: #e21c20;
     width: 90px;
+    height: 55px;
     color: white;
     font-weight: 700;
     transition: background-color 0.3s ease; 

@@ -5,6 +5,10 @@
     margin: 0;
 }
 
+#btn3{
+    height: 40px;
+}
+
 #showPhoto {
     margin-top: 10px;
     height: 80px;
@@ -61,4 +65,18 @@ form {
 
 }
 
+#ConfirmPassword {
+    font-size: 10px;
+    width: 150px;
 
+}
+#photo {
+    font-size: 10px;
+    width: 150px;
+
+}
+#DisplayName {
+    font-size: 10px;
+    width: 150px;
+
+}
