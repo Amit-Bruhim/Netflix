@@ -3,7 +3,7 @@ const Category = require('../models/categories');
 const mongoose = require('mongoose');
 const User = require('../models/users'); 
 const appRecommSrv =  require('../app_recomsrv');
-const { write64File } = require('../util/util');
+const { write64File, deleteMovieVideo, deleteMovieImage  } = require('../util/util');
 const categories = require('../models/categories');
 
 
@@ -61,6 +61,7 @@ const Create_Movie = async (data) => {
 
         // Sanitize _id
         const { _id, ...movieData } = data;
+        var Ndisplay, Nvideo
 
         // Create and save the new movie
         const new_movie = new Movie(movieData);
@@ -173,17 +174,31 @@ const Update_Movie = async (id, data) => {
             await ValidateCategories(data.categories);
         }
 
+        const movieForLater = await Movie.findById(id)
+        var videoB,displayB
+
+        try{
+            videoB=movieForLater.video
+            displayB=movieForLater.display
+        }
+        catch{
+
+        }
+
+
         // Remove the movie from all categories
         await Category.updateMany({ movies: id }, { $pull: { movies: id } });
         var newPath
         var newVideoPath
         // Handle file updates
         if (data.display) {
+            deleteMovieImage(id)
              newPath = write64File("movies_display", data.name , data.display, "png");
             data.display = newPath;
         }
 
         if (data.video) {
+            deleteMovieVideo(id)
              newVideoPath = write64File("movie_files", data.name, data.video, "mp4");
             data.video = newVideoPath;
         }
@@ -197,6 +212,13 @@ const Update_Movie = async (id, data) => {
         
         updated_movie.display=newPath
         updated_movie.video=newVideoPath
+        if(!newPath){
+            updated_movie.display=displayB
+        }
+        if(!newVideoPath){
+            updated_movie.video=videoB
+        }
+        console.log("newpath is ", newPath," new video is ",newVideoPath)
 
         if (!updated_movie) {
             throw new Error("Movie not found");
@@ -209,7 +231,7 @@ const Update_Movie = async (id, data) => {
                 { $push: { movies: id } }
             );
         }
-
+        await updated_movie.save()
         return updated_movie;
     } catch (error) {
         console.error("Error in Update_Movie:", error);

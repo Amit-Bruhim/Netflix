@@ -93,10 +93,11 @@ function MovieDetails({ currentUser }) {
                         <p><strong>Year:</strong> {movie.year}</p>
                         <p><strong>Description:</strong> {movie.description}</p>
                         <p><strong>Actors:</strong> {movie.actors.join(", ")}</p>
-
+                        <p><strong>Actors:</strong> {`http://localhost:5000/videos/${movie.video}`}</p>
                         {/* Link to Watch Movie */}
                         <Link
                             to={`http://localhost:5000/videos/${movie.video}`}
+                            
                             className="btn btn-light"
                             onClick={handleWatchMovie} // Call the function on click
                         >

@@ -40,7 +40,8 @@ return(
                         setCategories([...categories, newCategory]);
                         alert("Category added successfully!");
                     } else {
-                        alert("Failed to add category");
+                        const error = await response.json();
+                        alert(`${error.message}!`);
                     }
                 } catch (error) {
                     console.error("Error adding category:", error);
@@ -90,7 +91,8 @@ return(
                                 setSelectedCategory("");
                                 setCategoryAction("");
                             } else {
-                                alert("Failed to update category");
+                                const error = await response.json();
+                                alert(`${error.message}!`);
                             }
                         } catch (error) {
                             console.error("Error updating category:", error);

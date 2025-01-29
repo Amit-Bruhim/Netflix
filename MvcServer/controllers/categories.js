@@ -18,7 +18,7 @@ const Create_Category = async (req, res) => {
 
     // if the category already exist, return 400.
     if (await category_service.Exist(data.name))
-        return res.sendStatus(400);
+        return res.status(404).json({message : "Category name already exists"});
 
     // create the category
     try{
@@ -58,10 +58,21 @@ const Update_Category = async (req, res) => {
     // if the category doesn't exist, return 404.
     if (!await category_service.Get_Category_By_Id(req.params.id))
         return res.sendStatus(404);
-
+    
     // update the category
+    try{
     await category_service.Update_Category(req.params.id, data);
     return res.sendStatus(204)
+   } 
+    catch (error) {
+        if (error.message === "category already exists") {
+            return res.status(404).json({message : "category already exists"});
+        }
+        
+        if (error.message === "category not found") {
+            return res.status(400).json({message : "category not found"});
+        }
+  }
 };
 
 // if the category exist, delete it.

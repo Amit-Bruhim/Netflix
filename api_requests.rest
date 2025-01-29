@@ -1,11 +1,12 @@
 
-# PATCH http://127.0.0.1:5000/api/categories/678f81e33791f2ceffc561dc
-# Content-Type: application/json
+PATCH http://127.0.0.1:5000/api/categories/67912a763a043199c96abf6d
+Authorization:Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySUQiOiI2Nzk3YjZmMzBmMzY5NDkzNjI4NmIwMmYiLCJpc0FkbWluIjp0cnVlLCJpYXQiOjE3MzgxNjgzNDUsImV4cCI6MTczODE3MTk0NX0.QGPXuSwBsmpcTi9I7a2KYSH-KqMjvAhCKun7YUIrbGU
+Content-Type: application/json
 
-# {
-#     "name": "ection",
-#     "promoted": false
-# }
+{
+    "name": "Drama",
+    "promoted": false
+}
 
 # GET http://127.0.0.1:5000/api/movies/getAll
 # user: 677d5aae73abf7eec8f3c096
@@ -14,8 +15,9 @@
 # user: 678fce664996e5854f93a5c3
 # Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InIzIiwiaWF0IjoxNzM3MDI4NTM5fQ.HiLdfxL7GqsdBZQ8aQK_TBDI55m09epFk5D3UVK-llU
 
-GET http://127.0.0.1:5000/api/movies/getRandMovie
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InIzIiwiaWF0IjoxNzM3MDI4NTM5fQ.HiLdfxL7GqsdBZQ8aQK_TBDI55m09epFk5D3UVK-llU
+# GET http://127.0.0.1:5000/api/movies/getRandMovie
+# Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InIzIiwiaWF0IjoxNzM3MDI4NTM5fQ.HiLdfxL7GqsdBZQ8aQK_TBDI55m09epFk5D3UVK-llU
+
 # 67912bef3a043199c96abf83
 # GET http://127.0.0.1:5000/api/movies/67912bef3a043199c96abf83/recommend
 # user: 678fce664996e5854f93a5c3
