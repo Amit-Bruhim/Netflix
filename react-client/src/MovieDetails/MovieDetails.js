@@ -88,11 +88,11 @@ function MovieDetails({ currentUser }) {
                         className="details-movie-poster"
                     />
                     <div className="movie-meta shaded-background">
-                        <h1>{movie.name}</h1>
-                        <p><strong>Genres:</strong> {categoryNames.join(", ")}</p>
-                        <p><strong>Year:</strong> {movie.year}</p>
-                        <p><strong>Description:</strong> {movie.description}</p>
-                        <p><strong>Actors:</strong> {movie.actors.join(", ")}</p>
+                        <h2>{movie.name}</h2>
+                        <p className="movie-details-p"><strong>Genres:</strong> {categoryNames.join(", ")}</p>
+                        <p className="movie-details-p"><strong>Year:</strong> {movie.year}</p>
+                        <p className="movie-details-p"><strong>Description:</strong> {movie.description}</p>
+                        <p className="movie-details-p"><strong>Actors:</strong> {movie.actors.join(", ")}</p>
 
                         {/* Link to Watch Movie */}
                         <Link
