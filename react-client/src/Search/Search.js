@@ -51,7 +51,7 @@ function Search({ currentUser }) {
                                     className="search-movie-poster"
                                 />
                                 <div className="movie-info">
-                                <h1 className='Search-Headers'>{movie.name}</h1>
+                                <h2 className='Search-Headers'>{movie.name}</h2>
                                     <p><strong>Genres:</strong> {movie.category_info.map(item=>item.name).join(", ")}</p>
                                     <p><strong>Year:</strong> {movie.year}</p>
                                     <p><strong>Description:</strong> {movie.description}</p>
