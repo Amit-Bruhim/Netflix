@@ -61,7 +61,7 @@ function SignUpForm() {
 
     return (
         <>
-            <div id="formContainer">
+            <div id="formContainer" >
                 <form id="signUpForm" onSubmit={Submit}>
                     <label htmlFor="Username">Username:</label>
 
@@ -84,13 +84,12 @@ function SignUpForm() {
                     <label htmlFor="photo">Photo:</label>
                     <input type="file" id="photo" name="photo" accept='image/*'
                         onChange={HandlePhoto} />
+                    {photo && <img src={photo} id="showPhoto" alt="selected" />}
                     <br />
-                    <input id="submit" type="submit" value="Sign Up" />
+                    <input id="btn3" className="submit-btn" type="submit" value="Sign Up" />
 
                 </form>
-                {photo && <img src={photo} id="showPhoto" alt="selected"/>}
-                {displayName && <label id="showname">{displayName}</label>}
-                </div >
+            </div >
         </>
     );
 }

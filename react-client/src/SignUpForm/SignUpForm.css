@@ -1,19 +1,18 @@
 #signUpForm {
-    display: flex;
     justify-content: center;
     align-items: center;
-    height: 60vh;
+    height: auto;
     margin: 0;
 }
 
+#btn3{
+    height: 40px;
+}
+
 #showPhoto {
-    position: absolute;
-    top: 50%;
-    left: 400px;
-    transform: translateY(-50%);
-    max-width: 150px;
-    border-radius: 40%;
-    border: 5px solid darkblue;
+    margin-top: 10px;
+    height: 80px;
+    width: auto;
 }
 
 #showname {
@@ -54,24 +53,30 @@ form {
 }
 
 #formContainer {
-    background-color: rgba(0, 0, 0, 0.6);
-    width: fit-content;
-    height: 515px;
-    padding-top: 30px;
-    padding-right: 20px;
-    padding-left: 20px;
-
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 20px;
     margin: auto;
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    border-radius: 20px;
+    border-radius: 5px;
+    display: inline-block;
 
 }
 
+#ConfirmPassword {
+    font-size: 10px;
+    width: 150px;
 
-#submit {
-    background-color: #0d6efd;
-    width: 80px;
+}
+#photo {
+    font-size: 10px;
+    width: 150px;
+
+}
+#DisplayName {
+    font-size: 10px;
+    width: 150px;
+
 }

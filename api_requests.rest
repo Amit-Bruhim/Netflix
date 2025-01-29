@@ -1,4 +1,3 @@
-
 PATCH http://127.0.0.1:5000/api/categories/67912a763a043199c96abf6d
 Authorization:Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySUQiOiI2Nzk3YjZmMzBmMzY5NDkzNjI4NmIwMmYiLCJpc0FkbWluIjp0cnVlLCJpYXQiOjE3MzgxNjgzNDUsImV4cCI6MTczODE3MTk0NX0.QGPXuSwBsmpcTi9I7a2KYSH-KqMjvAhCKun7YUIrbGU
 Content-Type: application/json
@@ -7,6 +6,7 @@ Content-Type: application/json
     "name": "Drama",
     "promoted": false
 }
+
 
 # GET http://127.0.0.1:5000/api/movies/getAll
 # user: 677d5aae73abf7eec8f3c096
@@ -33,13 +33,17 @@ Content-Type: application/json
 #      "password":"bb"
 #  }
 
-# PATCH http://127.0.0.1:3000/api/categories/6770196263a1cd5f950acd64
+# PATCH http://127.0.0.1:3000/api/categories/67912aa13a043199c96abf75
 # Content-Type: application/json
+# Authorization: 
+
 
 # {
-#     "name": "comedy"
+#     "name": "comedy",
+#     "promoted": "false"
 
-#  # }
+#  }
+
 # GET http://127.0.0.1:5000/api/categories/
 
 # # Content-Type: application/json

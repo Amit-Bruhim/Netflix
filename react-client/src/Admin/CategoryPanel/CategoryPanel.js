@@ -150,4 +150,5 @@ return(
 </div>
 )
 }
+
 export default CategoryPanel;

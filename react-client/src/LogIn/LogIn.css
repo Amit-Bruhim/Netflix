@@ -1,5 +1,5 @@
 .login-container {
-    background-image: url("../../public/h.jpg");
+    background-image: url("../../public/netflix_login_back.jpg");
     background-size: cover;
     background-position: center;
     height: 100vh;
@@ -8,4 +8,18 @@
     align-items: center;
     color: rgb(255, 255, 255);
     text-align: center;
+}
+
+.back-button1{
+    position: fixed;
+    top: 20px;
+    right: 30px;
+    height: 80px;
+    width: 100px;
+    transition: background-color 0.3s ease;
+    border: 1px solid hsla(0, 0%, 100%, .15);
+    display: flex; /* Enable flexbox */
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
+    border: none;
 }

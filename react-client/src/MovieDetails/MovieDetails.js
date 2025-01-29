@@ -88,16 +88,15 @@ function MovieDetails({ currentUser }) {
                         className="details-movie-poster"
                     />
                     <div className="movie-meta shaded-background">
-                        <h1>{movie.name}</h1>
-                        <p><strong>Genres:</strong> {categoryNames.join(", ")}</p>
-                        <p><strong>Year:</strong> {movie.year}</p>
-                        <p><strong>Description:</strong> {movie.description}</p>
-                        <p><strong>Actors:</strong> {movie.actors.join(", ")}</p>
-                        <p><strong>Actors:</strong> {`http://localhost:5000/videos/${movie.video}`}</p>
+                        <h2>{movie.name}</h2>
+                        <p className="movie-details-p"><strong>Genres:</strong> {categoryNames.join(", ")}</p>
+                        <p className="movie-details-p"><strong>Year:</strong> {movie.year}</p>
+                        <p className="movie-details-p"><strong>Description:</strong> {movie.description}</p>
+                        <p className="movie-details-p"><strong>Actors:</strong> {movie.actors.join(", ")}</p>
+
                         {/* Link to Watch Movie */}
                         <Link
                             to={`http://localhost:5000/videos/${movie.video}`}
-                            
                             className="btn btn-light"
                             onClick={handleWatchMovie} // Call the function on click
                         >
@@ -109,33 +108,35 @@ function MovieDetails({ currentUser }) {
                 <p>Loading movie details...</p>
             )}
 
-{/* Recommendations Section */}
-<div className="recommendations"><br/><br/>
-    <h2>More Movies for You:</h2>
-    {Array.isArray(recommendations) && recommendations.length > 0 ? (
-        <div className="recommendations-grid">
-            {recommendations.map((recMovie) => (
-                <Link
-                    to={`/movie/${recMovie._id}`} // Navigate to the selected movie's detail page
-                    key={recMovie._id}
-                    className="recommendation-link"
-                >
-                    <div className="recommendation-card shaded-background">
-                        <img
-                            src={`http://localhost:5000/display/${recMovie.display}`} // Display image
-                            alt={recMovie.name || "Recommended Movie"} // Handle missing name
-                            className="recommendation-poster"
-                        />
-                        <h3>{recMovie.name || "Untitled"}</h3>
-                        <p>{recMovie.description || "No description available."}</p>
+
+            {/* Recommendations Section */}
+            <br /><br /><h2>More Movies for You:</h2>
+            <div className="recommendations">
+
+                {Array.isArray(recommendations) && recommendations.length > 0 ? (
+                    <div className="recommendations-grid">
+                        {recommendations.map((recMovie) => (
+                            <Link
+                                to={`/movie/${recMovie._id}`} // Navigate to the selected movie's detail page
+                                key={recMovie._id}
+                                className="recommendation-link"
+                            >
+                                <div className="recommendation-card shaded-background">
+                                    <img
+                                        src={`http://localhost:5000/display/${recMovie.display}`} // Display image
+                                        alt={recMovie.name || "Recommended Movie"} // Handle missing name
+                                        className="recommendation-poster"
+                                    />
+                                    <h3>{recMovie.name || "Untitled"}</h3>
+                                    <p>{recMovie.description || "No description available."}</p>
+                                </div>
+                            </Link>
+                        ))}
                     </div>
-                </Link>
-            ))}
-        </div>
-    ) : (
-        <p>No recommendations available.</p>
-    )}
-</div>
+                ) : (
+                    <p>No recommendations available.</p>
+                )}
+            </div>
         </div>
     );
 }
