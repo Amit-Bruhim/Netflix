@@ -1,6 +1,7 @@
 import './LogInHomePage.css';
 import HeaderHome from './HeaderHome/HeaderHome.js';
 import MoviesByCtg from './MoviesByCtg/MoviesByCtg.js';
+import RandomVideo from './RandomVideo/RandomVideo.js';
 
 
 function LogInHomePage({ currentUser, isAdmin, logout, changeColor }) {
@@ -12,9 +13,7 @@ function LogInHomePage({ currentUser, isAdmin, logout, changeColor }) {
         <div id="LogInHomePage" position='fixed'>
             <HeaderHome id='HeaderHome' currentUser={currentUser} isAdmin={isAdmin} logout={logout} changeColor={changeColor}/>
             <br/><br/><br/>
-            {/* <div className="CtgMovHeader">
-                <h4 className="category-title">Keep Watching</h4><br/>
-            </div> */}
+            <RandomVideo />
             <MoviesByCtg id="test" currentUser={currentUser} />
         </div>
 
