@@ -34,7 +34,7 @@
 
 .details-movie-poster {
     /* Main movie poster size and styling */
-    height: 400px;
+    height: 300px;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
@@ -80,7 +80,7 @@
     background-color: rgba(0, 0, 0, 0.7);
     padding: 15px;
     border-radius: 10px;
-    max-width: 400px;
+    max-width: 300px;
     text-align: left; /* Align text for better readability */
 }
 .watch-movie-button {
@@ -91,4 +91,8 @@
     border-radius: 5px;
     font-weight: bold;
     transition: background-color 0.3s ease;
+}
+
+.movie-details-p{
+    font-size: 0.8rem; /* Smaller than the original 1.2rem */
 }
