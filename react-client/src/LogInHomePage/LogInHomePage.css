@@ -81,6 +81,10 @@
     color: #e5e5e5
 }
 
+.dark .dropdown-divider{
+    border-top-color: hsla(0, 0%, 100%, .15);
+}
+
 
 .navbar-logo {
     height: 40px; /* Adjust the size of the logo */
