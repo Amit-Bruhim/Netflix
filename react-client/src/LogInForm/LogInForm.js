@@ -52,18 +52,17 @@ function LogInForm({setCurrentUser, setIsAdmin}) {
             <div id="formContainer2">
                 <form id="LogInForm" onSubmit={Submit}>
 
-                    <label htmlFor="Username">Username:</label>
+                    <label id="label1" htmlFor="Username">Username:</label>
                     <input type="text" id="Username" name="Username" value={username}
                         onChange={(e) => setUsername(e.target.value)} />
 
-                    <label htmlFor="Password">Password:</label>
+                    <label id="label2" htmlFor="Password">Password:</label>
                     <input type="Password" id="Password" name="Password" value={password}
                         onChange={(e) => setPassword(e.target.value)} />
 
                     <br />
-                    <input className="submit-btn" type="submit" value="Log In" />
-                    <br />
-                    <label>Don't have an account yet?</label>
+                    <input id="label3" className="submit-btn" type="submit" value="Log In" />
+                    <label> Don't have an account yet?</label>
                     <button onClick={signupClicked} id="SignUpbtn" type="button" className="btn btn-success">Sign Up</button>
 
 

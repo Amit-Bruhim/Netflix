@@ -44,7 +44,7 @@ function App() {
         }
 
         catch (error) {
-          alert("implement sign out")
+          // alert("implement sign out")
 
         }
       }
