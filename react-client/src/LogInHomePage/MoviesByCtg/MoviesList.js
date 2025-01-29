@@ -97,6 +97,9 @@ function MoviesList({ moviesArr }) {
                         {/* Iframe */}
                         <iframe
                             src={iframeSrc}
+                            // allow="fullscreen" 
+                            // allowFullScreen
+                            // sandbox="allow-same-origin allow-scripts allow-presentation allow-popups allow-fullscreen"
                             style={{
                                 width: '100%',
                                 height: '100%',
