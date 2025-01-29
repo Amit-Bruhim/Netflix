@@ -29,10 +29,11 @@ const Create_Movie = async (req, res) => {
         return res.status(201).json({ id: new_movie._id }); // Return 201 Created if the movie is saved successfully
     } catch (error) {
         if (error.message === "Movie name already exists") {
-            return res.sendStatus(404); // Return 404 Not Found if the movie name exists
+            return res.status(404).json({message : "Movie name already exists"});
         }
+        
         if (error.message === "Invalid category ID") {
-            return res.sendStatus(400); // Return 400 Bad Request for invalid categories
+            return res.status(400).json({message : "Invalid category ID"});
         }
   }
 };

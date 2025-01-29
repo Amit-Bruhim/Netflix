@@ -35,7 +35,8 @@ function MoviePanel({ movies, setMovies, categories }) {
                                 setMovies([...movies, newMovie]);
                                 alert("Movie added successfully!");
                             } else {
-                                alert("Failed to add movie");
+                                const error = await response.json();
+                                alert(`${error.message}!`);
                             }
                         } catch (error) {
                             console.error("Error adding movie:", error);
@@ -84,7 +85,8 @@ function MoviePanel({ movies, setMovies, categories }) {
                                         setSelectedMovie("");
                                         setMovieAction("");
                                     } else {
-                                        alert("Failed to update movie");
+                                        const error = await response.json();
+                                        alert(`${error.message}!`);
                                     }
                                 } catch (error) {
                                     console.error("Error updating movie:", error);
@@ -123,7 +125,8 @@ function MoviePanel({ movies, setMovies, categories }) {
                             setSelectedMovie("");
                             alert("Movie deleted successfully!");
                         } else {
-                            alert("Failed to delete movie");
+                            const error = await response.json();
+                            alert(`${error.message}!`);
                         }
                     } catch (error) {
                         console.error("Error deleting movie:", error);

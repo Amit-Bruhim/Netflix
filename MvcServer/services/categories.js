@@ -48,11 +48,14 @@ const Update_Category = async (id, data) => {
     const existing_category = await category.findById(id);
     if (!existing_category)
         throw new Error("category not found")
+    const Existing_category = await category.findOne({ name: data.name });
+    if ((Existing_category)&&(id!=Existing_category.id))
+        throw new Error("category already exists")
 
     // update the required fields
     if (data.name)
         existing_category.name = data.name;
-    if (data.promoted)
+    // if (data.promoted)
         existing_category.promoted = data.promoted;
     if (data.movies)
         existing_category.movies = [new Set([...data.movies, ...existing_category.movies])];
