@@ -192,13 +192,11 @@ const Update_Movie = async (id, data) => {
         var newVideoPath
         // Handle file updates
         if (data.display) {
-            deleteMovieImage(id)
              newPath = write64File("movies_display", data.name , data.display, "png");
             data.display = newPath;
         }
 
         if (data.video) {
-            deleteMovieVideo(id)
              newVideoPath = write64File("movie_files", data.name, data.video, "mp4");
             data.video = newVideoPath;
         }
