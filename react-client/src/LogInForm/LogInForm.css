@@ -67,7 +67,7 @@ form {
     flex-direction: column;
 }
 
-#formContainer2 {
+/* #formContainer2 {
     background-color: rgba(0, 0, 0, 0.8);
     width: fit-content;
     height: 300px;
@@ -82,6 +82,27 @@ form {
     transform: translate(-50%, -50%);
     border-radius: 5px;
 
+} */
+
+
+ /* changes that commited so the screen will be well preseanted to both 125% and 100% scale */
+#formContainer2 {
+    background-color: rgba(0, 0, 0, 0.8);
+    width: fit-content;
+    height: 330px;
+    padding: 15px;
+    
+    margin: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    justify-content: center;
+    text-align: center;
 }
 
 .submit-btn {
