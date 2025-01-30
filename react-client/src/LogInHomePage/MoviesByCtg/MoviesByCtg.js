@@ -2,7 +2,7 @@ import MoviesList from './MoviesList.js';
 import React, { useState, useEffect } from 'react';
 
 
-function MoviesByCtg( {currentUser} ) {
+function MoviesByCtg({ currentUser }) {
 
     // State to hold categories fetched from the API
     const [ctgArr, setCtgArr] = useState([]);
@@ -14,7 +14,7 @@ function MoviesByCtg( {currentUser} ) {
                 const token = localStorage.getItem("token")
                 const response = await fetch('http://localhost:5000/api/movies',
                     {
-                        headers: { "Content-Type": "application/json", "Authorization": token, user: currentUser}
+                        headers: { "Content-Type": "application/json", "Authorization": token, user: currentUser }
                     });
                 if (!response.ok) {
                     throw new Error('Failed to fetch categories');
@@ -33,11 +33,18 @@ function MoviesByCtg( {currentUser} ) {
     // create a list item tag with for each category
     const CtgItem = ({ cat_name, movies }) => {
 
-        return ( <div className="CtgMovHeader">
-                    <h4 className="category-title">{cat_name}</h4>
-                    <MoviesList moviesArr={movies} />
-                </div> );
-
+        return (
+            <>
+                {/* checks if there are no unwatched movies in the promoted category */}
+                {Object.keys(movies).length === 0 ? (
+                    <></> // Renders nothing if `movie` is an empty object
+                ) : (
+                    // there are unwatched movies in the categories
+                    <div className="CtgMovHeader">
+                        <h4 className="category-title">{cat_name}</h4>
+                        <MoviesList moviesArr={movies} />
+                    </div>)}
+            </>)
     };
 
     // loop over all the categories and create an object with all their li tags
