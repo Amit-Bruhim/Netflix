@@ -1,12 +1,13 @@
 import React from "react";
-import { useParams, Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
-function Video() {
-    const { movieName } = useParams(); // Extract movie name from the URL params
-    const videoUrl = `/videos/${movieName}.mp4`; // Construct the video path
+function Video( {videoPath} ) {
+    
+    const location = useLocation();
+    const videoUrl = `/videos/${location.state?.videoPath}`; // Construct the video path
 
     return (
-        <div style={{ position: "relative", width: "100%", height: "100vh" }}>
+        <div style={{ position: "relative", width: "100%", height: "90vh" }}>
             {/* Back to Home Button */}
             <Link to="/LogInHomePage" className="btn btn-dark back-home-button">
                 Back to Home

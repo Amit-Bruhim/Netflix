@@ -89,37 +89,27 @@ function MovieForm({ initialData = {}, categories = [], onSubmit }) {
                 value={movieData.description}
                 onChange={handleChange}
             />
-<label>Video URL:</label>
-            {/* 
-            <input
-                type="url"
-                name="video"
-                value={movieData.video}
-                onChange={handleVideUpload}
-            /> */}
-                        <input type="file" id="video" name="Video" accept='videp/*'
-                        onChange={handleVideUpload} />
 
-<label>Categories:</label>
-<div className="categories-list">
-    {categories.map((cat) => (
-        <div key={cat._id} className="category-checkbox">
-            <input
-                type="checkbox"
-                id={`category-${cat._id}`}
-                value={cat._id}
-                checked={movieData.categories.includes(cat._id)} 
-                onChange={(e) => {
-                    const selectedCategories = movieData.categories.includes(cat._id)
-                        ? movieData.categories.filter((id) => id !== cat._id) 
-                        : [...movieData.categories, cat._id];
-                    setMovieData({ ...movieData, categories: selectedCategories }); 
-                }}
-            />
-            <label htmlFor={`category-${cat._id}`}>{cat.name}</label>
-        </div>
-    ))}
-</div>
+            <label>Categories:</label>
+            <div className="categories-list">
+                {categories.map((cat) => (
+                    <div key={cat._id} className="category-checkbox">
+                        <input
+                            type="checkbox"
+                            id={`category-${cat._id}`}
+                            value={cat._id}
+                            checked={movieData.categories.includes(cat._id)}
+                            onChange={(e) => {
+                                const selectedCategories = movieData.categories.includes(cat._id)
+                                    ? movieData.categories.filter((id) => id !== cat._id)
+                                    : [...movieData.categories, cat._id];
+                                setMovieData({ ...movieData, categories: selectedCategories });
+                            }}
+                        />
+                        <label htmlFor={`category-${cat._id}`}>{cat.name}</label>
+                    </div>
+                ))}
+            </div>
 
 
             <label>Actors:</label>
@@ -162,9 +152,20 @@ function MovieForm({ initialData = {}, categories = [], onSubmit }) {
             >
                 Add Actor
             </button>
-
+            <label>Display Image:</label>
             <input type="file" id="Display" name="Display" accept='image/*'
-                        onChange={handleFileUpload} />
+                onChange={handleFileUpload} />
+
+            <label>Video URL:</label>
+            {/* 
+            <input
+                type="url"
+                name="video"
+                value={movieData.video}
+                onChange={handleVideUpload}
+            /> */}
+            <input type="file" id="video" name="Video" accept='videp/*'
+                onChange={handleVideUpload} />
 
             {/* {movieData.display && (
                 <img src={movieData.display} alt="Selected" />
