@@ -6,6 +6,20 @@ function MoviesList({ moviesArr }) {
     const sliderRef = useRef(null);
     const [iframeSrc, setIframeSrc] = useState(null); // State for the iframe source
 
+    useEffect(() => {
+        const handleMessage = (event) => {
+            if (event.data === "closeIframe") {
+                setIframeSrc(null);  // Close the iframe
+            }
+        };
+
+        window.addEventListener("message", handleMessage);
+
+        return () => {
+            window.removeEventListener("message", handleMessage);
+        };
+    }, []);
+
     // Function to handle movie click
     const handleMovieClick = (event, _id) => {
         event.preventDefault(); // Prevent navigation
@@ -13,7 +27,6 @@ function MoviesList({ moviesArr }) {
     };
 
     const MovieItem = ({ _id, name, display }) => (
-
         <div>
             <Link className="moviesByCtg" to={`/movie/${_id}`} onClick={(e) => handleMovieClick(e, _id)} >
                 <div style={{ display: 'flex', alignItems: 'center' }}>
@@ -27,6 +40,7 @@ function MoviesList({ moviesArr }) {
         </div>
     );
 
+    {/* Scroll Buttons Functionaliy */}
     const scrollLeft = () => {
         sliderRef.current.scrollBy({ left: -500, behavior: 'smooth' });
     };
@@ -68,42 +82,14 @@ function MoviesList({ moviesArr }) {
                     }}
                 >
                     {/* Iframe Container with Close Button */}
-                    <div style={{position: 'relative', width: '80%', height: '80%',}} >
-                        
-                        {/* Close Button */}
-                        <button
-                            onClick={() => setIframeSrc(null)}
-                            style={{
-                                position: 'absolute',
-                                top: '10px',
-                                right: '30px',
-                                backgroundColor: 'rgba(0, 0, 0, 0.6)', // Semi-transparent black
-                                border: 'none',
-                                color: 'white',
-                                fontSize: '24px',
-                                cursor: 'pointer',
-                                zIndex: 1001,
-                                width: '40px',
-                                height: '40px',
-                                display: 'flex',
-                                justifyContent: 'center',
-                                alignItems: 'center',
-                                borderRadius: '50%', // Makes it circular
-                            }}
-                        >
-                            ✕
-                        </button>
+                    <div style={{ position: 'relative', width: '80%', height: '80%', }} >
 
                         {/* Iframe */}
                         <iframe
                             src={iframeSrc}
-                            // allow="fullscreen" 
-                            // allowFullScreen
-                            // sandbox="allow-same-origin allow-scripts allow-presentation allow-popups allow-fullscreen"
                             style={{
                                 width: '100%',
                                 height: '100%',
-                                // border: '1px solid #ccc',
                                 borderRadius: '10px', // Optional: rounded corners
                             }}
                             title="Movie Display"
