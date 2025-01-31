@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import './MovieDetails.css';
+import IframeCloseButton from '../LogInHomePage/IframeCloseButton.js'
 import { useParams, Link } from "react-router-dom";
 
 function MovieDetails({ currentUser }) {
@@ -74,10 +75,11 @@ function MovieDetails({ currentUser }) {
         }
     };
 
+
     return (
         <div className="movie-details">
             {/* Back to Home Button */}
-            {/* <Link to="/LogInHomePage" className="btn btn-lg btn-dark back-home-button">Back to Home</Link> */}
+            <IframeCloseButton />
 
             {/* Movie Details Section */}
             {movie ? (
