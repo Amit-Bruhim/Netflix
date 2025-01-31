@@ -32,7 +32,7 @@ function Video({ videoPath }) {
                 style={{
                     display: "block",
                     margin: "0px auto 0", // Center the video horizontally
-                    // border: "1px solid black",
+                    border: "none",
                     // borderRadius: "10px",
                 }}
             >
