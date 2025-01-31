@@ -79,6 +79,7 @@ function MoviePanel({ movies, setMovies, categories }) {
                     </select>
                     {selectedMovie && (
                         <MovieForm
+                            key={selectedMovie}
                             categories={categories} // Pass categories to MovieForm
                             initialData={movies.find((mov) => mov._id === selectedMovie)}
                             onSubmit={async (updatedMovie) => {
