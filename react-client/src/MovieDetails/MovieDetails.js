@@ -96,7 +96,8 @@ function MovieDetails({ currentUser }) {
 
                         {/* Link to Watch Movie */}
                         <Link
-                            to={`http://localhost:5000/videos/${movie.video}`}
+                            to={`/video/${movie._id}`}
+                            state={{ videoPath: movie.video }} // Pass videoPath in state
                             className="btn btn-light"
                             onClick={handleWatchMovie} // Call the function on click
                         >
