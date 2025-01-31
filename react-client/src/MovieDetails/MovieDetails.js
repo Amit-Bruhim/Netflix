@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import './MovieDetails.css';
+import IframeCloseButton from '../LogInHomePage/IframeCloseButton.js'
 import { useParams, Link } from "react-router-dom";
 
 function MovieDetails({ currentUser }) {
@@ -74,39 +75,11 @@ function MovieDetails({ currentUser }) {
         }
     };
 
-    // add handling of close button
-    const handleClose = () => {
-        if (window.self !== window.top) {  // If inside an iframe
-            window.parent.postMessage("closeIframe", "*");  // Send message to parent
-        } else {
-            window.location.href = "/LogInHomePage";  // Redirect if NOT in an iframe
-        }
-    };
 
     return (
         <div className="movie-details">
             {/* Back to Home Button */}
-            <button
-                onClick={handleClose}
-                style={{
-                    position: 'absolute',
-                    top: '10px',
-                    right: '30px',
-                    backgroundColor: 'rgba(0, 0, 0, 0.6)',
-                    border: 'none',
-                    color: 'white',
-                    fontSize: '24px',
-                    cursor: 'pointer',
-                    width: '40px',
-                    height: '40px',
-                    display: 'flex',
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    borderRadius: '50%',
-                }}
-            >
-                ✕
-            </button>
+            <IframeCloseButton />
 
             {/* Movie Details Section */}
             {movie ? (
