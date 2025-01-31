@@ -1,5 +1,7 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
+import IframeCloseButton from '../LogInHomePage/IframeCloseButton.js'
+import './Video.css'
 
 function Video( {videoPath} ) {
     
@@ -7,21 +9,23 @@ function Video( {videoPath} ) {
     const videoUrl = `/videos/${location.state?.videoPath}`; // Construct the video path
 
     return (
-        <div style={{ position: "relative", width: "100%", height: "90vh" }}>
+        <div ClassName='VideoPlayer' style={{ position: "relative", width: "100%", height: "100vh"}}>
             {/* Back to Home Button */}
-            <Link to="/LogInHomePage" className="btn btn-dark back-home-button">
-                Back to Home
-            </Link>
+            <IframeCloseButton />
+
+            {/* Video */}
             <video
-                width="800"
+                width="65%"
+                height="80%"
                 controls
                 autoPlay
                 src={videoUrl}
                 style={{
                     display: "block",
-                    margin: "50px auto 0", // Center the video horizontally
-                    border: "1px solid black",
-                    borderRadius: "10px",
+
+                    margin: "0px auto 0", // Center the video horizontally
+                    // border: "1px solid black",
+                    // borderRadius: "10px",
                 }}
             >
                 Your browser does not support the video tag.

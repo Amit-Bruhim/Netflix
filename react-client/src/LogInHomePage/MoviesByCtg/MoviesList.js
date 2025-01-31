@@ -82,7 +82,7 @@ function MoviesList({ moviesArr }) {
                     }}
                 >
                     {/* Iframe Container with Close Button */}
-                    <div style={{ position: 'relative', width: '80%', height: '80%', }} >
+                    <div style={{ position: 'relative', width: '80%', height: '80%'}} >
 
                         {/* Iframe */}
                         <iframe
