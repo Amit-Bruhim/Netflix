@@ -93,6 +93,7 @@ function MovieDetails({ currentUser }) {
                         <h2>{movie.name}</h2>
                         <p className="movie-details-p"><strong>Genres:</strong> {categoryNames.join(", ")}</p>
                         <p className="movie-details-p"><strong>Year:</strong> {movie.year}</p>
+                        <p className="movie-details-p"><strong>Minutes:</strong> {movie.minutes}</p>
                         <p className="movie-details-p"><strong>Description:</strong> {movie.description}</p>
                         <p className="movie-details-p"><strong>Actors:</strong> {movie.actors.join(", ")}</p>
 
