@@ -6,6 +6,27 @@ function MoviePanel({ movies, setMovies, categories }) {
     const [selectedMovie, setSelectedMovie] = useState("");
     const [movieAction, setMovieAction] = useState("");
 
+    const fetchMovies = async () => {
+        try {
+            const token = localStorage.getItem("token")
+            const response = await fetch("http://localhost:5000/api/movies/getAll",
+
+                {
+                    headers: { "Content-Type": "application/json", "Authorization": token }
+                }
+            );
+            if (response.ok) {
+                const data = await response.json();
+                setMovies(data);
+            } else {
+                console.error("Failed to fetch movies");
+            }
+        } catch (error) {
+            console.error("Error fetching movies:", error);
+        }
+    };
+    
+
     return (
         <div className="movies-panel">
             <h2>Manage Movies</h2>
@@ -30,9 +51,7 @@ function MoviePanel({ movies, setMovies, categories }) {
                                 }
                             );
                             if (response.ok) {
-                                const addedMovieId = await response.json();
-                                newMovie["_id"]=addedMovieId;
-                                setMovies([...movies, newMovie]);
+                                await fetchMovies();
                                 alert("Movie added successfully!");
                             } else {
                                 const error = await response.json();
@@ -60,6 +79,7 @@ function MoviePanel({ movies, setMovies, categories }) {
                     </select>
                     {selectedMovie && (
                         <MovieForm
+                            key={selectedMovie}
                             categories={categories} // Pass categories to MovieForm
                             initialData={movies.find((mov) => mov._id === selectedMovie)}
                             onSubmit={async (updatedMovie) => {
