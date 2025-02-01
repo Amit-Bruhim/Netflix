@@ -14,7 +14,7 @@ function IframeCloseButton() {
         <button
             onClick={handleClose}
             style={{
-                position: 'absolute',
+                position: 'fixed',
                 top: '10px',
                 right: '30px',
                 backgroundColor: 'rgba(0, 0, 0, 0.6)',
