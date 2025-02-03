@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.recomserver
-    entrypoint: ["/Netflix_P3/RecomServer/src/IO/netflix_app"]
+    entrypoint: ["/Netflix_P4/RecomServer/src/IO/netflix_app"]
 
 
   mongodb:
