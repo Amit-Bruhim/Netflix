@@ -9,6 +9,7 @@ const categories_routes = require('./routes/categories');
 const movies_routes = require('./routes/movies');
 const tokens_routes = require('./routes/tokens');
 const users_routes = require('./routes/users');
+const path = require("path");
 
 // configure env
 // require('custom-env').env(process.env.NODE_ENV, './config');
@@ -20,15 +21,16 @@ mongoose.connect(process.env.CONNECTION_STRING)
 
 // initialize app
 var app = express();
-// app.use("media", express.static("./user_photos"))
 
 //exposing the public files
 app.use("/public", express.static("./public"));
 
 
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ limit: '10mb', extended: true }));
+app.use(express.json({ limit: '100mb' }));
+app.use(express.urlencoded({ limit: '100mb', extended: true }));
 app.use("/pictures", express.static("./users_photos"));
+app.use("/display", express.static("./movies_display"));
+app.use("/videos", express.static("./movie_files"));
 app.use(cors());
 
 // define routes for commands
@@ -36,5 +38,11 @@ app.use('/api/categories', categories_routes);
 app.use('/api/movies', movies_routes);
 app.use('/api/users', users_routes);
 app.use('/api/tokens', tokens_routes);
+
+app.use("/", express.static("./build"));
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname + "/build/index.html"));
+});
+
 // start getting commands
 app.listen(process.env.PORT);
