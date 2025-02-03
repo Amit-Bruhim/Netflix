@@ -2,13 +2,13 @@
 FROM node:18
 
 # Copy only the files from ./MvcServer
-COPY ./MvcServer /Netflix_P3/MvcServer
+COPY ./MvcServer /Netflix_P4/MvcServer
 
 # Remove the folder after the copy
-RUN rm -rf /Netflix_P3/MvcServer/config
+RUN rm -rf /Netflix_P4/MvcServer/config
 
 # Set the working directory in the container
-WORKDIR /Netflix_P3/MvcServer
+WORKDIR /Netflix_P4/MvcServer
 
 # Install the dependencies
 RUN npm install

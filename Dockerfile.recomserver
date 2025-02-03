@@ -2,13 +2,13 @@
 FROM gcc:latest
 
 # Step 2: Set the working directory
-WORKDIR /Netflix_P3
+WORKDIR /Netflix_P4
 
 # Step 3: Copy the entire project into the container
-COPY . /Netflix_P3
+COPY . /Netflix_P4
 
 # Step 4: Set the execute file directory
-WORKDIR /Netflix_P3/RecomServer/src/IO
+WORKDIR /Netflix_P4/RecomServer/src/IO
 
 # Step 5: Install necessary dependencies (if any)
 RUN apt-get update && apt-get install -y \
@@ -19,17 +19,17 @@ RUN apt-get update && apt-get install -y \
 # Step 6: Compile the C++ code using g++ (adjust this as needed)
 # This assumes you want to compile all .cpp files in the src directory
 RUN g++ \
--I /Netflix_P3/RecomServer/src/Basic_Classes \        
--I /Netflix_P3/RecomServer/src/Commands \
--I /Netflix_P3/RecomServer/src/Data_Persistance \   
--I /Netflix_P3/RecomServer/src/Exceptions \    
--I /Netflix_P3/RecomServer/src/IO \
--I /Netflix_P3/RecomServer/src/Managers \    
--I /Netflix_P3/RecomServer/src/Utilities \
--o /Netflix_P3/RecomServer/src/IO/netflix_app $(find /Netflix_P3/RecomServer/src -name "*.cpp") 
+-I /Netflix_P4/RecomServer/src/Basic_Classes \        
+-I /Netflix_P4/RecomServer/src/Commands \
+-I /Netflix_P4/RecomServer/src/Data_Persistance \   
+-I /Netflix_P4/RecomServer/src/Exceptions \    
+-I /Netflix_P4/RecomServer/src/IO \
+-I /Netflix_P4/RecomServer/src/Managers \    
+-I /Netflix_P4/RecomServer/src/Utilities \
+-o /Netflix_P4/RecomServer/src/IO/netflix_app $(find /Netflix_P4/RecomServer/src -name "*.cpp") 
 # check if to take the Tests folder out of src to googletest/Tests
 
 # Step 7: Run the compiled application
-CMD ["/Netflix_P3/RecomServer/src/IO/netflix_app"]
+CMD ["/Netflix_P4/RecomServer/src/IO/netflix_app"]
 
 

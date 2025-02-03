@@ -2,11 +2,11 @@
 FROM python:3.9-slim
 
 # Step 2: Set the working directory
-WORKDIR /Netflix_P3
+WORKDIR /Netflix_P4
 
 # Step 3: Copy the client code into the container
 # This ensures the correct file is copied to the directory we created
-COPY  RecomServer/src/IO/client_docker.py  /Netflix_P3/ 
+COPY  RecomServer/src/IO/client_docker.py  /Netflix_P4/ 
 
 # not needed for now
 # Step 4: Install necessary dependencies (if any)
