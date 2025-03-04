@@ -10,8 +10,14 @@ const movies_routes = require('./routes/movies');
 const tokens_routes = require('./routes/tokens');
 const users_routes = require('./routes/users');
 
-// configure env
-require('custom-env').env(process.env.NODE_ENV, './config');
+// configure env, check if we are running on docker or localy
+const fs = require('fs');
+const path = require('path');
+// Relative path to the file, check if file exists
+const filePath = path.join(__dirname, './config', '.env.local');
+if (fs.existsSync(filePath)) { 
+  require('custom-env').env(process.env.NODE_ENV, './config'); 
+}
 
 // connect to server
 mongoose.connect(process.env.CONNECTION_STRING)
@@ -37,5 +43,11 @@ app.use('/api/categories', categories_routes);
 app.use('/api/movies', movies_routes);
 app.use('/api/users', users_routes);
 app.use('/api/tokens', tokens_routes);
+
+app.use("/", express.static("./build"));
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname + "/build/index.html"));
+});
+
 // start getting commands
-app.listen(process.env.PORT);
+app.listen(process.env.PORT)

@@ -1,6 +1,9 @@
 const jwt = require("jsonwebtoken")
-require('custom-env').env(process.env.NODE_ENV, './config');
 
+// Check if running inside Docker, if not, load the enviormental params
+if (process.env.NODE_ENV !== "docker") {
+    require('custom-env').env(process.env.NODE_ENV, './config');
+}
 
 const authenticate_user = async (req, res, next) => {
     if (req.headers.authorization) {

@@ -1,6 +1,9 @@
 const jwt = require("jsonwebtoken")
 
-require('custom-env').env(process.env.NODE_ENV, './config');
+// Check if running inside Docker, if not, load the enviormental params
+if (process.env.NODE_ENV !== "docker") {
+    require('custom-env').env(process.env.NODE_ENV, './config');
+}
 
 const Create_Token = (data) => {
     const token = jwt.sign(data, process.env.SECRET_KEY, { expiresIn: '1h' })
