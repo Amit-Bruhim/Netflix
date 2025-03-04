@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Netflix_Android</string>
+    <string name="Login_Header1">Movies, TV shows, and more - Unlimited!</string>
+    <string name="Login_Header2">Have an account? Click below to sign in.</string>
+    <string name="log_in">Log In</string>
+    <string name="signup">Sign Up</string>
+    <string name="Join_Now">Join Now</string>
+    <string name="signup_header1">Want to start watching? Click below to sign up.</string>
+    <string name="signup_text1">Username:</string>
+    <string name="signup_text2">Password:</string>
+    <string name="signup_text3">Confirm Password:</string>
+    <string name="signup_text4">Display Name:</string>
+    <string name="signup_text5">Photo:</string>
+</resources>
