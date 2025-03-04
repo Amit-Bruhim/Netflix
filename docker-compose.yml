@@ -1,22 +1,46 @@
+networks:
+  my_network:
+    driver: bridge
+
 services:
-  recomserver:
-    build:
-      context: .
-      dockerfile: Dockerfile.recomserver
-    entrypoint: ["/Netflix_P4/RecomServer/src/IO/netflix_app"]
-
-
   mongodb:
     build:
       context: .
       dockerfile: Dockerfile.mongodb
+    container_name: mongosrv
     volumes:
       - /data/db  # Use an anonymous volume tied to the container
+    ports:
+      - "27017:27017"
+    networks:
+      - my_network
+
+  recomserver:
+    build:
+      context: .
+      dockerfile: Dockerfile.recomserver
+    container_name: recomsrv
+    entrypoint: ["/Netflix_P4/RecomServer/src/IO/netflix_app"]
+    ports:
+      - "8080:8080"
+    networks:
+      - my_network
+    depends_on:
+      - mongodb
 
   nodejs:
     build:
       context: .
       dockerfile: Dockerfile.nodejs
+    container_name: netflix
+    ports:
+      - "5000:5000"
+    networks:
+      - my_network
+    depends_on:
+      - mongodb  
+      - recomserver
+
 
   # client:
   #   build:
@@ -63,6 +87,7 @@ services:
 #   mongosh --host localhost --port 27017
 #   use Netflix
 #   db.categories.find()
+#   db.users.updateOne( { _id: ObjectId("67c7742c1786e343c72c2b77") }, { $set: { isAdmin: true } } )
 
 # command to run javascript server
 #   docker-compose run --name netflix nodejs

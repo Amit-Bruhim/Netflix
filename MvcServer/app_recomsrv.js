@@ -8,7 +8,7 @@ let destIp = "recomsrv"
 const destPort = 8080
 let hasConnected = false; // Track if connection log is already printed
 
-// check if we are running on docker on localy and choose the right IP/ServerName
+// check if we are running on docker or localy and choose the right IP/ServerName
 const fs = require('fs');
 const path = require('path');
 // Relative path to the file
