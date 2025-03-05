@@ -24,12 +24,13 @@
         android:id="@+id/backButton1"
         android:layout_width="37dp"
         android:layout_height="38dp"
+        android:layout_marginTop="25dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.956"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/back_arrow"
-        tools:ignore="MissingConstraints"
-        tools:layout_editor_absoluteY="16dp" />
+        tools:ignore="MissingConstraints" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="250dp"
@@ -44,7 +45,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.695">
 
-        <EditText
+        <TextView
             android:id="@+id/editText1"
             style="@style/FormHeaders"
             android:text="@string/signup_text1"
@@ -56,16 +57,19 @@
 
         <EditText
             android:id="@+id/editText2"
+            android:inputType="text"
+            android:required="true"
             style="@style/FormTextBox"
-            android:layout_marginTop="0dp"
+            android:layout_marginTop="8dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/editText1" />
+            app:layout_constraintTop_toBottomOf="@+id/editText1"
+            android:importantForAccessibility="no" />
 
-        <EditText
+        <TextView
             android:id="@+id/editText3"
             style="@style/FormHeaders"
-            android:layout_marginTop="5dp"
+            android:layout_marginTop="10dp"
             android:text="@string/signup_text2"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.49"
@@ -74,16 +78,19 @@
 
         <EditText
             android:id="@+id/editText4"
+            android:inputType="textPassword"
+            android:required="true"
             style="@style/FormTextBox"
-            android:layout_marginTop="0dp"
+            android:layout_marginTop="8dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/editText3" />
+            app:layout_constraintTop_toBottomOf="@+id/editText3"
+            android:importantForAccessibility="no" />
 
-        <EditText
+        <TextView
             android:id="@+id/editText5"
             style="@style/FormHeaders"
-            android:layout_marginTop="5dp"
+            android:layout_marginTop="10dp"
             android:text="@string/signup_text3"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.49"
@@ -92,16 +99,19 @@
 
         <EditText
             android:id="@+id/editText6"
+            android:inputType="textPassword"
+            android:required="true"
             style="@style/FormTextBox"
-            android:layout_marginTop="0dp"
+            android:layout_marginTop="8dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/editText5" />
+            app:layout_constraintTop_toBottomOf="@+id/editText5"
+            android:importantForAccessibility="no" />
 
-        <EditText
+        <TextView
             android:id="@+id/editText7"
             style="@style/FormHeaders"
-            android:layout_marginTop="5dp"
+            android:layout_marginTop="10dp"
             android:text="@string/signup_text4"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.49"
@@ -110,16 +120,19 @@
 
         <EditText
             android:id="@+id/editText8"
+            android:inputType="text"
+            android:required="true"
             style="@style/FormTextBox"
-            android:layout_marginTop="0dp"
+            android:layout_marginTop="8dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/editText7" />
+            app:layout_constraintTop_toBottomOf="@+id/editText7"
+            android:importantForAccessibility="no" />
 
-        <EditText
+        <TextView
             android:id="@+id/editText9"
             style="@style/FormHeaders"
-            android:layout_marginTop="5dp"
+            android:layout_marginTop="10dp"
             android:text="@string/signup_text5"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.49"
@@ -128,16 +141,18 @@
 
         <EditText
             android:id="@+id/editText10"
+            android:required="true"
             style="@style/FormTextBox"
-            android:layout_marginTop="0dp"
+            android:layout_marginTop="8dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/editText9" />
+            app:layout_constraintTop_toBottomOf="@+id/editText9"
+            android:importantForAccessibility="no" />
 
         <Button
             android:id="@+id/button"
             style="@style/JoinNowBtn"
-            android:layout_marginTop="30dp"
+            android:layout_marginTop="28dp"
             android:gravity="center"
             android:text="@string/signup"
             android:textColor="@color/white"
