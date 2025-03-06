@@ -8,11 +8,20 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.netflix_android.databinding.ActivityMainBinding;
+import com.example.netflix_android.databinding.ActivitySearchPageBinding;
+
 public class SearchPage extends AppCompatActivity {
+
+    // create binding variable
+    private ActivitySearchPageBinding binding;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_search_page);
+        // Initialize the binding
+        binding = ActivitySearchPageBinding.inflate(getLayoutInflater());
+        // load the views in the layout, binding.getRoot() returns the activity layout
+        setContentView(binding.getRoot());
     }
 }
