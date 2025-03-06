@@ -1,0 +1,84 @@
+package com.example.netflix_android.Entities;
+
+public class User {
+    private String _id;
+    private String name;
+    private String username;
+    private String password;
+    private String photo = "/users_photos/avatar1.png";
+    private boolean isAdmin = false;
+
+
+    public User(String _id, String name, String username, String password, String photo, boolean isAdmin) {
+        this._id = _id;
+        this.name = name;
+        this.username = username;
+        this.password = password;
+        this.photo = photo;
+        this.isAdmin = isAdmin;
+    }
+
+    public String get_id() {
+        return _id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public String getPhoto() {
+        return photo;
+    }
+
+    public boolean isAdmin() {
+        return isAdmin;
+    }
+
+    public void set_id(String _id) {
+        this._id = _id;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public void setPhoto(String photo) {
+        this.photo = photo;
+    }
+
+    public void setAdmin(boolean admin) {
+        isAdmin = admin;
+    }
+
+    @Override
+    public String toString() {
+        return "User{" +
+                "_id='" + _id + '\'' +
+                ", name='" + name + '\'' +
+                ", username='" + username + '\'' +
+                ", password='" + password + '\'' +
+                ", photo='" + photo + '\'' +
+                ", isAdmin=" + isAdmin +
+                '}';
+    }
+}
+
+
+
+
