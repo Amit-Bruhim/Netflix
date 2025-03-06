@@ -27,6 +27,6 @@ RUN g++ \
 # check if to take the Tests folder out of src to googletest/Tests
 
 # Step 6: Run the compiled application
-CMD ["/Netflix_P4/RecomServer/src/IO/netflix_app"]
+CMD ["/Netflix_P4/RecomServer/src/IO/netflix_app", "8080"]
 
 

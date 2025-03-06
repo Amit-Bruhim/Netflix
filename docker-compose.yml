@@ -20,7 +20,7 @@ services:
       context: .
       dockerfile: Dockerfile.recomserver
     container_name: recomsrv
-    entrypoint: ["/Netflix_P4/RecomServer/src/IO/netflix_app"]
+    # entrypoint: ["/Netflix_P4/RecomServer/src/IO/netflix_app"]
     ports:
       - "8080:8080"
     networks:
@@ -65,6 +65,9 @@ services:
 
 # command to first create the images #
 #   docker-compose build 
+
+# command to run the whole app # 
+#   docker-compose up -d 
 
 
 # command to run server and client #
