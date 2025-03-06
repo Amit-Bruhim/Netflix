@@ -1,14 +1,9 @@
-package com.example.netflix_android;
+package com.example.netflix_android.Activities;
 
 import android.os.Bundle;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
-import com.example.netflix_android.databinding.ActivityMainBinding;
 import com.example.netflix_android.databinding.ActivitySearchPageBinding;
 
 public class SearchPage extends AppCompatActivity {

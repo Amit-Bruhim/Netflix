@@ -1,16 +1,11 @@
-package com.example.netflix_android;
+package com.example.netflix_android.Activities;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ImageView;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
-import com.example.netflix_android.databinding.ActivityLogInFormBinding;
 import com.example.netflix_android.databinding.ActivitySignUpFormBinding;
 
 public class SignUpForm extends AppCompatActivity {

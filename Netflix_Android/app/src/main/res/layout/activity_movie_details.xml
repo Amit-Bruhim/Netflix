@@ -6,6 +6,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/movie_pages_back"
-    tools:context=".MovieDetails">
+    tools:context=".Activities.MovieDetails">
 
 </androidx.constraintlayout.widget.ConstraintLayout>
