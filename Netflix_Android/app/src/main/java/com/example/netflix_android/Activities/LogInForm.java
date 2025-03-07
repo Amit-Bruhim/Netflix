@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.netflix_android.API.UserAPI;
 import com.example.netflix_android.Entities.User;
+import com.example.netflix_android.GlobalVars;
 import com.example.netflix_android.databinding.ActivityLogInFormBinding;
 
 public class LogInForm extends AppCompatActivity {
@@ -40,6 +41,12 @@ public class LogInForm extends AppCompatActivity {
             UserAPI userAPI = new UserAPI();
             // activate the function to create a token and login
             userAPI.login(user);
+            // check if logged in successfully
+            if (GlobalVars.isLogged()){
+                // navigate to HomePage
+                Intent i = new Intent(this, HomePage.class);
+                startActivity(i);
+            }
         });
 
         // sign up button

@@ -22,6 +22,8 @@ public class GlobalVars {
         isAdmin = isAdmin_Status;
     }
 
+    public static boolean isLogged(){ return token != null; }
+
     public static String getTokenHeader() {
         return token != null ? "Bearer " + token : null;
     }
