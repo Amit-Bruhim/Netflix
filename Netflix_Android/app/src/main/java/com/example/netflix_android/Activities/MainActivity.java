@@ -26,7 +26,8 @@ public class MainActivity extends AppCompatActivity {
         // use the binding to access views
         Button btnLogin = binding.button1;
         btnLogin.setOnClickListener(v -> {
-            Intent i = new Intent(this, LogInForm.class);
+            // chnage
+            Intent i = new Intent(this, HomePage.class);
             startActivity(i);
         });
 
