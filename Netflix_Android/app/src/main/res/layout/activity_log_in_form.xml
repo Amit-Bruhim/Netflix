@@ -9,7 +9,7 @@
     tools:context=".Activities.LogInForm">
 
     <ImageView
-        android:id="@+id/imageView1"
+        android:id="@+id/netflixImg"
         android:layout_width="192dp"
         android:layout_height="160dp"
         android:gravity="center"
@@ -46,7 +46,7 @@
         app:layout_constraintVertical_bias="0.538">
 
         <TextView
-            android:id="@+id/editText1"
+            android:id="@+id/textView1"
             style="@style/FormHeaders"
             android:text="@string/signup_text1"
             android:layout_marginTop="10dp"
@@ -57,35 +57,35 @@
             app:layout_constraintVertical_bias="0.035" />
 
         <EditText
-            android:id="@+id/editText2"
+            android:id="@+id/editText1"
             android:inputType="text"
             android:required="true"
             style="@style/FormTextBox"
             android:layout_marginTop="8dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/editText1"
+            app:layout_constraintTop_toBottomOf="@+id/textView1"
             android:importantForAccessibility="no"/>
 
         <TextView
-            android:id="@+id/editText3"
+            android:id="@+id/textView2"
             style="@style/FormHeaders"
             android:layout_marginTop="10dp"
             android:text="@string/signup_text2"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.49"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/editText2" />
+            app:layout_constraintTop_toBottomOf="@+id/editText1" />
 
         <EditText
-            android:id="@+id/editText4"
+            android:id="@+id/editText2"
             android:inputType="textPassword"
             android:required="true"
             style="@style/FormTextBox"
             android:layout_marginTop="8dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/editText3"
+            app:layout_constraintTop_toBottomOf="@+id/textView2"
             android:importantForAccessibility="no" />
 
         <Button
@@ -97,11 +97,11 @@
             android:textColor="@color/white"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/editText4" />
+            app:layout_constraintTop_toBottomOf="@+id/editText2" />
 
 
         <TextView
-            android:id="@+id/editText5"
+            android:id="@+id/textView3"
             style="@style/FormHeaders"
             android:layout_marginTop="20dp"
             android:text="Don't have an account yet?"
@@ -119,7 +119,7 @@
             android:textColor="@color/white"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/editText5" />
+            app:layout_constraintTop_toBottomOf="@+id/textView3" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

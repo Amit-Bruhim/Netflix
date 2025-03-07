@@ -1,5 +1,6 @@
 package com.example.netflix_android.WebService;
 
+import com.example.netflix_android.Entities.LoginResponse;
 import com.example.netflix_android.Entities.User;
 
 import java.util.List;
@@ -16,6 +17,7 @@ import retrofit2.http.Path;
 
 public interface UserWebService {
 
+    // when getting "tokens" after baseUrl, in a post request, go to nodejs Create_Token func
     @POST("tokens")
-    Call<String> login(@Body User userDetails);
+    Call<LoginResponse> login(@Body User userDetails);
 }

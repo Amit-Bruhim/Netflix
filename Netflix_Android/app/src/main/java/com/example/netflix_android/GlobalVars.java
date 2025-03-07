@@ -14,6 +14,14 @@ public class GlobalVars {
         token = newToken;
     }
 
+    public static boolean getIsAdmin() {
+        return isAdmin;
+    }
+
+    public static void setIsAdmin(boolean isAdmin_Status) {
+        isAdmin = isAdmin_Status;
+    }
+
     public static String getTokenHeader() {
         return token != null ? "Bearer " + token : null;
     }
