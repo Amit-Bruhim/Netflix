@@ -7,6 +7,9 @@ import android.widget.ImageView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.netflix_android.API.UserAPI;
+import com.example.netflix_android.Entities.User;
+import com.example.netflix_android.GlobalVars;
 import com.example.netflix_android.databinding.ActivityLogInFormBinding;
 
 public class LogInForm extends AppCompatActivity {
@@ -27,6 +30,23 @@ public class LogInForm extends AppCompatActivity {
         btnBack.setOnClickListener(v -> {
             Intent i = new Intent(this, MainActivity.class);
             startActivity(i);
+        });
+
+        // log in button
+        Button btnLogIn = binding.button1;
+        btnLogIn.setOnClickListener(v -> {
+            // create a user to try to vertify
+            User user = new User(binding.editText1.getText().toString(),
+                                 binding.editText2.getText().toString());
+            UserAPI userAPI = new UserAPI();
+            // activate the function to create a token and login
+            userAPI.login(user);
+            // check if logged in successfully
+            if (GlobalVars.isLogged()){
+                // navigate to HomePage
+                Intent i = new Intent(this, HomePage.class);
+                startActivity(i);
+            }
         });
 
         // sign up button
