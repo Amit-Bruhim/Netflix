@@ -4,13 +4,16 @@ import android.os.Bundle;
 import android.util.Log;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.netflix_android.Entities.HomePageMovieByCat;
 import com.example.netflix_android.Entities.MovieDetailCat;
+import com.example.netflix_android.R;
 import com.example.netflix_android.adapters.CategoryAdapter;
 import com.example.netflix_android.databinding.ActivityHomePageBinding;
+import com.example.netflix_android.fragments.main_menu_fragment;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,26 +29,25 @@ public class HomePage extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Add the fragment dynamically to the container (header_container)
+        if (savedInstanceState == null) {
+            main_menu_fragment headerFragment = new main_menu_fragment();
+            FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
+            transaction.replace(R.id.header_container, headerFragment); // Replace the container with the fragment
+            transaction.commit();
+        }
+
         // Initialize the binding
         binding = ActivityHomePageBinding.inflate(getLayoutInflater());
-        // load the views in the layout, binding.getRoot() returns the activity layout
         setContentView(binding.getRoot());
+
+        // Set up the RecyclerView
         categories_list = binding.categoryRecyclerView;
-        categories_list.setLayoutManager(new LinearLayoutManager(this));
+        categories_list.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false));
+        categories_list.setHasFixedSize(true);
         main_adapter = new CategoryAdapter(this);
         categories_list.setAdapter(main_adapter);
-
-
-//        List<MovieDetailCat> dramaMovies = new ArrayList<>();
-//        dramaMovies.add(new MovieDetailCat("1", "The Dictator",""));
-//        dramaMovies.add(new MovieDetailCat("2", "The Godfather",""));
-//        dramaMovies.add(new MovieDetailCat("3", "Schindler's List",""));
-//        HomePageMovieByCat dramaCategory = new HomePageMovieByCat("Drama", dramaMovies);
-//        List<HomePageMovieByCat> list = new ArrayList<>();
-//        list.add(dramaCategory);
-//        list.add(new HomePageMovieByCat("drama1", dramaMovies));
-//        list.add(new HomePageMovieByCat("drama2", null));
-//        list.add(new HomePageMovieByCat("drama3", null));
 
         // Create list of movies for the 'Drama' category
         List<MovieDetailCat> dramaMovies = new ArrayList<>();
@@ -69,11 +71,7 @@ public class HomePage extends AppCompatActivity {
         otherCategoryMovies.add(new MovieDetailCat("5", "Movie B", ""));
         list.add(new HomePageMovieByCat("Category 2", otherCategoryMovies));
 
-
-
         main_adapter.SetData(list);
         categories_list.scrollToPosition(0);
-        Log.e("SSSSSSSSSSSSSSS", "ddddddddddddd");
-
     }
 }

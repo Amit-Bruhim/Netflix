@@ -7,19 +7,19 @@
     android:background="@color/netflix_background"
     android:orientation="vertical"
     android:padding="16dp">
+<!--        <androidx.appcompat.widget.Toolbar-->
+<!--        android:id="@+id/topMenu"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:background="@android:color/holo_red_dark" />-->
 
-
-    <TextView
-        android:id="@+id/mainTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:paddingBottom="12dp"
-        android:text="Main Page"
-        android:textColor="@android:color/white"
-        android:textSize="24sp"
-        android:textStyle="bold" />
-
+    <RelativeLayout
+    android:id="@+id/header_container"
+    android:layout_width="match_parent"
+    android:layout_height="80dp"
+    android:layout_marginTop="20dp"
+    android:background="@android:color/background_dark"
+    android:padding="16dp"/>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/categoryRecyclerView"
