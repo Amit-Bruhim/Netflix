@@ -7,13 +7,13 @@ public class Movie {
     private String name;
     private int year = 0;
     private int minutes = 0;
-    private ArrayList<MovieDetailCat> categories;
+    private ArrayList<String> categories;
     private ArrayList<String> actors;
     private String display = "photos/h.jpg";
     private String video = "";
     private String description = "";
 
-    public Movie(String _id, String name, int year, int minutes, ArrayList<MovieDetailCat> categories, ArrayList<String> actors, String display, String video, String description) {
+    public Movie(String _id, String name, int year, int minutes, ArrayList<String> categories, ArrayList<String> actors, String display, String video, String description) {
         this._id = _id;
         this.name = name;
         this.year = year;
@@ -57,11 +57,11 @@ public class Movie {
         this.minutes = minutes;
     }
 
-    public ArrayList<MovieDetailCat> getCategories() {
+    public ArrayList<String> getCategories() {
         return categories;
     }
 
-    public void setCategories(ArrayList<MovieDetailCat> categories) {
+    public void setCategories(ArrayList<String> categories) {
         this.categories = categories;
     }
 
