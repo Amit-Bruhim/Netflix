@@ -33,7 +33,8 @@ public class UserAPI {
         webServiceAPI = retrofit.create(UserWebService.class);
     }
 
-    public void login(User userDetails){
+    public void login(User userDetails) {
+
         // call the nodejs func "Create_Token"
         Call<LoginResponse> call = webServiceAPI.login(userDetails);
         // after getting the response activate this
@@ -41,9 +42,12 @@ public class UserAPI {
             @Override
             public void onResponse(Call<LoginResponse> call, Response<LoginResponse> response) {
                 LoginResponse resBody = response.body();
-                GlobalVars.setToken(resBody.getToken());
                 GlobalVars.setIsAdmin(resBody.getAdmin());
-                Log.d("LoginSuccess", "Token: " + resBody.getToken());
+                GlobalVars.setToken(resBody.getToken());
+                Log.d("GlobalVars", "Token1: " + GlobalVars.getTokenHeader());
+
+                GlobalVars.setCurrentUserId(resBody.getUserId());
+
             }
 
             // if failed to get response
@@ -52,8 +56,9 @@ public class UserAPI {
                 ApiHelper.showToast("Username/Password is incorrect");
                 Log.e("LoginFailure", "Failure: " + t.getMessage());            }
         });
+
+
+
+
     }
-
-
-
 }

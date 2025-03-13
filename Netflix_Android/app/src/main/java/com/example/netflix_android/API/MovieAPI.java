@@ -3,6 +3,7 @@ package com.example.netflix_android.API;
 import android.util.Log;
 
 import com.example.netflix_android.Entities.HomePageMovieByCat;
+import com.example.netflix_android.GlobalVars;
 import com.example.netflix_android.WebService.ApiHelper;
 import com.example.netflix_android.WebService.MovieWebService;
 
@@ -24,7 +25,12 @@ public class MovieAPI {
     }
 
     public void fetchMoviesByCategory(MutableLiveData<List<HomePageMovieByCat>> moviesListLiveData) {
-        Call<List<HomePageMovieByCat>> call = movieWebServiceAPI.getMoviesByCategory();
+        String token = GlobalVars.getTokenHeader();
+        Log.d("GlobalVars", "Token2: " + GlobalVars.getTokenHeader());
+
+        String userId = GlobalVars.getCurrentUserId();
+
+        Call<List<HomePageMovieByCat>> call = movieWebServiceAPI.getMoviesByCategory("Bearer " + token, userId);
         call.enqueue(new Callback<List<HomePageMovieByCat>>() {
             @Override
             public void onResponse(Call<List<HomePageMovieByCat>> call, Response<List<HomePageMovieByCat>> response) {
