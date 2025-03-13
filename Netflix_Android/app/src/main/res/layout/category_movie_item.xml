@@ -9,10 +9,11 @@
     <ImageView
         android:id="@+id/movieImage"
         android:layout_width="160dp"
-        android:layout_height="280dp"
+        android:layout_height="match_parent"
         android:layout_marginBottom="16dp"
         android:scaleType="centerCrop"
-        android:src="@drawable/the_dictator" />
+        android:src="@drawable/the_dictator"
+        tools:src="@tools:sample/avatars" />
 
     <!-- Movie Title -->
     <TextView

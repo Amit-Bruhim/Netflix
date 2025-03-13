@@ -6,6 +6,8 @@ import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.netflix_android.API.UserAPI;
+import com.example.netflix_android.Entities.User;
 import com.example.netflix_android.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity {
@@ -25,10 +27,15 @@ public class MainActivity extends AppCompatActivity {
         // navigate when clicking on "Log In" button
         // use the binding to access views
         Button btnLogin = binding.button1;
+
+        UserAPI userAPI = new UserAPI();
+        
         btnLogin.setOnClickListener(v -> {
             // chnage
             Intent i = new Intent(this, HomePage.class);
             startActivity(i);
+//            User user = new User("amit user", "123456!a");
+//            userAPI.login(user);
         });
 
         // navigate when clicking on "Join Now" button

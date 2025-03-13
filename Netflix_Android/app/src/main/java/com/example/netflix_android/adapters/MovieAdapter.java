@@ -35,7 +35,7 @@ public class MovieAdapter extends RecyclerView.Adapter<MovieAdapter.MovieViewHol
     @Override
     public void onBindViewHolder(@NonNull MovieViewHolder holder, int position) {
         MovieDetailCat movie = movieList.get(position);
-        holder.movieTitle.setText(movie.getName());
+//        holder.movieTitle.setText(movie.getName());
         holder.movieImage.setImageResource(R.drawable.the_dictator);
     }
 
@@ -52,7 +52,7 @@ public class MovieAdapter extends RecyclerView.Adapter<MovieAdapter.MovieViewHol
         public MovieViewHolder(View itemView) {
             super(itemView);
             movieImage = itemView.findViewById(R.id.movieImage);
-            movieTitle = itemView.findViewById(R.id.movieTitle);
+//            movieTitle = itemView.findViewById(R.id.movieTitle);
         }
     }
 

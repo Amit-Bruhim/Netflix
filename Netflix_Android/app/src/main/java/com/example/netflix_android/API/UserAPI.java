@@ -1,5 +1,7 @@
 package com.example.netflix_android.API;
 
+import android.util.Log;
+
 import androidx.lifecycle.MutableLiveData;
 
 import com.example.netflix_android.Entities.LoginResponse;
@@ -41,13 +43,14 @@ public class UserAPI {
                 LoginResponse resBody = response.body();
                 GlobalVars.setToken(resBody.getToken());
                 GlobalVars.setIsAdmin(resBody.getAdmin());
+                Log.d("LoginSuccess", "Token: " + resBody.getToken());
             }
 
             // if failed to get response
             @Override
             public void onFailure(Call<LoginResponse> call, Throwable t) {
                 ApiHelper.showToast("Username/Password is incorrect");
-            }
+                Log.e("LoginFailure", "Failure: " + t.getMessage());            }
         });
     }
 

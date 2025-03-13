@@ -4,11 +4,12 @@ public class MovieDetailCat {
 
     private String _id;
     private String name;
-    private String image;
+    private String display;
 
-    public MovieDetailCat(String _id, String name, String image) {
+    public MovieDetailCat(String _id, String name, String display ) {
         this._id = _id;
         this.name = name;
+        this.display = display;
     }
 
     public String get_id() {
@@ -27,8 +28,8 @@ public class MovieDetailCat {
         return name;
     }
 
-    public String getImage() {
-        return image;
+    public String getDisplay() {
+        return display;
     }
 
     @Override
