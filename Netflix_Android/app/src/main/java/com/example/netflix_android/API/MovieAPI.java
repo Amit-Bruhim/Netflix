@@ -30,7 +30,7 @@ public class MovieAPI {
 
         String userId = GlobalVars.getCurrentUserId();
 
-        Call<List<HomePageMovieByCat>> call = movieWebServiceAPI.getMoviesByCategory("Bearer " + token, userId);
+        Call<List<HomePageMovieByCat>> call = movieWebServiceAPI.getMoviesByCategory(token, userId);
         call.enqueue(new Callback<List<HomePageMovieByCat>>() {
             @Override
             public void onResponse(Call<List<HomePageMovieByCat>> call, Response<List<HomePageMovieByCat>> response) {

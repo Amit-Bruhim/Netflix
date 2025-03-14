@@ -40,7 +40,7 @@ public class LogInForm extends AppCompatActivity {
                                  binding.editText2.getText().toString());
             UserAPI userAPI = new UserAPI();
             // activate the function to create a token and login
-            userAPI.login(user);
+//            userAPI.login(user, );
             // check if logged in successfully
             if (GlobalVars.isLogged()){
                 // navigate to HomePage

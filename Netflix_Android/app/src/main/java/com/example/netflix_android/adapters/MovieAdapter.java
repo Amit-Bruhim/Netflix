@@ -10,8 +10,12 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.example.netflix_android.Entities.HomePageMovieByCat;
 import com.example.netflix_android.Entities.MovieDetailCat;
+import com.example.netflix_android.GlideApp;
+import com.example.netflix_android.MyGlideModule;
 import com.example.netflix_android.R;
 
 import java.util.List;
@@ -36,7 +40,13 @@ public class MovieAdapter extends RecyclerView.Adapter<MovieAdapter.MovieViewHol
     public void onBindViewHolder(@NonNull MovieViewHolder holder, int position) {
         MovieDetailCat movie = movieList.get(position);
 //        holder.movieTitle.setText(movie.getName());
-        holder.movieImage.setImageResource(R.drawable.the_dictator);
+//        holder.movieImage.setImageResource(R.drawable.the_dictator);
+        String s = movie.getDisplayFromServer();
+
+        GlideApp.with(context)
+                .load(movie.getDisplayFromServer())
+                .circleCrop()
+                .into(holder.movieImage);
     }
 
     @Override

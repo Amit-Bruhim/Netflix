@@ -1,5 +1,8 @@
 package com.example.netflix_android.Entities;
 
+import com.example.netflix_android.R;
+import com.example.netflix_android.WebService.ApiHelper;
+
 public class MovieDetailCat {
 
     private String _id;
@@ -30,6 +33,15 @@ public class MovieDetailCat {
 
     public String getDisplay() {
         return display;
+    }
+
+    public void setDisplay(String display) {
+        this.display = display;
+    }
+
+    public String getDisplayFromServer() {
+        return ApiHelper.context.getString(R.string.baseUrlDisplay) + display;
+
     }
 
     @Override

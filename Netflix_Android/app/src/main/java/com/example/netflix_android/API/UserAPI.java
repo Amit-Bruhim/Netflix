@@ -33,7 +33,7 @@ public class UserAPI {
         webServiceAPI = retrofit.create(UserWebService.class);
     }
 
-    public void login(User userDetails) {
+    public void login(User userDetails, MutableLiveData<Integer> loginResponseLiveData) {
 
         // call the nodejs func "Create_Token"
         Call<LoginResponse> call = webServiceAPI.login(userDetails);
@@ -41,12 +41,21 @@ public class UserAPI {
         call.enqueue(new Callback<LoginResponse>() {
             @Override
             public void onResponse(Call<LoginResponse> call, Response<LoginResponse> response) {
-                LoginResponse resBody = response.body();
-                GlobalVars.setIsAdmin(resBody.getAdmin());
-                GlobalVars.setToken(resBody.getToken());
-                Log.d("GlobalVars", "Token1: " + GlobalVars.getTokenHeader());
+                if(response.isSuccessful()) {
+                    LoginResponse resBody = response.body();
+                    GlobalVars.setIsAdmin(resBody.getAdmin());
+                    GlobalVars.setToken(resBody.getToken());
+                    Log.d("GlobalVars", "Token1: " + GlobalVars.getTokenHeader());
+                    GlobalVars.setCurrentUserId(resBody.getUserId());
+                    loginResponseLiveData.setValue(1);
 
-                GlobalVars.setCurrentUserId(resBody.getUserId());
+                }
+                else{
+                    loginResponseLiveData.setValue(-1);
+                    // TODO: add error handling
+                }
+
+
 
             }
 

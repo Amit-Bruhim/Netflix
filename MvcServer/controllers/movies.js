@@ -10,6 +10,7 @@ const Get_Movies_By_Categories = async (req, res) => {
 
     // Validate the user ID
     if (!mongoose.Types.ObjectId.isValid(currentUser)) {
+        console.log(currentUser);
         return res.sendStatus(400); // Bad Request
     }
 

@@ -9,20 +9,24 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.netflix_android.API.UserAPI;
 import com.example.netflix_android.Entities.User;
 import com.example.netflix_android.GlobalVars;
+import com.example.netflix_android.ViewModels.LoginResponseViewModel;
 import com.example.netflix_android.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity {
 
     // create binding variable
     private ActivityMainBinding binding;
+    private LoginResponseViewModel loginResponseViewModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         // Initialize the binding
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         // load the views in the layout, binding.getRoot() returns the activity layout
         setContentView(binding.getRoot());
+        loginResponseViewModel = new LoginResponseViewModel();
 
 
         // navigate when clicking on "Log In" button
@@ -32,16 +36,21 @@ public class MainActivity extends AppCompatActivity {
         String hardcodedUsername = "amit user";
         String hardcodedPassword = "123456!a";
 
-        UserAPI userAPI = new UserAPI();
-        
+        loginResponseViewModel.getValue().observe(this, loginResponse -> {
+            if (loginResponse == 1) {
+                // Navigate to HomePage
+                Intent i = new Intent(this, HomePage.class);
+                startActivity(i);
+            } else if (loginResponse == -1) {
+                loginResponseViewModel.getValue().setValue(0);
+                // Handle login failure
+                // You can show an error message or perform other actions here
+            }
+        });
+
         btnLogin.setOnClickListener(v -> {
             User user = new User(hardcodedUsername, hardcodedPassword);
-
-            userAPI.login(user);
-
-            // chnage
-            Intent i = new Intent(this, HomePage.class);
-            startActivity(i);
+            loginResponseViewModel.login(user);
 
         });
 

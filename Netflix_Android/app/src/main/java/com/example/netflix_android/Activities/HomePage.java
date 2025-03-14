@@ -78,7 +78,7 @@ public class HomePage extends AppCompatActivity {
 //        categories_list.scrollToPosition(0);
 
 
-        viewModel = new ViewModelProvider(this).get(HomePageMovieByCatViewModel.class);
+        viewModel = new HomePageMovieByCatViewModel();
 
 
         viewModel.getMoviesList().observe(this, movies -> {
