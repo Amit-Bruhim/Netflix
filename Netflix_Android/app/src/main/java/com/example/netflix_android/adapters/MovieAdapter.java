@@ -15,8 +15,10 @@ import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.example.netflix_android.Entities.HomePageMovieByCat;
 import com.example.netflix_android.Entities.MovieDetailCat;
 import com.example.netflix_android.GlideApp;
+import com.example.netflix_android.ImageLoaderTask;
 import com.example.netflix_android.MyGlideModule;
 import com.example.netflix_android.R;
+import com.example.netflix_android.util;
 
 import java.util.List;
 
@@ -40,13 +42,15 @@ public class MovieAdapter extends RecyclerView.Adapter<MovieAdapter.MovieViewHol
     public void onBindViewHolder(@NonNull MovieViewHolder holder, int position) {
         MovieDetailCat movie = movieList.get(position);
 //        holder.movieTitle.setText(movie.getName());
-//        holder.movieImage.setImageResource(R.drawable.the_dictator);
+//        holder.movieImage.setImageDrawable(util.LoadImageFromWebOperations("https://i0.wp.com/www.heyuguys.com/images/2012/02/The-Dictator-poster-2.jpg?w=500&ssl=1"));
+        new ImageLoaderTask(holder.movieImage).execute(movie.getDisplayFromServer());
         String s = movie.getDisplayFromServer();
 
-        GlideApp.with(context)
-                .load(movie.getDisplayFromServer())
-                .circleCrop()
-                .into(holder.movieImage);
+//        GlideApp.with(context)
+//                .load("https://i0.wp.com/www.heyuguys.com/images/2012/02/The-Dictator-poster-2.jpg?w=500&ssl=1")
+////                .load(movie.getDisplayFromServer())
+//                .circleCrop()
+//                .into(holder.movieImage);
     }
 
     @Override

@@ -15,14 +15,14 @@ const fs = require('fs');
 const path = require('path');
 // Relative path to the file, check if file exists
 const filePath = path.join(__dirname, './config', '.env.local');
-if (fs.existsSync(filePath)) { 
-  require('custom-env').env(process.env.NODE_ENV, './config'); 
+if (fs.existsSync(filePath)) {
+  require('custom-env').env(process.env.NODE_ENV, './config');
 }
 
 // connect to server
 mongoose.connect(process.env.CONNECTION_STRING)
-.then(() => console.log("MongoDB successfully connected"))
-.catch(err => console.error("MongoDB connection error:", err));
+  .then(() => console.log("MongoDB successfully connected"))
+  .catch(err => console.error("MongoDB connection error:", err));
 
 // initialize app
 var app = express();
@@ -34,7 +34,15 @@ app.use("/public", express.static("./public"));
 app.use(express.json({ limit: '100mb' }));
 app.use(express.urlencoded({ limit: '100mb', extended: true }));
 app.use("/pictures", express.static("./users_photos"));
-app.use("/display", express.static("./movies_display"));
+app.use(
+  "/display",
+  (req, res, next) => {
+    console.log(req.originalUrl);
+    next();
+  },
+  express.static("./movies_display")
+);
+// app.use("/display", express.static("./movies_display"));
 app.use("/videos", express.static("./movie_files"));
 app.use(cors());
 
