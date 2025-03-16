@@ -49,8 +49,10 @@ public class MainActivity extends AppCompatActivity {
         });
 
         btnLogin.setOnClickListener(v -> {
-            User user = new User(hardcodedUsername, hardcodedPassword);
-            loginResponseViewModel.login(user);
+//            User user = new User(hardcodedUsername, hardcodedPassword);
+//            loginResponseViewModel.login(user);
+            Intent i = new Intent(this, LogInForm.class);
+            startActivity(i);
 
         });
 

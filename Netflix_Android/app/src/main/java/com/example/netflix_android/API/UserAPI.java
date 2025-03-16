@@ -52,7 +52,7 @@ public class UserAPI {
                 }
                 else{
                     loginResponseLiveData.setValue(-1);
-                    // TODO: add error handling
+                    ApiHelper.showToast("Username/Password is incorrect");
                 }
 
 
@@ -62,7 +62,7 @@ public class UserAPI {
             // if failed to get response
             @Override
             public void onFailure(Call<LoginResponse> call, Throwable t) {
-                ApiHelper.showToast("Username/Password is incorrect");
+                ApiHelper.showToast("Failed to connect to the server");
                 Log.e("LoginFailure", "Failure: " + t.getMessage());            }
         });
 
