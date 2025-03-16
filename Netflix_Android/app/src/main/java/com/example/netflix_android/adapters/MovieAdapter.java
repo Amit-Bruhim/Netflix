@@ -1,6 +1,7 @@
 package com.example.netflix_android.adapters;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
+import com.example.netflix_android.Activities.MovieDetails;
 import com.example.netflix_android.Entities.HomePageMovieByCat;
 import com.example.netflix_android.Entities.MovieDetailCat;
 import com.example.netflix_android.GlideApp;
@@ -45,6 +47,12 @@ public class MovieAdapter extends RecyclerView.Adapter<MovieAdapter.MovieViewHol
 //        holder.movieImage.setImageDrawable(util.LoadImageFromWebOperations("https://i0.wp.com/www.heyuguys.com/images/2012/02/The-Dictator-poster-2.jpg?w=500&ssl=1"));
         new ImageLoaderTask(holder.movieImage).execute(movie.getDisplayFromServer());
         String s = movie.getDisplayFromServer();
+
+        holder.movieImage.setOnClickListener(v -> {
+            Intent intent = new Intent(context, MovieDetails.class);
+            intent.putExtra("movieId", movie.get_id());
+            context.startActivity(intent);
+        });
 
 //        GlideApp.with(context)
 //                .load("https://i0.wp.com/www.heyuguys.com/images/2012/02/The-Dictator-poster-2.jpg?w=500&ssl=1")
