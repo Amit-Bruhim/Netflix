@@ -10,6 +10,7 @@ import com.example.netflix_android.GlobalVars;
 import com.example.netflix_android.Entities.User;
 import com.example.netflix_android.WebService.ApiHelper;
 import com.example.netflix_android.WebService.UserWebService;
+import com.example.netflix_android.requests_and_responses.RegisterRequest;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
@@ -41,7 +42,7 @@ public class UserAPI {
         call.enqueue(new Callback<LoginResponse>() {
             @Override
             public void onResponse(Call<LoginResponse> call, Response<LoginResponse> response) {
-                if(response.isSuccessful()) {
+                if (response.isSuccessful()) {
                     LoginResponse resBody = response.body();
                     GlobalVars.setIsAdmin(resBody.getAdmin());
                     GlobalVars.setToken(resBody.getToken());
@@ -49,13 +50,10 @@ public class UserAPI {
                     GlobalVars.setCurrentUserId(resBody.getUserId());
                     loginResponseLiveData.setValue(1);
 
-                }
-                else{
+                } else {
                     loginResponseLiveData.setValue(-1);
                     ApiHelper.showToast("Username/Password is incorrect");
                 }
-
-
 
             }
 
@@ -63,11 +61,29 @@ public class UserAPI {
             @Override
             public void onFailure(Call<LoginResponse> call, Throwable t) {
                 ApiHelper.showToast("Failed to connect to the server");
-                Log.e("LoginFailure", "Failure: " + t.getMessage());            }
+                Log.e("LoginFailure", "Failure: " + t.getMessage());
+            }
         });
+    }
 
+    public void register(RegisterRequest registerRequest, MutableLiveData<Integer> signUpResponseLiveData) {
+        Call<Void> call = webServiceAPI.register(registerRequest);
+        call.enqueue(new Callback<Void>() {
+            @Override
+            public void onResponse(Call<Void> call, Response<Void> response) {
+                if (response.isSuccessful()) {
+                    signUpResponseLiveData.setValue(1); // Success
+                } else {
+                    ApiHelper.showToast("There was an error with your registration.\n" +
+                            "Please make sure all fields are correct and try again.");
+                    signUpResponseLiveData.setValue(-1); // Failure
+                }
+            }
 
-
-
+            @Override
+            public void onFailure(Call<Void> call, Throwable t) {
+                ApiHelper.showToast("Failed to connect to the server");
+            }
+        });
     }
 }

@@ -2,18 +2,11 @@ package com.example.netflix_android.WebService;
 
 import com.example.netflix_android.Entities.LoginResponse;
 import com.example.netflix_android.Entities.User;
-import com.example.netflix_android.requests_and_responses.requests.RegisterRequest;
-
-import java.util.List;
+import com.example.netflix_android.requests_and_responses.RegisterRequest;
 
 import retrofit2.Call;
 import retrofit2.http.Body;
-import retrofit2.http.DELETE;
-import retrofit2.http.GET;
-import retrofit2.http.Header;
-import retrofit2.http.PATCH;
 import retrofit2.http.POST;
-import retrofit2.http.Path;
 
 
 public interface UserWebService {
@@ -23,6 +16,6 @@ public interface UserWebService {
     Call<LoginResponse> login(@Body User userDetails);
 
     @POST("users")
-    Call<RegisterResponse> register(@Body RegisterRequest registerRequest);
+    Call<Void> register(@Body RegisterRequest registerRequest);
 
 }

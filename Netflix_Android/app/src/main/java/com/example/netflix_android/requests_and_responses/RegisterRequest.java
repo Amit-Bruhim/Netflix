@@ -1,4 +1,4 @@
-package com.example.netflix_android.requests_and_responses.requests;
+package com.example.netflix_android.requests_and_responses;
 
 public class RegisterRequest {
     private String name;
@@ -13,6 +13,13 @@ public class RegisterRequest {
         this.password = password;
         this.confirmPassword = confirmPassword;
         this.photo = photo;
+    }
+
+    public RegisterRequest(String name, String username, String password, String confirmPassword) {
+        this.name = name;
+        this.username = username;
+        this.password = password;
+        this.confirmPassword = confirmPassword;
     }
 
     public String getName() {
