@@ -14,6 +14,7 @@ import com.example.netflix_android.requests_and_responses.RegisterRequest;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
+import java.io.IOException;
 import java.util.List;
 
 import retrofit2.Callback;
@@ -74,6 +75,12 @@ public class UserAPI {
                 if (response.isSuccessful()) {
                     signUpResponseLiveData.setValue(1); // Success
                 } else {
+                    try {
+                        String errorBody = response.errorBody().string(); // Extract the error message
+                        Log.e("SignUpError", "Error message: " + errorBody); // Log the actual error message
+                    } catch (IOException e) {
+                        Log.e("SignUpError", "Error reading error body: " + e.getMessage());
+                    }
                     ApiHelper.showToast("There was an error with your registration.\n" +
                             "Please make sure all fields are correct and try again.");
                     signUpResponseLiveData.setValue(-1); // Failure
