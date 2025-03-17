@@ -46,10 +46,10 @@ public class SignUpForm extends AppCompatActivity {
 
         btnSignUp.setOnClickListener(v -> {
             RegisterRequest registerRequest = new RegisterRequest(
+                    binding.editText8.getText().toString(),
                     binding.editText2.getText().toString(),
                     binding.editText4.getText().toString(),
-                    binding.editText6.getText().toString(),
-                    binding.editText8.getText().toString()
+                    binding.editText6.getText().toString()
             );
             signUpViewModel.register(registerRequest);
         });
