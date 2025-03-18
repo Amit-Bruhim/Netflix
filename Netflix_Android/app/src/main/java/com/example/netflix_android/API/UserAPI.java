@@ -35,6 +35,27 @@ public class UserAPI {
         webServiceAPI = retrofit.create(UserWebService.class);
     }
 
+    public void getUserDetails(String userID){
+        Call<User> call = webServiceAPI.getUserDetails(userID, GlobalVars.getTokenHeader());
+        call.enqueue(new Callback<User>() {
+            @Override
+            public void onResponse(Call<User> call, Response<User> response) {
+                if (response.isSuccessful()) {
+                    User user = response.body();
+                    GlobalVars.setCurrentUser(user);
+                    Log.d("UserAPI", "User details retrieved successfully");
+                } else {
+                    Log.e("UserAPI", "Failed to retrieve user details");
+                }
+            }
+
+            @Override
+            public void onFailure(Call<User> call, Throwable t) {
+                Log.e("UserAPI", "Failed to connect to get user details: " + t.getMessage());
+            }
+        });
+    }
+
     public void login(User userDetails, MutableLiveData<Integer> loginResponseLiveData) {
 
         // call the nodejs func "Create_Token"
@@ -47,7 +68,7 @@ public class UserAPI {
                     LoginResponse resBody = response.body();
                     GlobalVars.setIsAdmin(resBody.getAdmin());
                     GlobalVars.setToken(resBody.getToken());
-                    GlobalVars.setCurrentUser(userDetails);
+                    getUserDetails(resBody.getUserId());
                     Log.d("GlobalVars", "Token1: " + GlobalVars.getTokenHeader());
                     GlobalVars.setCurrentUserId(resBody.getUserId());
                     loginResponseLiveData.setValue(1);

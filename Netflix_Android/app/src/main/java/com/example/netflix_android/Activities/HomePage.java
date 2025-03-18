@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.netflix_android.Entities.HomePageMovieByCat;
 import com.example.netflix_android.Entities.MovieDetailCat;
+import com.example.netflix_android.GlobalVars;
 import com.example.netflix_android.R;
 import com.example.netflix_android.ViewModels.HomePageMovieByCatViewModel;
 import com.example.netflix_android.adapters.CategoryAdapter;
@@ -66,5 +67,6 @@ public class HomePage extends AppCompatActivity {
 
 
         viewModel.fetchMoviesByCategory();
+        Log.d("GlobalVars", "User: " +(GlobalVars.getCurrentUser()));
     }
 }

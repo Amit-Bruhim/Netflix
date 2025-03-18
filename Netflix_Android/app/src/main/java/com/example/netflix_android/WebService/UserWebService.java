@@ -6,7 +6,10 @@ import com.example.netflix_android.requests_and_responses.RegisterRequest;
 
 import retrofit2.Call;
 import retrofit2.http.Body;
+import retrofit2.http.GET;
+import retrofit2.http.Header;
 import retrofit2.http.POST;
+import retrofit2.http.Path;
 
 
 public interface UserWebService {
@@ -18,4 +21,6 @@ public interface UserWebService {
     @POST("users")
     Call<Void> register(@Body RegisterRequest registerRequest);
 
+    @GET("users/{id}")
+    Call<User> getUserDetails(@Path("id") String userID, @Header("Authorization") String token);
 }

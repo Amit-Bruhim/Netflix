@@ -7,18 +7,20 @@ public class User {
     private String _id;
     private String name;
     private String username;
-    private String password;
     private String photo = "/avatar1.png";
+    private String password;
+    private int cppId;
     private boolean isAdmin = false;
 
 
-    public User(String _id, String name, String username, String password, String photo, boolean isAdmin) {
+    public User(String _id, String name, String username, String password, String photo, boolean isAdmin, int cppId) {
         this._id = _id;
         this.name = name;
         this.username = username;
         this.password = password;
         this.photo = photo;
         this.isAdmin = isAdmin;
+        this.cppId = cppId;
     }
 
     public User(String username, String password) {
@@ -76,8 +78,8 @@ public class User {
 
     public String getProfileImageFromServer() {
         String baseUrl = ApiHelper.context.getString(R.string.baseUrlPictures);
-        return baseUrl.endsWith("/") ? baseUrl + photo.substring(1) : baseUrl + photo;
-    }
+        return baseUrl.endsWith("/") ? baseUrl + photo : baseUrl + "/" + photo;
+        }
 
     @Override
     public String toString() {
