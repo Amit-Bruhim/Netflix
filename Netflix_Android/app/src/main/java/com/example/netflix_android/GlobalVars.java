@@ -3,12 +3,22 @@ package com.example.netflix_android;
 import android.content.Context;
 import android.content.Intent;
 
+import com.example.netflix_android.Entities.User;
+
 public class GlobalVars {
     // our global vars
     private static String currentUserId;
+    private static User currentUser;
     private static String token;
     private static boolean isAdmin;
     private static GlobalVars instance;
+
+    public static User getCurrentUser() {
+        return currentUser;
+    }
+    public static void setCurrentUser(User user)  {
+        currentUser = user;
+    }
 
     public static void setToken(String newToken) {
         token = newToken;

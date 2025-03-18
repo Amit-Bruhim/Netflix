@@ -47,6 +47,7 @@ public class UserAPI {
                     LoginResponse resBody = response.body();
                     GlobalVars.setIsAdmin(resBody.getAdmin());
                     GlobalVars.setToken(resBody.getToken());
+                    GlobalVars.setCurrentUser(userDetails);
                     Log.d("GlobalVars", "Token1: " + GlobalVars.getTokenHeader());
                     GlobalVars.setCurrentUserId(resBody.getUserId());
                     loginResponseLiveData.setValue(1);
@@ -73,6 +74,8 @@ public class UserAPI {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
                 if (response.isSuccessful()) {
+                    ApiHelper.showToast("Welcome to Netflix!");
+
                     signUpResponseLiveData.setValue(1); // Success
                 } else {
                     try {
