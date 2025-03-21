@@ -6,7 +6,7 @@ if (process.env.NODE_ENV !== "docker") {
 }
 
 const Create_Token = (data) => {
-    const token = jwt.sign(data, process.env.SECRET_KEY, { expiresIn: '1h' })
+    const token = jwt.sign(data, process.env.SECRET_KEY, { expiresIn: '5h' })
     return token
 }
 

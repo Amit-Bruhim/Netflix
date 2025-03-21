@@ -18,8 +18,7 @@
             android:id="@+id/movieImage"
             android:layout_width="35dp"
             android:layout_height="35dp"
-            android:scaleType="centerCrop"
-            android:src="@drawable/the_dictator" />
+            android:scaleType="centerCrop" />
 
 
     <Button

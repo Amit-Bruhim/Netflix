@@ -67,7 +67,10 @@ public class main_menu_fragment extends Fragment {
             PopupMenu popupMenu = new PopupMenu(getContext(), view);
             MenuInflater inflater = popupMenu.getMenuInflater();
             popupMenu.getMenu().add("categories");
-            popupMenu.getMenu().add("admin???");
+            if(GlobalVars.getCurrentUser().isAdmin()){
+                popupMenu.getMenu().add("manage movies");
+                popupMenu.getMenu().add("manage categories");
+            }
             popupMenu.getMenu().add("logout");
 
             popupMenu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
