@@ -17,6 +17,7 @@ import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
 
+import com.example.netflix_android.Activities.ChooseCategory;
 import com.example.netflix_android.Activities.SearchPage;
 import com.example.netflix_android.GlobalVars;
 import com.example.netflix_android.ImageLoaderTask;
@@ -98,7 +99,13 @@ public class main_menu_fragment extends Fragment {
             popupMenu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
                 @Override
                 public boolean onMenuItemClick(MenuItem item) {
-                    return true;
+                    if (item.getTitle().equals("categories")) {
+                        Intent intent = new Intent(getContext(), ChooseCategory.class);
+                        startActivity(intent);
+                        return true;
+                    }
+
+                    return false;
                 }
             });
 
