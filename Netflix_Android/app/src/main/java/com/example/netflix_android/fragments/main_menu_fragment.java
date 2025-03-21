@@ -1,5 +1,6 @@
 package com.example.netflix_android.fragments;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -8,6 +9,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.PopupMenu;
@@ -15,6 +17,7 @@ import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
 
+import com.example.netflix_android.Activities.SearchPage;
 import com.example.netflix_android.GlobalVars;
 import com.example.netflix_android.ImageLoaderTask;
 import com.example.netflix_android.R;
@@ -24,8 +27,11 @@ public class main_menu_fragment extends Fragment {
 
     private Button themeToggleBtn;
     private Button searchBtn;
+    private Button confirmSearchBtn;
+    private EditText searchEditText;
     private ImageButton menuBtn;
     private ImageView userProfileImage;
+    private boolean isSearchLayoutVisible = false;
 
     public main_menu_fragment() {
 
@@ -43,14 +49,30 @@ public class main_menu_fragment extends Fragment {
         new ImageLoaderTask(userProfileImage).execute(userProfileImageUrl);
         themeToggleBtn = rootView.findViewById(R.id.themeToggleBtn);
         searchBtn = rootView.findViewById(R.id.searchBtn);
+        confirmSearchBtn = rootView.findViewById(R.id.confirmSearchBtn);
         ImageButton menuBtn = rootView.findViewById(R.id.menuButton);
-
+        searchEditText = rootView.findViewById(R.id.searchEditText);
+        View searchLayout = rootView.findViewById(R.id.searchLayout);
 
         themeToggleBtn.setOnClickListener(v -> {
 
         });
 
+        confirmSearchBtn.setOnClickListener(v -> {
+            String query = searchEditText.getText().toString();
+
+            Intent intent = new Intent(getContext(), SearchPage.class);
+            intent.putExtra("query", query);
+            startActivity(intent);
+        });
+
         searchBtn.setOnClickListener(v -> {
+            if (isSearchLayoutVisible) {
+                searchLayout.setVisibility(View.GONE);
+            } else {
+                searchLayout.setVisibility(View.VISIBLE);
+            }
+            isSearchLayoutVisible = !isSearchLayoutVisible;
 
         });
 
