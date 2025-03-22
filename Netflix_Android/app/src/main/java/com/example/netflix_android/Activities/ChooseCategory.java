@@ -41,7 +41,9 @@ public class ChooseCategory extends AppCompatActivity {
                     button.setOnClickListener(view -> {
                         // Create an intent to navigate to a new activity
                         Intent intent = new Intent(ChooseCategory.this, CategoryDetail.class);
-                        intent.putExtra("CATEGORY_NAME", category.getName()); // Pass category name
+                        intent.putExtra("CATEGORY_ID", category.get_id()); // Pass category name
+                        Log.d("CategoryClick", "Selected category ID: " + category.get_id());
+
                         startActivity(intent);
                     });
 

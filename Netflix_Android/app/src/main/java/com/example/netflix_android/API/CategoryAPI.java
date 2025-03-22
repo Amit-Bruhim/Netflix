@@ -5,6 +5,7 @@ import android.util.Log;
 import androidx.lifecycle.MutableLiveData;
 
 import com.example.netflix_android.Entities.Category;
+import com.example.netflix_android.Entities.HomePageMovieByCat;
 import com.example.netflix_android.GlobalVars;
 import com.example.netflix_android.WebService.ApiHelper;
 import com.example.netflix_android.WebService.CategoryWebService;
@@ -25,6 +26,26 @@ public class CategoryAPI {
         retrofit = ApiHelper.getRetrofit();
         categoryWebServiceAPI = retrofit.create(CategoryWebService.class);
     }
+
+    public void fetchMoviesByCategory(String categoryId, MutableLiveData<HomePageMovieByCat> categoryLiveData) {
+        String token = GlobalVars.getTokenHeader();
+        Call<HomePageMovieByCat> call = categoryWebServiceAPI.getMoviesByCategory(categoryId, token);
+
+        call.enqueue(new Callback<HomePageMovieByCat>() {
+            @Override
+            public void onResponse(Call<HomePageMovieByCat> call, Response<HomePageMovieByCat> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    categoryLiveData.setValue(response.body());
+                }
+            }
+
+            @Override
+            public void onFailure(Call<HomePageMovieByCat> call, Throwable t) {
+                Log.e("API_ERROR", "Failed to fetch category movies", t);
+            }
+        });
+    }
+
 
     public void fetchCategories(MutableLiveData<List<Category>> categoriesListLiveData){
         String token = GlobalVars.getTokenHeader();
