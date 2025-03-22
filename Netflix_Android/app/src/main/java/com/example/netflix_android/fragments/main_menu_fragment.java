@@ -45,7 +45,10 @@ public class main_menu_fragment extends Fragment {
         View rootView = inflater.inflate(R.layout.fragment_main_menu, container, false);
 
         userProfileImage = rootView.findViewById(R.id.movieImage);
-        String userProfileImageUrl = GlobalVars.getCurrentUser().getProfileImageFromServer();
+        String userProfileImageUrl = "avatar1";
+        if(GlobalVars.getCurrentUser() != null && GlobalVars.getCurrentUser().getProfileImageFromServer() != null) {
+            userProfileImageUrl = GlobalVars.getCurrentUser().getProfileImageFromServer();
+        }
         Log.d("UserProfileImage", "Image URL: " + userProfileImageUrl);
         new ImageLoaderTask(userProfileImage).execute(userProfileImageUrl);
         themeToggleBtn = rootView.findViewById(R.id.themeToggleBtn);
