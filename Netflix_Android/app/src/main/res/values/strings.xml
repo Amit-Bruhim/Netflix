@@ -11,8 +11,8 @@
     <string name="signup_text3">Confirm Password:</string>
     <string name="signup_text4">Display Name:</string>
     <string name="signup_text5">Pick image</string>
-    <string name="baseUrlApi">http://192.168.1.197/api/</string>
-    <string name="baseUrlDisplay">http://192.168.1.197/display/</string>
-    <string name="baseUrlPictures">http://192.168.1.197/pictures/</string>
+    <string name="baseUrlApi">http://10.0.2.2:5000/api/</string>
+    <string name="baseUrlDisplay">http://10.0.2.2:5000/display/</string>
+    <string name="baseUrlPictures">http://10.0.2.2:5000/pictures/</string>
 </resources>
 

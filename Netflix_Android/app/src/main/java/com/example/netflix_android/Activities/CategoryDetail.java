@@ -13,6 +13,8 @@ import com.example.netflix_android.adapters.MovieAdapter;
 import com.example.netflix_android.databinding.ActivityCategoryDetailBinding;
 import com.example.netflix_android.Entities.HomePageMovieByCat;
 
+import java.util.ArrayList;
+
 public class CategoryDetail extends AppCompatActivity {
     private ActivityCategoryDetailBinding binding;
     private CategoryDetailViewModel viewModel;
@@ -33,7 +35,7 @@ public class CategoryDetail extends AppCompatActivity {
             return;
         }
 
-        movieAdapter = new MovieAdapter(this, null);
+        movieAdapter = new MovieAdapter(this, new ArrayList<>());
         binding.recyclerView.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
         binding.recyclerView.setAdapter(movieAdapter);
 

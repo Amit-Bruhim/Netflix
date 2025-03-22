@@ -29,18 +29,18 @@ public class CategoryAPI {
 
     public void fetchMoviesByCategory(String categoryId, MutableLiveData<HomePageMovieByCat> categoryLiveData) {
         String token = GlobalVars.getTokenHeader();
-        Call<HomePageMovieByCat> call = categoryWebServiceAPI.getMoviesByCategory(categoryId, token);
+        Call<List<HomePageMovieByCat>> call = categoryWebServiceAPI.getMoviesByCategory(categoryId, token);
 
-        call.enqueue(new Callback<HomePageMovieByCat>() {
+        call.enqueue(new Callback<List<HomePageMovieByCat>>() {
             @Override
-            public void onResponse(Call<HomePageMovieByCat> call, Response<HomePageMovieByCat> response) {
+            public void onResponse(Call<List<HomePageMovieByCat>> call, Response<List<HomePageMovieByCat>> response) {
                 if (response.isSuccessful() && response.body() != null) {
                     categoryLiveData.setValue(response.body());
                 }
             }
 
             @Override
-            public void onFailure(Call<HomePageMovieByCat> call, Throwable t) {
+            public void onFailure(Call<List<HomePageMovieByCat>> call, Throwable t) {
                 Log.e("API_ERROR", "Failed to fetch category movies", t);
             }
         });

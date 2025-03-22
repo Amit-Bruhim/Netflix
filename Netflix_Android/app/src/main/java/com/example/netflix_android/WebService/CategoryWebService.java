@@ -14,7 +14,7 @@ public interface CategoryWebService {
     @GET("categories")
     Call<List<Category>> getCategories(@Header("Authorization") String authorization);
 
-    @GET("categories/{id}")
-    Call<HomePageMovieByCat> getMoviesByCategory(@Path("id") String categoryId, @Header("Authorization") String authorization);
+    @GET("api/movies/search/{query}")
+    Call<List<HomePageMovieByCat>> getMoviesByCategory(@Path("query") String query, @Header("Authorization") String authorization);
 
 }
