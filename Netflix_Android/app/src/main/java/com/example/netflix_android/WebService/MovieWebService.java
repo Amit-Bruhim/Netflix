@@ -1,0 +1,21 @@
+package com.example.netflix_android.WebService;
+
+import com.example.netflix_android.Entities.HomePageMovieByCat;
+import com.example.netflix_android.Entities.MovieDetailCat;
+
+import java.util.List;
+
+import retrofit2.Call;
+import retrofit2.http.GET;
+import retrofit2.http.Header;
+import retrofit2.http.Path;
+
+public interface MovieWebService {
+    @GET("movies")
+    Call<List<HomePageMovieByCat>> getMoviesByCategory(@Header("Authorization") String authorization,
+                                                       @Header("user") String userId);
+
+    @GET("movies/search/{query}")
+    Call<List<MovieDetailCat>> getMoviesByQuery(@Path("query") String query, @Header("Authorization") String authorization);
+
+}

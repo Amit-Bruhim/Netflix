@@ -1,21 +1,26 @@
 package com.example.netflix_android.Entities;
 
+import com.example.netflix_android.R;
+import com.example.netflix_android.WebService.ApiHelper;
+
 public class User {
     private String _id;
     private String name;
     private String username;
+    private String photo = "/avatar1.png";
     private String password;
-    private String photo = "/users_photos/avatar1.png";
+    private int cppId;
     private boolean isAdmin = false;
 
 
-    public User(String _id, String name, String username, String password, String photo, boolean isAdmin) {
+    public User(String _id, String name, String username, String password, String photo, boolean isAdmin, int cppId) {
         this._id = _id;
         this.name = name;
         this.username = username;
         this.password = password;
         this.photo = photo;
         this.isAdmin = isAdmin;
+        this.cppId = cppId;
     }
 
     public User(String username, String password) {
@@ -70,6 +75,11 @@ public class User {
     public void setAdmin(boolean admin) {
         isAdmin = admin;
     }
+
+    public String getProfileImageFromServer() {
+        String baseUrl = ApiHelper.context.getString(R.string.baseUrlPictures);
+        return baseUrl.endsWith("/") ? baseUrl + photo : baseUrl + "/" + photo;
+        }
 
     @Override
     public String toString() {

@@ -32,6 +32,7 @@ const Get_Category_By_Id = async (id) => {
     const existing_category = await category.findById(id);
     if (!existing_category)
         throw new Error("category not found")
+    console.log(existing_category);
     return existing_category;
 
 };

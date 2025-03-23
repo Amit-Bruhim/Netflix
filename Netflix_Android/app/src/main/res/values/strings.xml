@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Netflix_Android</string>
+    <string name="app_name">Netflix</string>
     <string name="Login_Header1">Movies, TV shows, and more - Unlimited!</string>
     <string name="Login_Header2">Have an account? Click below to sign in.</string>
     <string name="log_in">Log In</string>
@@ -10,6 +10,9 @@
     <string name="signup_text2">Password:</string>
     <string name="signup_text3">Confirm Password:</string>
     <string name="signup_text4">Display Name:</string>
-    <string name="signup_text5">Photo:</string>
+    <string name="signup_text5">Pick image</string>
     <string name="baseUrlApi">http://10.0.2.2:5000/api/</string>
+    <string name="baseUrlDisplay">http://10.0.2.2:5000/display/</string>
+    <string name="baseUrlPictures">http://10.0.2.2:5000/pictures/</string>
 </resources>
+

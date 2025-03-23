@@ -129,24 +129,16 @@
             app:layout_constraintTop_toBottomOf="@+id/editText7"
             android:importantForAccessibility="no" />
 
-        <TextView
-            android:id="@+id/editText9"
-            style="@style/FormHeaders"
-            android:layout_marginTop="10dp"
-            android:text="@string/signup_text5"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.49"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/editText8" />
-
-        <EditText
-            android:id="@+id/editText10"
+        <Button
+            android:id="@+id/pick_image"
             android:required="true"
             style="@style/FormTextBox"
-            android:layout_marginTop="8dp"
+            android:text="@string/signup_text5"
+            android:background="@drawable/round_button"
+            android:layout_marginTop="20dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/editText9"
+            app:layout_constraintTop_toBottomOf="@+id/editText8"
             android:importantForAccessibility="no" />
 
         <Button
@@ -158,7 +150,7 @@
             android:textColor="@color/white"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/editText10" />
+            app:layout_constraintTop_toBottomOf="@+id/pick_image" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,13 +1,14 @@
 package com.example.netflix_android.Entities;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class HomePageMovieByCat {
 
     private String cat_name;
-    private ArrayList<Movie> movies;
+    private List<MovieDetailCat> movies;
 
-    public HomePageMovieByCat(String cat_name, ArrayList<Movie> movies) {
+    public HomePageMovieByCat(String cat_name, List<MovieDetailCat> movies) {
         this.cat_name = cat_name;
         this.movies = movies;
     }
@@ -20,11 +21,11 @@ public class HomePageMovieByCat {
         this.cat_name = cat_name;
     }
 
-    public ArrayList<Movie> getMovies() {
+    public List<MovieDetailCat> getMovies() {
         return movies;
     }
 
-    public void setMovies(ArrayList<Movie> movies) {
+    public void setMovies(ArrayList<MovieDetailCat> movies) {
         this.movies = movies;
     }
 

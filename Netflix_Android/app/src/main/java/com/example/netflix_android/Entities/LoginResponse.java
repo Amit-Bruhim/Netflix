@@ -1,8 +1,11 @@
 package com.example.netflix_android.Entities;
 
+import com.google.gson.annotations.SerializedName;
+
 public class LoginResponse {
 
     public String token;
+    @SerializedName("userID")
     public String userId;
     public boolean isAdmin;
 

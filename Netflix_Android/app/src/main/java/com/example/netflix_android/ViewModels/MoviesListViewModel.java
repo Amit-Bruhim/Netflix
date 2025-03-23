@@ -1,0 +1,28 @@
+package com.example.netflix_android.ViewModels;
+
+import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.ViewModel;
+
+import com.example.netflix_android.API.MovieAPI;
+import com.example.netflix_android.Entities.MovieDetailCat;
+
+import java.util.List;
+
+public class MoviesListViewModel extends ViewModel {
+    private MutableLiveData<List<MovieDetailCat>> moviesListLiveData = new MutableLiveData<>();
+    private MovieAPI movieAPI;
+
+    public MoviesListViewModel() {
+        movieAPI = new MovieAPI();
+        moviesListLiveData = new MutableLiveData<>();
+    }
+
+    public MutableLiveData<List<MovieDetailCat>> getMoviesListLiveData() {
+        return moviesListLiveData;
+    }
+
+    public void fetchMoviesByQuery(String query) {
+        movieAPI.fetchMoviesByQuery(query, moviesListLiveData);
+    }
+
+}
