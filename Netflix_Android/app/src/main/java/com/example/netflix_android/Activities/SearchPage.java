@@ -34,8 +34,10 @@ public class SearchPage extends AppCompatActivity {
         }
 
         movieAdapter = new MovieAdapter(this, new ArrayList<>());
-        binding.recyclerView.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
+        binding.recyclerView.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false));
         binding.recyclerView.setAdapter(movieAdapter);
+        binding.categoryTitle.setText("Search results for: " + query);
+
 
         viewModel.fetchMoviesByQuery(query);
 
