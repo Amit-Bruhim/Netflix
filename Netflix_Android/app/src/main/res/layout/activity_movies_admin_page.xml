@@ -5,6 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".Activities.AdminPage">
+    android:background="@android:color/holo_red_dark"
+    tools:context=".Activities.MoviesAdminPage">
 
 </androidx.constraintlayout.widget.ConstraintLayout>

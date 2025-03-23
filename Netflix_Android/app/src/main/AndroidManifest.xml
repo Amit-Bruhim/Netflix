@@ -36,7 +36,11 @@
             android:exported="true" />
 
         <activity
-            android:name=".Activities.AdminPage"
+            android:name=".Activities.CategoriesAdminPage"
+            android:exported="true" />
+
+        <activity
+            android:name=".Activities.MoviesAdminPage"
             android:exported="true" />
 
         <activity

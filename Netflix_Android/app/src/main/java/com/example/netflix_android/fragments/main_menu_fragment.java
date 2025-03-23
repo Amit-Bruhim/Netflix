@@ -16,7 +16,11 @@ import android.widget.PopupMenu;
 
 import androidx.fragment.app.Fragment;
 
+import com.example.netflix_android.Activities.CategoriesAdminPage;
 import com.example.netflix_android.Activities.ChooseCategory;
+import com.example.netflix_android.Activities.HomePage;
+import com.example.netflix_android.Activities.MainActivity;
+import com.example.netflix_android.Activities.MoviesAdminPage;
 import com.example.netflix_android.Activities.SearchPage;
 import com.example.netflix_android.GlobalVars;
 import com.example.netflix_android.ImageLoaderTask;
@@ -91,6 +95,7 @@ public class main_menu_fragment extends Fragment {
         private void showPopupMenu(View view) {
             PopupMenu popupMenu = new PopupMenu(getContext(), view);
             MenuInflater inflater = popupMenu.getMenuInflater();
+            popupMenu.getMenu().add("Home");
             popupMenu.getMenu().add("categories");
             if(GlobalVars.getCurrentUser().isAdmin()){
                 popupMenu.getMenu().add("manage movies");
@@ -105,8 +110,27 @@ public class main_menu_fragment extends Fragment {
                         Intent intent = new Intent(getContext(), ChooseCategory.class);
                         startActivity(intent);
                         return true;
+                    } else if (item.getTitle().equals("logout")) {
+                        GlobalVars.Logout();
+                        Intent intent = new Intent(getContext(), MainActivity.class);
+                        startActivity(intent);
+                        return true;
                     }
-
+                    else if (item.getTitle().equals("manage movies")) {
+                        Intent intent = new Intent(getContext(), MoviesAdminPage.class);
+                        startActivity(intent);
+                        return true;
+                    }
+                    else if (item.getTitle().equals("manage categories")) {
+                        Intent intent = new Intent(getContext(), CategoriesAdminPage.class);
+                        startActivity(intent);
+                        return true;
+                    }
+                    else if (item.getTitle().equals("Home")) {
+                        Intent intent = new Intent(getContext(), HomePage.class);
+                        startActivity(intent);
+                        return true;
+                    }
                     return false;
                 }
             });

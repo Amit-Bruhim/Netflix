@@ -59,11 +59,6 @@ public class GlobalVars {
         instance.token = null;
         instance.currentUserId = null;
         instance.isAdmin = false;
-        // log out syntax - need to add
-//        Context context = ContextApplication.context;
-//        Intent intent = new Intent(context, SignIn.class);
-//        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
-//        context.startActivity(intent);
     }
 
 }
