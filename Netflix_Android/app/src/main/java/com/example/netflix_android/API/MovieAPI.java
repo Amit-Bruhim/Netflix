@@ -3,6 +3,7 @@ package com.example.netflix_android.API;
 import android.util.Log;
 
 import com.example.netflix_android.Entities.HomePageMovieByCat;
+import com.example.netflix_android.Entities.MovieDetailCat;
 import com.example.netflix_android.GlobalVars;
 import com.example.netflix_android.WebService.ApiHelper;
 import com.example.netflix_android.WebService.MovieWebService;
@@ -22,6 +23,24 @@ public class MovieAPI {
     public MovieAPI() {
         retrofit = ApiHelper.getRetrofit();
         movieWebServiceAPI = retrofit.create(MovieWebService.class);
+    }
+
+    public void fetchMoviesByQuery(String query, MutableLiveData<List<MovieDetailCat>> moviesListLiveData) {
+        String token = GlobalVars.getTokenHeader();
+        Call<List<MovieDetailCat>> call = movieWebServiceAPI.getMoviesByQuery(query, token);
+        call.enqueue(new Callback<List<MovieDetailCat>>() {
+            @Override
+            public void onResponse(Call<List<MovieDetailCat>> call, Response<List<MovieDetailCat>> response) {
+                if (response.isSuccessful()) {
+                    moviesListLiveData.setValue(response.body());
+                }
+            }
+
+            @Override
+            public void onFailure(Call<List<MovieDetailCat>> call, Throwable t) {
+                Log.e("fetch movies failed!!!", "Failure: " + t.getMessage());
+            }
+        });
     }
 
     public void fetchMoviesByCategory(MutableLiveData<List<HomePageMovieByCat>> moviesListLiveData) {

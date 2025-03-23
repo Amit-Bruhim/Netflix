@@ -4,23 +4,45 @@ import android.os.Bundle;
 import android.util.Log;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.example.netflix_android.ViewModels.MoviesListViewModel;
+import com.example.netflix_android.adapters.MovieAdapter;
 import com.example.netflix_android.databinding.ActivitySearchPageBinding;
 
-public class SearchPage extends AppCompatActivity {
+import java.util.ArrayList;
 
-    // create binding variable
+public class SearchPage extends AppCompatActivity {
     private ActivitySearchPageBinding binding;
+    private MoviesListViewModel viewModel;
+    private  MovieAdapter movieAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // Initialize the binding
         binding = ActivitySearchPageBinding.inflate(getLayoutInflater());
-        // load the views in the layout, binding.getRoot() returns the activity layout
         setContentView(binding.getRoot());
 
+        viewModel = new ViewModelProvider(this).get(MoviesListViewModel.class);
+
         String query = getIntent().getStringExtra("query");
-        Log.d("SearchQuery", "Query received: " + query);
+        if (query == null) {
+            Log.e("query", "Query is missing");
+            finish();
+            return;
+        }
+
+        movieAdapter = new MovieAdapter(this, new ArrayList<>());
+        binding.recyclerView.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
+        binding.recyclerView.setAdapter(movieAdapter);
+
+        viewModel.fetchMoviesByQuery(query);
+
+        viewModel.getMoviesListLiveData().observe(this, list -> {
+            if (list != null) {
+                movieAdapter.setData(list);
+            }
+        });
     }
 }

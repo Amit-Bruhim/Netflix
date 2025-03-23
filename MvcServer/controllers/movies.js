@@ -135,6 +135,7 @@ const Search_Movies = async (req, res) => {
     try {
         // Call the service to fetch movies grouped by categories
         const movies_containing_query_val = await movie_service.Search_Movies(query_val);
+        console.log(movies_containing_query_val)
         return res.status(200).json(movies_containing_query_val); // Return the movies as JSON
     } catch (error) {
         return res.sendStatus(404); // Not Found

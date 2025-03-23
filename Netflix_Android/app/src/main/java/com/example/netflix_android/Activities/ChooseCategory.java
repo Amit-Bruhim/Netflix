@@ -3,7 +3,6 @@ package com.example.netflix_android.Activities;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
-import android.widget.LinearLayout;
 import android.content.Intent;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -40,10 +39,8 @@ public class ChooseCategory extends AppCompatActivity {
                     // Set up a click listener for each button
                     button.setOnClickListener(view -> {
                         // Create an intent to navigate to a new activity
-                        Intent intent = new Intent(ChooseCategory.this, CategoryDetail.class);
-                        intent.putExtra("CATEGORY_ID", category.get_id()); // Pass category name
-                        Log.d("CategoryClick", "Selected category ID: " + category.get_id());
-
+                        Intent intent = new Intent(ChooseCategory.this, SearchPage.class);
+                        intent.putExtra("query", category.getName()); // Pass category name
                         startActivity(intent);
                     });
 

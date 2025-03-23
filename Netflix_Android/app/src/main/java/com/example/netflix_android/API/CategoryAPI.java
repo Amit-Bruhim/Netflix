@@ -27,25 +27,6 @@ public class CategoryAPI {
         categoryWebServiceAPI = retrofit.create(CategoryWebService.class);
     }
 
-    public void fetchMoviesByCategory(String categoryId, MutableLiveData<HomePageMovieByCat> categoryLiveData) {
-        String token = GlobalVars.getTokenHeader();
-        Call<List<HomePageMovieByCat>> call = categoryWebServiceAPI.getMoviesByCategory(categoryId, token);
-
-        call.enqueue(new Callback<List<HomePageMovieByCat>>() {
-            @Override
-            public void onResponse(Call<List<HomePageMovieByCat>> call, Response<List<HomePageMovieByCat>> response) {
-                if (response.isSuccessful() && response.body() != null) {
-                    categoryLiveData.setValue(response.body());
-                }
-            }
-
-            @Override
-            public void onFailure(Call<List<HomePageMovieByCat>> call, Throwable t) {
-                Log.e("API_ERROR", "Failed to fetch category movies", t);
-            }
-        });
-    }
-
 
     public void fetchCategories(MutableLiveData<List<Category>> categoriesListLiveData){
         String token = GlobalVars.getTokenHeader();
