@@ -10,6 +10,8 @@ ___
 - [Home page](#home-page)
 - [Signning page](#signning-page)
 - [Logging page](#logging-page)
+- [Main page](#main-page)
+- [Movie details page](#movie-details-page)
 <br>
 
 ### Home page:
@@ -42,7 +44,7 @@ All you need to do is fill your username and password and press the "Log In" but
 **Notes:**
 * Press the "Sign Up" button if you don't have an account yet.
 * You can return to the main page by pressing the 🔙 button.
-### Home page:
+### Main page:
 ---
 ![](photos/react/home_page.png)
 Congragulations! 🥳 you made it to the main page of the app.
@@ -53,5 +55,30 @@ First of all, if you already watched some movies 🎦 and you would like to watc
 ![](photos/react/home_page_keep_watching.png)
 In addition, we suggest you to take a look on our "promoted" categories 🎞️,  
 just scroll down ↕️ in order to watch them:
+![](photos/react/home_page_scroll.png)
+Furthermore, you can select specific category 🎭 by pressing on the "categories" button:
+![](photos/react/home_page_categories_btn.png)
+Who doesn't love to come home after a long day, turn off the light 💡 and enjoy a good movie?
+But... the screen is too bright!
+Don't worry, we have the solution 😎
+Just press on the ☀️ icon, and activate night mode:
+![](photos/react/home_page_sun.png)
+Want to find a specific movie or watch your favorite actor in play?  
+Use the search 🔍 bar easily:
+![](photos/react/home_page_search.png)
+Tired of watching movies 🥱 ? Want to log out or maybe edit the categories or movies (only if you are an admin 👨‍💼, of course)?  
+Press on your picture on the right top corner and discover more options:
+![](photos/react/home_page_photo.png)
+**Notes:**
+* Press any movie to start watching.
+* Scroll to the right ↔️ of the category to discover more movies.
+* Press enter to start a new search after typing what you search for.
+### Movie details page:
+---
+![](photos/react/home_page.png)
+
+
+
+
 
 
