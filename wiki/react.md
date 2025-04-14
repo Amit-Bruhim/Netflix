@@ -42,14 +42,14 @@ and a matching error message will apear, for example:
 ---
 ![](photos/react/log_in_page.png)
 This page is intended for registered users who wants to log in to the service.  
-All you need to do is fill your username and password and press the "Log In" button. 📽️
+All you need to do is fill your username and password and press the "Log In" button 📽️.  
 **Notes:**
 * Press the "Sign Up" button if you don't have an account yet.
 * You can return to the main page by pressing the 🔙 button.
 ### Main page:
 ---
 ![](photos/react/home_page.png)
-Congragulations! 🥳 you made it to the main page of the app.
+Congragulations! 🥳 you made it to the main page of the app.  
 Now, all you have to do is choose your favorite movie - and enjoy the show 🍿.   
 But, how to choose one of so many great movies ❓  
 Let me help 🦸
@@ -60,15 +60,16 @@ just scroll down ↕️ in order to watch them:
 ![](photos/react/home_page_scroll.png)
 Furthermore, you can select specific category 🎭 by pressing on the "categories" button:
 ![](photos/react/home_page_categories_btn.png)
-Who doesn't love to come home after a long day, turn off the light 💡 and enjoy a good movie?
-But... the screen is too bright!
-Don't worry, we have the solution 😎
+Who doesn't love to come home after a long day, turn off the light 💡 and enjoy a good movie?  
+But... the screen is too bright!  
+Don't worry, we have the solution 😎  
 Just press on the ☀️ icon, and activate night mode:
 ![](photos/react/home_page_sun.png)
 Want to find a specific movie or watch your favorite actor in play?  
 Use the search 🔍 bar easily:
 ![](photos/react/home_page_search.png)
-Tired of watching movies 🥱 ? Want to log out or maybe edit the categories or movies (only if you are an admin 👨‍💼, of course)?  
+Tired of watching movies 🥱 ?   
+Want to log out or maybe edit the categories or movies (only if you are an admin 👨‍💼, of course)?  
 Press on your picture on the right top corner and discover more options:
 ![](photos/react/home_page_photo.png)
 **Notes:**
@@ -79,34 +80,35 @@ Press on your picture on the right top corner and discover more options:
 ---
 ![](photos/react/movie_details_page.png)
 You will reach this page after clicking on specific movie 🎦.  
-Here, you can see the poster of the movie as well as reading all the inforamtion about it 📜:
-such as: actors, description etc..
+Here, you can see the poster of the movie as well as reading all the inforamtion about it 📜:  
+such as: actors, description etc..  
 Can't wait to start watching? just press on "Watch movie" and enjoy 🎬.  
 Want us to suggest a movie specially for you 🎞️?  
-Scroll down ↕️ and find movies that we belive you would like, based on the viewing preferences of users who have similar viewing patterns:
+Scroll down ↕️ and find movies that we belive you would like,  
+based on the viewing preferences of users who have similar viewing patterns:
 ![](photos/react/movie_details_page_recom.png)
 ### Search page:
 ---
 ![](photos/react/search_page.png)
-Looking for specific movie or an actor 👀? You got to the right place!
-Just press on the movie you desire and enjoy the show.
+Looking for specific movie or an actor 👀? You got to the right place!  
+Just press on the movie you desire and enjoy the show.  
 Didn't find what you looked for? Press on the "Back to home" 🏠 button on the right top corner and start over.
 ### Admin page:
 ---
 ![](photos/react/admin_page.png)
 Hi boss 🕴️!  
 If you got to this page, you are probably very important man,  
-Let me guide you exactly how to edit movies and categories:
-First, select what do you want to edit - categories to your left and movies to your right.
-After that, you need to choose if you want to add, change or delete the item.
-Let's examine some of the options:
+Let me guide you exactly how to edit movies and categories:  
+First, select what do you want to edit - categories to your left and movies to your right.  
+After that, you need to choose if you want to add, change or delete the item.  
+Let's examine some of the options:   
 Suppose we want to add a new category:
 ![](photos/react/admin_page_add_cat.png)
-Just select the category name and choose whether it promoted or not.
+Just select the category name and choose whether it promoted or not.  
 When finished, just press the "Add category" button.  
 If you chose to change an existing movie:
 ![](photos/react/admin_page_change_movie.png)
-Select the wanted movie, and change his details as you wish.
+Select the wanted movie, and change his details as you wish.  
 **Notes:**
 * Press on the "Back to home" 🏠 button on the right top corner in order to return to the main page.
 
