@@ -12,6 +12,8 @@ ___
 - [Logging page](#logging-page)
 - [Main page](#main-page)
 - [Movie details page](#movie-details-page)
+- [Search page](#search-page)
+- [Admin page](#admin-page)
 <br>
 
 ### Home page:
@@ -75,7 +77,41 @@ Press on your picture on the right top corner and discover more options:
 * Press enter to start a new search after typing what you search for.
 ### Movie details page:
 ---
-![](photos/react/home_page.png)
+![](photos/react/movie_details_page.png)
+You will reach this page after clicking on specific movie 🎦.  
+Here, you can see the poster of the movie as well as reading all the inforamtion about it 📜:
+such as: actors, description etc..
+Can't wait to start watching? just press on "Watch movie" and enjoy 🎬.  
+Want us to suggest a movie specially for you 🎞️?  
+Scroll down ↕️ and find movies that we belive you would like, based on the viewing preferences of users who have similar viewing patterns:
+![](photos/react/movie_details_page_recom.png)
+### Search page:
+---
+![](photos/react/search_page.png)
+Looking for specific movie or an actor 👀? You got to the right place!
+Just press on the movie you desire and enjoy the show.
+Didn't find what you looked for? Press on the "Back to home" 🏠 button on the right top corner and start over.
+### Admin page:
+---
+![](photos/react/admin_page.png)
+Hi boss 🕴️!  
+If you got to this page, you are probably very important man,  
+Let me guide you exactly how to edit movies and categories:
+First, select what do you want to edit - categories to your left and movies to your right.
+After that, you need to choose if you want to add, change or delete the item.
+Let's examine some of the options:
+Suppose we want to add a new category:
+![](photos/react/admin_page_add_cat.png)
+Just select the category name and choose whether it promoted or not.
+When finished, just press the "Add category" button.  
+If you chose to change an existing movie:
+![](photos/react/admin_page_change_movie.png)
+Select the wanted movie, and change his details as you wish.
+**Notes:**
+* Press on the "Back to home" 🏠 button on the right top corner in order to return to the main page.
+
+
+
 
 
 
