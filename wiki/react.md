@@ -49,3 +49,9 @@ Congragulations! 🥳 you made it to the main page of the app.
 Now, all you have to do is choose your favorite movie - and enjoy the show 🍿.   
 But, how to choose one of so many great movies ❓  
 Let me help 🦸
+First of all, if you already watched some movies 🎦 and you would like to watch them again, you can use the "Keep Watching" category:
+![](photos/react/home_page_keep_watching.png)
+In addition, we suggest you to take a look on our "promoted" categories 🎞️,  
+just scroll down ↕️ in order to watch them:
+
+
