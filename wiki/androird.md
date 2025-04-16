@@ -55,33 +55,17 @@ First of all, if you already watched some movies 🎦 and you would like to watc
 In addition, we suggest you to take a look on our "promoted" categories 🎞️,  
 just scroll down ↕️ in order to watch them:
 ![](photos/android/main_page_categories.png)
-Who doesn't love to come home after a long day, turn off the light 💡 and enjoy a good movie?  
-But... the screen is too bright!  
-Don't worry, we have the solution 😎  
-Just press on the ☀️ icon, and activate night mode:
-![](photos/react/home_page_sun.png)
 Want to find a specific movie or watch your favorite actor in play?  
 Use the search 🔍 bar easily:
-![](photos/react/home_page_search.png)
+![](photos/android/main_page_search.png)  
 Tired of watching movies 🥱 ?   
 Want to log out or maybe edit the categories or movies (only if you are an admin 👨‍💼, of course)?  
-Press on your picture on the right top corner and discover more options:
-![](photos/react/home_page_photo.png)
+Press on the ☰ emoji on the right top corner and discover more options:
+![](photos/android/main_page_menu.png)  
 **Notes:**
 * Press any movie to start watching.
 * Scroll to the right ↔️ of the category to discover more movies.
-* Press enter to start a new search after typing what you search for.
-### Movie details page:
----
-![](photos/react/movie_details_page.png)
-You will reach this page after clicking on specific movie 🎦.  
-Here, you can see the poster of the movie as well as reading all the inforamtion about it 📜:  
-such as: actors, description etc..  
-Can't wait to start watching? just press on "Watch movie" and enjoy 🎬.  
-Want us to suggest a movie specially for you 🎞️?  
-Scroll down ↕️ and find movies that we belive you would like,  
-based on the viewing preferences of users who have similar viewing patterns:
-![](photos/react/movie_details_page_recom.png)
+* Press "Search" to start a new search after typing what you search for.
 ### Search page:
 ---
 ![](photos/react/search_page.png)
