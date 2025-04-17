@@ -90,7 +90,8 @@ Tired of watching movies 🥱 ?
 Want to log out or maybe edit the categories or movies (only if you are an admin 👨‍💼, of course)?  
 Press on your picture on the right top corner and discover more options:  
 <br>
-![](photos/react/home_page_photo.png)
+![](photos/react/home_page_photo.png)  
+<br>
 <br>
 **Notes:**
 * Press any movie to start watching.
