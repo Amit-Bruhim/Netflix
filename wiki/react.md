@@ -38,7 +38,7 @@ hover over the ℹ️ button, for example:
 If you won't follow the instruction, you wouldn't be able to register,  
 and a matching error message will apear, for example:  
 <br>
-![](photos/react/sign_up_page_invalid.png)
+![](photos/react/sign_up_page_invalid.png)  
 <br>
 **Notes:**
 * Press the "Sign Up" button when you finish to fill the form, and you will be moved to the home page.
@@ -66,11 +66,12 @@ First of all, if you already watched some movies 🎦 and you would like to watc
 ![](photos/react/home_page_keep_watching.png)  
 <br>
 In addition, we suggest you to take a look on our "promoted" categories 🎞️,  
-just scroll down ↕️ in order to watch them:  
+just scroll down ↕️ in order to watch them:   
 <br>
 ![](photos/react/home_page_scroll.png)  
 <br>
-Furthermore, you can select specific category 🎭 by pressing on the "categories" button:
+Furthermore, you can select specific category 🎭 by pressing on the "categories" button:  
+<br>
 ![](photos/react/home_page_categories_btn.png)  
 <br>
 Who doesn't love to come home after a long day, turn off the light 💡 and enjoy a good movie?  
@@ -87,7 +88,7 @@ Use the search 🔍 bar easily:
 <br>
 Tired of watching movies 🥱 ?   
 Want to log out or maybe edit the categories or movies (only if you are an admin 👨‍💼, of course)?  
-Press on your picture on the right top corner and discover more options:
+Press on your picture on the right top corner and discover more options:  
 <br>
 ![](photos/react/home_page_photo.png)
 <br>
@@ -97,7 +98,7 @@ Press on your picture on the right top corner and discover more options:
 * Press enter to start a new search after typing what you search for.
 ### Movie details page:
 ---
-![](photos/react/movie_details_page.png)
+![](photos/react/movie_details_page.png)  
 <br>
 You will reach this page after clicking on specific movie 🎦.  
 Here, you can see the poster of the movie as well as reading all the inforamtion about it 📜:  
@@ -131,9 +132,9 @@ Suppose we want to add a new category:
 <br>
 Just select the category name and choose whether it promoted or not.  
 When finished, just press the "Add category" button.  
-If you chose to change an existing movie:
+If you chose to change an existing movie:  
 <br>
-![](photos/react/admin_page_change_movie.png)
+![](photos/react/admin_page_change_movie.png)  
 <br>
 Select the wanted movie, and change his details as you wish.  
 **Notes:**
