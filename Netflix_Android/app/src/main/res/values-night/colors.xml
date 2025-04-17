@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="netflix_background">#FF141414</color>
+    <color name="netflix_light_background">#2d2d2b</color>
+    <color name="netflix_red">#df2728</color>
+    <color name="form_text_box">#696969</color>
+    <color name="form_back">#CC000000</color>
+    <color name="text">#CCFFFFFF</color>
+</resources>
