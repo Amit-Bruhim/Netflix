@@ -1,17 +1,17 @@
 {
   "files": {
     "main.css": "/static/css/main.a4bd6ad5.css",
-    "main.js": "/static/js/main.491f5022.js",
+    "main.js": "/static/js/main.733ceb8f.js",
     "static/media/signUpPicture2.jpg": "/static/media/signUpPicture2.c5b747ff6c39e51a7a65.jpg",
     "static/media/netflix_login_back.jpg": "/static/media/netflix_login_back.1646ff30483d3108f957.jpg",
     "static/media/nb.avif": "/static/media/nb.cd4c4089c9000c2fba09.avif",
     "static/media/admin.webp": "/static/media/admin.8f55d66517ec697b860b.webp",
     "index.html": "/index.html",
     "main.a4bd6ad5.css.map": "/static/css/main.a4bd6ad5.css.map",
-    "main.491f5022.js.map": "/static/js/main.491f5022.js.map"
+    "main.733ceb8f.js.map": "/static/js/main.733ceb8f.js.map"
   },
   "entrypoints": [
     "static/css/main.a4bd6ad5.css",
-    "static/js/main.491f5022.js"
+    "static/js/main.733ceb8f.js"
   ]
 }
