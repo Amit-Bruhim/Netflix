@@ -2,6 +2,7 @@ package com.example.netflix_android.WebService;
 
 import com.example.netflix_android.Entities.HomePageMovieByCat;
 import com.example.netflix_android.Entities.MovieDetailCat;
+import com.example.netflix_android.Entities.MovieDetailMovie;
 
 import java.util.List;
 
@@ -17,5 +18,8 @@ public interface MovieWebService {
 
     @GET("movies/search/{query}")
     Call<List<MovieDetailCat>> getMoviesByQuery(@Path("query") String query, @Header("Authorization") String authorization);
+
+    @GET("movies/{id}")
+    Call<MovieDetailMovie> getMovieById(@Path("id") String id, @Header("Authorization") String authorization);
 
 }

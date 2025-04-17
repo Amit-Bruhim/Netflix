@@ -1,5 +1,8 @@
 package com.example.netflix_android.Entities;
 
+import com.example.netflix_android.R;
+import com.example.netflix_android.WebService.ApiHelper;
+
 import java.util.ArrayList;
 
 public class MovieDetailMovie {
@@ -83,6 +86,10 @@ public class MovieDetailMovie {
     public void setDisplay(String display) {
         this.display = display;
     }
+    public String getDisplayFromServer() {
+        return ApiHelper.context.getString(R.string.baseUrlDisplay) + display;
+
+    }
 
     public String getVideo() {
         return video;
@@ -98,6 +105,13 @@ public class MovieDetailMovie {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+    public ArrayList<String> getStringCategories(){
+        ArrayList<String> list = new ArrayList<>();
+        for(MovieDetailCat cat: this.categories){
+            list.add(cat.getName());
+        }
+        return list;
     }
 
     @Override

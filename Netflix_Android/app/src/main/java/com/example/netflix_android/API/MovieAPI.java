@@ -4,6 +4,7 @@ import android.util.Log;
 
 import com.example.netflix_android.Entities.HomePageMovieByCat;
 import com.example.netflix_android.Entities.MovieDetailCat;
+import com.example.netflix_android.Entities.MovieDetailMovie;
 import com.example.netflix_android.GlobalVars;
 import com.example.netflix_android.WebService.ApiHelper;
 import com.example.netflix_android.WebService.MovieWebService;
@@ -63,5 +64,25 @@ public class MovieAPI {
                 Log.e("fetch movie failed!!!", "Failure: " + t.getMessage());
             }
         });
+    }
+
+    public void getMovieById(String id, MutableLiveData<MovieDetailMovie> movie){
+        String token = GlobalVars.getTokenHeader();
+        Call<MovieDetailMovie> call = movieWebServiceAPI.getMovieById(id,token);
+        call.enqueue(new Callback<MovieDetailMovie>() {
+            @Override
+            public void onResponse(Call<MovieDetailMovie> call, Response<MovieDetailMovie> response) {
+                if(response.isSuccessful()){
+                    movie.setValue(response.body());
+                }
+            }
+
+            @Override
+            public void onFailure(Call<MovieDetailMovie> call, Throwable t) {
+                Log.e("get movie failed!!!", "Failure: " + t.getMessage());
+            }
+        });
+
+
     }
 }
