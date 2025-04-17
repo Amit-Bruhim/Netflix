@@ -36,7 +36,11 @@ ___
 
 ## Android App  
 Install Android Studio, and open the "Netflix_Android" folder, inside "Netflix_P4".  
-Create the following Emulator: "Pixel 2 API 35", and run the app.
+<br>
+Create an Emulator with the following configuration: "Pixel 2 API 35".  
+Use the Emulator to run the app.  
+If you have your own Android device, you can connect it to your computer and use it instead of the Emulator to run the app.  
+<br>
 For detailed instructions on how to use the app, visit [Android App Documentation](androird.md). 
  
 
