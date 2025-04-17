@@ -46,9 +46,6 @@ public class MovieDetailCat {
 
     @Override
     public String toString() {
-        return "MovieDetailCat{" +
-                "_id='" + _id + '\'' +
-                ", name='" + name + '\'' +
-                '}';
+        return this.getName();
     }
 }
