@@ -43,5 +43,6 @@ If you have your own Android device, you can connect it to your computer and use
 <br>
 For detailed instructions on how to use the app, visit [Android App Documentation](androird.md). 
  
-
+## Admin
+In order to get admin premissions, just register with the username "Admin".
 
