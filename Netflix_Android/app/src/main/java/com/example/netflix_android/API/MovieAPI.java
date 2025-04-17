@@ -83,6 +83,23 @@ public class MovieAPI {
             }
         });
 
+    }
+    public void getRecommendations(String id, MutableLiveData<List<MovieDetailCat>> list){
+        String token = GlobalVars.getTokenHeader();
+        String userId = GlobalVars.getCurrentUserId();
+        Call<List<MovieDetailCat>> call = movieWebServiceAPI.getRecommendations(id,token,userId);
+        call.enqueue(new Callback<List<MovieDetailCat>>() {
+            @Override
+            public void onResponse(Call<List<MovieDetailCat>> call, Response<List<MovieDetailCat>> response) {
+                if(response.isSuccessful()){
+                    list.setValue(response.body());
+                }
+            }
 
+            @Override
+            public void onFailure(Call<List<MovieDetailCat>> call, Throwable t) {
+                Log.e("get recs failed!!!", "Failure: " + t.getMessage());
+            }
+        });
     }
 }

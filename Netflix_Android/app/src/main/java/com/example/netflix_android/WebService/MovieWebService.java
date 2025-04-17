@@ -22,4 +22,6 @@ public interface MovieWebService {
     @GET("movies/{id}")
     Call<MovieDetailMovie> getMovieById(@Path("id") String id, @Header("Authorization") String authorization);
 
+    @GET("movies/{id}/recommend")
+    Call<List<MovieDetailCat>> getRecommendations(@Path("id") String id, @Header("Authorization") String authorization,@Header("User")String userId);
 }

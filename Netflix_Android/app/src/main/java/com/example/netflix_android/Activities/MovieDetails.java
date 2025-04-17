@@ -6,18 +6,25 @@ import android.util.Log;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.FragmentTransaction;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.netflix_android.R;
 import com.example.netflix_android.ImageLoaderTask;
 import com.example.netflix_android.ViewModels.MovieViewModel;
+import com.example.netflix_android.ViewModels.MoviesListViewModel;
+import com.example.netflix_android.adapters.MovieAdapter;
 import com.example.netflix_android.databinding.ActivityMovieDetailsBinding;
 import com.example.netflix_android.fragments.main_menu_fragment;
+
+import java.util.ArrayList;
 
 public class MovieDetails extends AppCompatActivity {
 
     // create binding variable
     private ActivityMovieDetailsBinding binding;
     private MovieViewModel movieViewModel;
+    private MoviesListViewModel movieListViewModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,7 +41,7 @@ public class MovieDetails extends AppCompatActivity {
             transaction.replace(R.id.header_container, headerFragment); // Replace the container with the fragment
             transaction.commit();
         }
-
+        movieListViewModel = new MoviesListViewModel();
         movieViewModel = new MovieViewModel();
         movieViewModel.getMovie().observe(this,movie->{
             binding.title.setText(movie.getName());
@@ -50,6 +57,11 @@ public class MovieDetails extends AppCompatActivity {
         String movieId = intent.getStringExtra("movieId");
         movieViewModel.getMovieById(movieId);
 
+        MovieAdapter movieAdapter = new MovieAdapter(this, new ArrayList<>());
+        binding.recyclerView.setAdapter(movieAdapter);
+        binding.recyclerView.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false));
+        movieListViewModel.getMoviesListLiveData().observe(this, movieAdapter::setData);
+        movieListViewModel.getRecs(movieId);
 
     }
 }

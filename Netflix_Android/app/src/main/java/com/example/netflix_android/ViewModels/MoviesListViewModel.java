@@ -24,5 +24,8 @@ public class MoviesListViewModel extends ViewModel {
     public void fetchMoviesByQuery(String query) {
         movieAPI.fetchMoviesByQuery(query, moviesListLiveData);
     }
+    public void getRecs(String id){
+        movieAPI.getRecommendations(id,this.moviesListLiveData);
+    }
 
 }
