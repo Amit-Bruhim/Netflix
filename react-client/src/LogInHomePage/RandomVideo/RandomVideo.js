@@ -32,7 +32,7 @@ function RandomVideo() {
         <>
             {/* use conditional in order for it to wait for the value to render and not do it before the setter works */}
             {getMovie.video ? (
-                <video width="100%" height="325" loop muted autoPlay controls preload="auto">
+                <video width="100%" loop muted autoPlay controls preload="auto">
                     {/* <source src="/videos/Green Book.mp4" type="video/mp4"></source> */}
                     <source src={`http://localhost:5000/videos/${getMovie.video}`} type="video/mp4"></source>
                 </video>
