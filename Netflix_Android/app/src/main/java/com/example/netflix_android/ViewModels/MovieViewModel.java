@@ -1,5 +1,6 @@
 package com.example.netflix_android.ViewModels;
 
+import androidx.lifecycle.LifecycleOwner;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
@@ -18,5 +19,8 @@ public class MovieViewModel extends ViewModel {
     }
     public void getMovieById(String id){
         api.getMovieById(id,this.movieMutableLiveData);
+    }
+    public void postRecommendations (String id, MutableLiveData<Integer> flag){
+       api.postRecommendations(id,flag);
     }
 }

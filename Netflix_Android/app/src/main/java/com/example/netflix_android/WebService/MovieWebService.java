@@ -9,6 +9,7 @@ import java.util.List;
 import retrofit2.Call;
 import retrofit2.http.GET;
 import retrofit2.http.Header;
+import retrofit2.http.POST;
 import retrofit2.http.Path;
 
 public interface MovieWebService {
@@ -22,4 +23,9 @@ public interface MovieWebService {
     @GET("movies/{id}")
     Call<MovieDetailMovie> getMovieById(@Path("id") String id, @Header("Authorization") String authorization);
 
+    @POST("movies/{id}/recommend")
+    Call<Void> postRecommendations(@Path("id") String id, @Header("Authorization") String authorization,@Header("User")String userId);
+
+    @GET("movies/{id}/recommend")
+    Call<List<MovieDetailCat>> getRecommendations(@Path("id") String id, @Header("Authorization") String authorization,@Header("User")String userId);
 }
