@@ -90,6 +90,10 @@ public class MovieDetailMovie {
         return ApiHelper.context.getString(R.string.baseUrlDisplay) + display;
 
     }
+    public String getVideoFromServer() {
+        return ApiHelper.context.getString(R.string.baseUrlVideos) + video;
+
+    }
 
     public String getVideo() {
         return video;

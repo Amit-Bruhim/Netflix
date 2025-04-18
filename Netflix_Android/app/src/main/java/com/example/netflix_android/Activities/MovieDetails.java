@@ -6,6 +6,7 @@ import android.util.Log;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.FragmentTransaction;
+import androidx.lifecycle.MutableLiveData;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -25,6 +26,7 @@ public class MovieDetails extends AppCompatActivity {
     private ActivityMovieDetailsBinding binding;
     private MovieViewModel movieViewModel;
     private MoviesListViewModel movieListViewModel;
+    private String link;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,6 +54,7 @@ public class MovieDetails extends AppCompatActivity {
             binding.movieDescription.setText("Description:"+movie.getDescription());
             binding.movieActors.setText("Actors: "+String.join(", ",movie.getActors()));
             binding.movieGenre.setText("Genres: " +String.join(", ",movie.getStringCategories()));
+            link = movie.getVideoFromServer();
         });
         Intent intent = getIntent();
         String movieId = intent.getStringExtra("movieId");
@@ -62,6 +65,19 @@ public class MovieDetails extends AppCompatActivity {
         binding.recyclerView.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false));
         movieListViewModel.getMoviesListLiveData().observe(this, movieAdapter::setData);
         movieListViewModel.getRecs(movieId);
-
+        MutableLiveData<Integer> flag = new MutableLiveData<>(0);
+        flag.observe(this,value->{
+            if(value==1){
+                Intent watchIntent = new Intent(this,WatchVideo.class);
+                watchIntent.putExtra("link",link);
+                startActivity(watchIntent);
+            }
+            else if(value==-1){
+                flag.setValue(0);
+            }
+        });
+        binding.watchButton.setOnClickListener(l->{
+            movieViewModel.postRecommendations(movieId,flag);
+        });
     }
 }

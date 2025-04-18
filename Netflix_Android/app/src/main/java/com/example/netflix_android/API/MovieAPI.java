@@ -102,4 +102,25 @@ public class MovieAPI {
             }
         });
     }
+    public void postRecommendations(String id, MutableLiveData<Integer> flag){
+        String token = GlobalVars.getTokenHeader();
+        String userId = GlobalVars.getCurrentUserId();
+        Call<Void> call = movieWebServiceAPI.postRecommendations(id,token,userId);
+        call.enqueue(new Callback<Void>() {
+            @Override
+            public void onResponse(Call<Void> call, Response<Void> response) {
+                if(response.isSuccessful()){
+                    flag.setValue(1);
+                }
+                else{
+                    flag.setValue(-1);
+                }
+            }
+
+            @Override
+            public void onFailure(Call<Void> call, Throwable t) {
+                flag.setValue(-1);
+            }
+        });
+    }
 }
