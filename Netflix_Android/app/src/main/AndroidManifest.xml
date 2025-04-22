@@ -15,6 +15,7 @@
     <uses-permission android:name="MANAGE_MEDIA" />
     <uses-permission android:name="android.permission.INTERNET" />
 
+
     <application
         android:name=".WebService.ApiHelper"
         android:allowBackup="true"
@@ -36,6 +37,14 @@
         <activity
             android:name=".Activities.SearchPage"
             android:exported="true" />
+
+        <activity android:name=".Activities.DeleteMovieActivity" />
+
+        <activity
+            android:name=".Activities.EditCategoryActivity"
+            android:exported="true" />
+
+
         <activity
             android:name=".Activities.ChooseCategory"
             android:exported="true" />
@@ -66,6 +75,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".Activities.AddMovieActivity"
+            android:exported="true" />
+        <activity
+            android:name=".Activities.ChangeMovieActivity"
+            android:exported="true" />
+
     </application>
 
 </manifest>
