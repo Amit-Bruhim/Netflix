@@ -99,6 +99,16 @@ public class Movie {
 
     @Override
     public String toString() {
-        return this.name;
+        return "Movie{" +
+                "_id='" + _id + '\'' +
+                ", name='" + name + '\'' +
+                ", year=" + year +
+                ", minutes=" + minutes +
+                ", categories=" + categories +
+                ", actors=" + actors +
+                ", display='" + display + '\'' +
+                ", video='" + video + '\'' +
+                ", description='" + description + '\'' +
+                '}';
     }
 }
