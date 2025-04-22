@@ -9,7 +9,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.example.netflix_android.R;
-import com.example.netflix_android.ViewModels.MoviesListViewModel;
+import com.example.netflix_android.ViewModels.MovieByCatListViewModel;
 import com.example.netflix_android.adapters.MovieAdapter;
 import com.example.netflix_android.databinding.ActivitySearchPageBinding;
 import com.example.netflix_android.fragments.main_menu_fragment;
@@ -18,7 +18,7 @@ import java.util.ArrayList;
 
 public class SearchPage extends AppCompatActivity {
     private ActivitySearchPageBinding binding;
-    private MoviesListViewModel viewModel;
+    private MovieByCatListViewModel viewModel;
     private  MovieAdapter movieAdapter;
 
     @Override
@@ -34,7 +34,7 @@ public class SearchPage extends AppCompatActivity {
         binding = ActivitySearchPageBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        viewModel = new ViewModelProvider(this).get(MoviesListViewModel.class);
+        viewModel = new ViewModelProvider(this).get(MovieByCatListViewModel.class);
 
         String query = getIntent().getStringExtra("query");
         if (query == null) {

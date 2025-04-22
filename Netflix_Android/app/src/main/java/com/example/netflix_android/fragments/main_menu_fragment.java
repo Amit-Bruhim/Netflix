@@ -123,32 +123,32 @@ public class main_menu_fragment extends Fragment {
             PopupMenu popupMenu = new PopupMenu(getContext(), view);
             MenuInflater inflater = popupMenu.getMenuInflater();
             popupMenu.getMenu().add("Home");
-            popupMenu.getMenu().add("categories");
+            popupMenu.getMenu().add("Categories");
             if(GlobalVars.getCurrentUser().isAdmin()){
-                popupMenu.getMenu().add("manage movies");
-                popupMenu.getMenu().add("manage categories");
+                popupMenu.getMenu().add("Manage Movies");
+                popupMenu.getMenu().add("Manage Categories");
             }
-            popupMenu.getMenu().add("logout");
+            popupMenu.getMenu().add("Logout");
 
             popupMenu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
                 @Override
                 public boolean onMenuItemClick(MenuItem item) {
-                    if (item.getTitle().equals("categories")) {
+                    if (item.getTitle().equals("Categories")) {
                         Intent intent = new Intent(getContext(), ChooseCategory.class);
                         startActivity(intent);
                         return true;
-                    } else if (item.getTitle().equals("logout")) {
+                    } else if (item.getTitle().equals("Logout")) {
                         GlobalVars.Logout();
                         Intent intent = new Intent(getContext(), MainActivity.class);
                         startActivity(intent);
                         return true;
                     }
-                    else if (item.getTitle().equals("manage movies")) {
+                    else if (item.getTitle().equals("Manage Movies")) {
                         Intent intent = new Intent(getContext(), MoviesAdminPage.class);
                         startActivity(intent);
                         return true;
                     }
-                    else if (item.getTitle().equals("manage categories")) {
+                    else if (item.getTitle().equals("Manage Categories")) {
                         Intent intent = new Intent(getContext(), CategoriesAdminPage.class);
                         startActivity(intent);
                         return true;

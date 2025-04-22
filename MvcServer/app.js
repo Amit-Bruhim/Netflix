@@ -37,7 +37,7 @@ app.use("/pictures", express.static("./users_photos"));
 app.use(
   "/display",
   (req, res, next) => {
-    console.log(req.originalUrl);
+    // console.log(req.originalUrl);
     next();
   },
   express.static("./movies_display")

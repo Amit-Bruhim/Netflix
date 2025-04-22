@@ -14,5 +14,7 @@
     <string name="baseUrlApi">http://10.0.2.2:5000/api/</string>
     <string name="baseUrlDisplay">http://10.0.2.2:5000/display/</string>
     <string name="baseUrlPictures">http://10.0.2.2:5000/pictures/</string>
+    <string name="baseUrlVideos">http://10.0.2.2:5000/videos/</string>
+    <string name="RecommHeader">More Movies for You:</string>
 </resources>
 

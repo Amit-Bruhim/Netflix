@@ -8,11 +8,11 @@ import com.example.netflix_android.Entities.MovieDetailCat;
 
 import java.util.List;
 
-public class MoviesListViewModel extends ViewModel {
-    private MutableLiveData<List<MovieDetailCat>> moviesListLiveData = new MutableLiveData<>();
+public class MovieByCatListViewModel extends ViewModel {
+    private MutableLiveData<List<MovieDetailCat>> moviesListLiveData;
     private MovieAPI movieAPI;
 
-    public MoviesListViewModel() {
+    public MovieByCatListViewModel() {
         movieAPI = new MovieAPI();
         moviesListLiveData = new MutableLiveData<>();
     }
@@ -23,6 +23,9 @@ public class MoviesListViewModel extends ViewModel {
 
     public void fetchMoviesByQuery(String query) {
         movieAPI.fetchMoviesByQuery(query, moviesListLiveData);
+    }
+    public void getRecs(String id){
+        movieAPI.getRecommendations(id,this.moviesListLiveData);
     }
 
 }
