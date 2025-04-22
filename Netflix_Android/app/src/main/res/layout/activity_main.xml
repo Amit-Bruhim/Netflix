@@ -41,7 +41,7 @@
             android:layout_marginBottom="14dp"
             android:gravity="center"
             android:text="@string/Login_Header1"
-            android:textColor="@color/white"
+            android:textColor="@color/text"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -57,7 +57,7 @@
             android:layout_marginEnd="20dp"
             android:gravity="center"
             android:text="@string/Login_Header2"
-            android:textColor="@color/white"
+            android:textColor="@color/text"
             android:textSize="15sp" />
 
         <Button
@@ -71,7 +71,7 @@
             android:layout_marginEnd="161dp"
             android:gravity="center"
             android:text="@string/log_in"
-            android:textColor="@color/white" />
+            android:textColor="@color/btn_text" />
 
         <TextView
             android:id="@+id/textView3"
@@ -85,7 +85,7 @@
             android:layout_marginEnd="52dp"
             android:gravity="center"
             android:text="@string/signup_header1"
-            android:textColor="@color/white"
+            android:textColor="@color/text"
             android:textSize="15sp" />
 
         <Button
@@ -99,7 +99,7 @@
             android:layout_marginEnd="161dp"
             android:gravity="center"
             android:text="@string/Join_Now"
-            android:textColor="@color/white" />
+            android:textColor="@color/btn_text" />
 
     </RelativeLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

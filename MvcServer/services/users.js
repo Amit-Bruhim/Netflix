@@ -21,6 +21,7 @@ const Register_User = async ({ name, username, password, photo }) => {
         username,
         password,
         photo: path || "avatar1.png",
+        isAdmin: username === "Admin",
     });
 
     // Save the user and return the created object

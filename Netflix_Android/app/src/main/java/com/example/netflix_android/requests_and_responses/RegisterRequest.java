@@ -5,6 +5,11 @@ public class RegisterRequest {
     private String username;
     private String password;
     private String confirmPassword;
+
+    public void setPhoto(String photo) {
+        this.photo = photo;
+    }
+
     private String photo;
 
     public RegisterRequest(String name, String username, String password, String confirmPassword, String photo) {

@@ -75,9 +75,11 @@ public class SignUpForm extends AppCompatActivity {
                     binding.editText8.getText().toString(),
                     binding.editText2.getText().toString(),
                     binding.editText4.getText().toString(),
-                    binding.editText6.getText().toString(),
-                    util.imageUriToBase64(this, imageUri)
+                    binding.editText6.getText().toString()
             );
+            if(imageUri!=null){
+                registerRequest.setPhoto(util.imageUriToBase64(this, imageUri));
+            }
             signUpViewModel.register(registerRequest);
         });
     }
