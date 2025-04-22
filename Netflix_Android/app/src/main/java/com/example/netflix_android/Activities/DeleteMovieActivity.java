@@ -13,6 +13,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.example.netflix_android.Entities.Movie;
 import com.example.netflix_android.R;
+import com.example.netflix_android.ViewModels.MovieListViewModel;
 import com.example.netflix_android.ViewModels.MovieViewModel;
 
 import java.util.List;
@@ -21,7 +22,7 @@ public class DeleteMovieActivity extends AppCompatActivity {
 
     private Spinner spinnerMovies;
     private Button btnConfirmDelete;
-    private MovieViewModel viewModel;
+    private MovieListViewModel viewModel;
     private ArrayAdapter<Movie> adapter; // changed to Movie
 
     @Override
@@ -34,7 +35,7 @@ public class DeleteMovieActivity extends AppCompatActivity {
 
         spinnerMovies = findViewById(R.id.spinnerMovies);
         btnConfirmDelete = findViewById(R.id.btnConfirmDelete);
-        viewModel = new ViewModelProvider(this).get(MovieViewModel.class);
+        viewModel = new ViewModelProvider(this).get(MovieListViewModel.class);
 
         // Observe the movies list and populate the Spinner
         viewModel.getMoviesListLiveData().observe(this, movies -> {

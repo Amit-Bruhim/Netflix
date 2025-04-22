@@ -24,6 +24,7 @@ import com.example.netflix_android.Entities.Category;
 import com.example.netflix_android.Entities.Movie;
 import com.example.netflix_android.R;
 import com.example.netflix_android.ViewModels.CategoryViewModel;
+import com.example.netflix_android.ViewModels.MovieListViewModel;
 import com.example.netflix_android.ViewModels.MovieViewModel;
 
 import java.io.InputStream;
@@ -38,7 +39,7 @@ public class ChangeMovieActivity extends AppCompatActivity {
     private LinearLayout categoriesContainer;
     private Spinner spinnerMovies;
 
-    private MovieViewModel movieViewModel;
+    private MovieListViewModel movieViewModel;
     private CategoryViewModel categoryViewModel;
 
     private List<CheckBox> categoryCheckBoxes = new ArrayList<>();
@@ -90,7 +91,7 @@ public class ChangeMovieActivity extends AppCompatActivity {
         btnUpdateMovie = findViewById(R.id.btnUpdateMovie);
         categoriesContainer = findViewById(R.id.categoriesContainer);
 
-        movieViewModel = new ViewModelProvider(this).get(MovieViewModel.class);
+        movieViewModel = new ViewModelProvider(this).get(MovieListViewModel.class);
         categoryViewModel = new ViewModelProvider(this).get(CategoryViewModel.class);
 
         // Load movies

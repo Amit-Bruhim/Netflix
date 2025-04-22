@@ -2,18 +2,16 @@ package com.example.netflix_android.Activities;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.MutableLiveData;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.netflix_android.R;
 import com.example.netflix_android.ImageLoaderTask;
 import com.example.netflix_android.ViewModels.MovieViewModel;
-import com.example.netflix_android.ViewModels.MoviesListViewModel;
+import com.example.netflix_android.ViewModels.MovieByCatListViewModel;
 import com.example.netflix_android.adapters.MovieAdapter;
 import com.example.netflix_android.databinding.ActivityMovieDetailsBinding;
 import com.example.netflix_android.fragments.main_menu_fragment;
@@ -25,7 +23,7 @@ public class MovieDetails extends AppCompatActivity {
     // create binding variable
     private ActivityMovieDetailsBinding binding;
     private MovieViewModel movieViewModel;
-    private MoviesListViewModel movieListViewModel;
+    private MovieByCatListViewModel movieListViewModel;
     private String link;
 
     @Override
@@ -43,7 +41,7 @@ public class MovieDetails extends AppCompatActivity {
             transaction.replace(R.id.header_container, headerFragment); // Replace the container with the fragment
             transaction.commit();
         }
-        movieListViewModel = new MoviesListViewModel();
+        movieListViewModel = new MovieByCatListViewModel();
         movieViewModel = new MovieViewModel();
         movieViewModel.getMovie().observe(this,movie->{
             binding.title.setText(movie.getName());

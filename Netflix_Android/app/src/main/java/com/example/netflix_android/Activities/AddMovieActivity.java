@@ -22,6 +22,7 @@ import com.example.netflix_android.Entities.Category;
 import com.example.netflix_android.Entities.Movie;
 import com.example.netflix_android.R;
 import com.example.netflix_android.ViewModels.CategoryViewModel;
+import com.example.netflix_android.ViewModels.MovieListViewModel;
 import com.example.netflix_android.ViewModels.MovieViewModel;
 
 import java.io.InputStream;
@@ -35,7 +36,7 @@ public class AddMovieActivity extends AppCompatActivity {
     private TextView tvSelectedImage, tvSelectedVideo;
     private LinearLayout categoriesContainer;
 
-    private MovieViewModel movieViewModel;
+    private MovieListViewModel movieViewModel;
     private CategoryViewModel categoryViewModel;
 
     private List<Category> categoryList = new ArrayList<>();
@@ -82,7 +83,7 @@ public class AddMovieActivity extends AppCompatActivity {
         tvSelectedVideo = findViewById(R.id.tvSelectedVideo);
         categoriesContainer = findViewById(R.id.categoriesContainer);
 
-        movieViewModel = new ViewModelProvider(this).get(MovieViewModel.class);
+        movieViewModel = new ViewModelProvider(this).get(MovieListViewModel.class);
         categoryViewModel = new ViewModelProvider(this).get(CategoryViewModel.class);
 
         categoryViewModel.getCategoryList().observe(this, categories -> {
