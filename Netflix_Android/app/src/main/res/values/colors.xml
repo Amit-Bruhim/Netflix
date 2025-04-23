@@ -9,6 +9,10 @@
     <color name="form_back">#CC000000</color>
     <color name="text">#CC000000</color>
     <color name="btn_text">#FFFFFFFF</color>
+    <color name="navbar">#e8d6ce</color>
+    <color name="verstile1">#b5bed3</color>
+    <color name="verstile2">#231d09</color>
+
 
 
 </resources>
