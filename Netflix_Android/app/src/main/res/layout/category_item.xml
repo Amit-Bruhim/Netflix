@@ -16,7 +16,7 @@
         tools:text="category title"
         android:textSize="24sp"
         android:textStyle="bold"
-        android:textColor="@android:color/white"
+        android:textColor="@color/verstile2"
         android:layout_gravity="start"
         android:paddingBottom="12dp" />
 

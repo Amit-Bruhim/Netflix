@@ -13,7 +13,7 @@
     android:layout_width="match_parent"
     android:layout_height="80dp"
     android:layout_marginTop="0dp"
-    android:background="@android:color/background_dark"
+    android:background="@color/verstile1"
     android:padding="16dp"/>
 
     <androidx.recyclerview.widget.RecyclerView
