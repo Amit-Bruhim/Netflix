@@ -103,15 +103,18 @@ Just press on the movie you desire and enjoy the show.
 
 ### Admin page:
 --- 
-<br>
-Hi boss 🕴️!  
+<br>    
+Hi boss 🕴️!      
 If you got to this page, you are probably very important man,  
 Let me guide you exactly how to edit movies and categories:  
-First, select what do you want to edit - categories or movies:
-![](photos/android/select_admin.png)  
-After that, you need to choose if you want to add, change or delete the item, for example:  
-[](photos/android/select_option_admin.png)  
+First, select what do you want to edit - categories or movies:  
+<br>
+![](photos/android/select_admin.png)   
 
+After that, you need to choose if you want to add, change or delete the item, for example:  
+<br>
+![](photos/android/select_option_admin.png) 
+<br>
 Let's examine some of the options:   
 Suppose we want to add a new category:  
 <br>
