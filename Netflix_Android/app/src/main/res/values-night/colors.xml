@@ -8,4 +8,10 @@
     <color name="form_text_box">#696969</color>
     <color name="form_back">#CC000000</color>
     <color name="text">#CCFFFFFF</color>
+    <color name="navbar">#393633</color>
+    <color name="verstile1">#20232e</color>
+    <color name="verstile2">#dde3a9</color>
+
+
+
 </resources>
